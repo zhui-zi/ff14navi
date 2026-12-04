@@ -11,9 +11,12 @@ import FrontlineSchedule from './FrontlineSchedule'
 const cst = (y, mo, d, h = 0, mi = 0) =>
   new Date(Date.UTC(y, mo - 1, d, h - 8, mi))
 
-const T_CARD_PLAN_END     = cst(2027, 2,  1, 14,  0)
-const T_CARD_GIFT_END     = cst(2026, 11, 20, 23, 59)
-const T_NEXT_PATCH_START   = cst(2026, 11, 10, 16, 0)
+const T_NEXT_PATCH_START  = cst(2027,  2, 23,  0,  0)
+const T_FF16_END          = cst(2026, 12,  9, 23,  0)
+const T_MOGMOG_END        = cst(2027,  1, 12, 16,  0)
+const T_CE_DISCOUNT_END   = cst(2027,  1,  1,  0,  0)
+const T_CARD_PLAN_END     = cst(2027,  3,  1, 14,  0)
+const T_STORE_COLLAB_END  = cst(2027,  4,  4, 15,  0)
 
 const SPRING = 'cubic-bezier(0.34, 1.56, 0.64, 1)'
 const EASE   = 'cubic-bezier(0.4, 0, 0.2, 1)'
@@ -378,26 +381,22 @@ function ActivityCapsule({ accent: rawAccent, badge, title, subtitle, dates, row
 }
 
 // ── Patch notes ───────────────────────────────────────────────────────────────
-const PATCH_756_NOTES = [
+const PATCH_759_NOTES = [
   {
-    category: '全新内容', color: '#4DD0E1',
-    items: ['追加全新主线任务与特职任务', '设限特职「驯兽师」等级上限为50级', '追加魔兽战斗内容「斗兽奇弈」', '昔日重现追加「金曦之遗辉」章节'],
+    category: '大区自由匹配', color: '#4DD0E1',
+    items: ['12月3日维护结束后正式生效', '副本匹配与队员招募范围扩大至全大区', '水晶冲突段位赛支持全大区匹配', '大厅显示全部服务器，跨区改用跨界传送'],
   },
   {
-    category: '战斗调整', color: '#F87171',
-    items: ['解除「阿卡狄亚零式登天斗技场重量级」每周限制', '超越之力直接生效，效果量提升12%', '「随机任务：团队任务」追加「温达斯：第三巡行」', '「亚拉戈记忆神典石」每周上限调整为900个'],
+    category: '社交与部队', color: '#81C784',
+    items: ['跨服通讯贝、战队、同好会支持全大区使用', '全大区可用跨服通讯贝上限调整为8个', '好友在线状态、悄悄话与入队邀请全大区通用', '部队频道支持全大区聊天，莫古邮件通知互通'],
   },
   {
-    category: 'PvP / 活动', color: '#F4C161',
-    items: ['星里路标第12轮系列赛开始', '追加全新坐骑、宠物、时尚配饰与面部配饰', '追加发型、家具、成就与冒险者铭牌装饰', '追加全新背景音乐、音效、语音与文本指令'],
+    category: '系统与角色', color: '#A78BFA',
+    items: ['国服不再提供「超域传送」功能', '正式账号大厅最多显示80个角色（可用40个）', '黑名单、雇员、房屋、通讯贝与市场规则不变', '合并后重名跨服贝/战队/同好会将附带编号后缀'],
   },
   {
-    category: '系统调整', color: '#A78BFA',
-    items: ['部分服务器调整为优待服务器', '黑衣森林中央林区及7.56新增区域暂时分线', '「图莱尤拉」副本分线功能解除', '修复多项任务、战斗与系统问题'],
-  },
-  {
-    category: '斗兽奇弈', color: '#81C784',
-    items: ['通过奇盘事件构成挑战不同战斗内容', '魔兽可训练成长，最高兽级25级', '开放「兽道」模式与全大区排行榜', '第1赛季自2026年9月24日起举办'],
+    category: '调整与修复', color: '#F4C161',
+    items: ['「魔光键影」替换部分词汇并修复小队列表显示', '修复「斗兽奇弈」事件格卡死与复活状态异常', '修复团队查看幻卡对局室招募导致客户端崩溃', '修复维斯纳眨眼及克莱夫烙印颜色等显示问题'],
   },
 ]
 
@@ -427,7 +426,7 @@ function VersionBanner({ open, onToggle }) {
             style={{ background: 'var(--md-primary)', color: 'var(--md-on-primary)' }}
           >
             <span style={{ fontFamily: '"Noto Serif SC", serif', fontWeight: 900, fontSize: '0.8rem', letterSpacing: '-0.02em' }}>
-              7.56
+              7.59
             </span>
           </div>
           <div className="flex-1 min-w-0">
@@ -440,7 +439,7 @@ function VersionBanner({ open, onToggle }) {
           </div>
           <div className="flex-shrink-0 flex items-center gap-3">
             <a
-              href="https://ff.web.sdo.com/web8/index.html#/newstab/newscont/392680"
+              href="https://ff.web.sdo.com/web8/index.html#/newstab/newscont/396115"
               target="_blank" rel="noopener noreferrer"
               className="text-xs opacity-45 hover:opacity-80"
               style={{ transition: 'opacity 0.15s', whiteSpace: 'nowrap' }}
@@ -475,7 +474,7 @@ function VersionBanner({ open, onToggle }) {
           className="px-5 pt-4 pb-4 grid gap-3"
           style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(185px, 1fr))' }}
         >
-          {PATCH_756_NOTES.map(section => (
+          {PATCH_759_NOTES.map(section => (
             <div key={section.category}>
               <div
                 className="text-xs font-semibold mb-1.5 px-2 py-0.5 rounded-full inline-block"
@@ -500,7 +499,7 @@ function VersionBanner({ open, onToggle }) {
         </div>
         <div className="px-5 pb-3 text-right" style={{ borderTop: '1px solid var(--md-outline-variant)' }}>
           <a
-            href="https://ff.web.sdo.com/web8/index.html#/newstab/newscont/392680"
+            href="https://ff.web.sdo.com/web8/index.html#/newstab/newscont/396115"
             target="_blank" rel="noopener noreferrer"
             className="text-xs"
             style={{ color: 'var(--md-primary)', opacity: 0.8 }}
@@ -585,25 +584,65 @@ export default function DashboardSection() {
             <ActivityCapsule
               accent="#4DD0E1"
               badge="下个版本"
-              title="7.58"
-              subtitle="11月10日"
+              title="8.0 银海之天舟"
+              subtitle="2027年2月23日 正式上线"
               dates={[
-                '维护更新：2026年11月10日',
+                '跑分软件：2026年12月7日公开',
+                '技能演示：2027年1月上旬公开',
+                '正式上线：2027年2月23日（含抢先体验）',
               ]}
-              rows={[{ label: '距开始', target: T_NEXT_PATCH_START, expired: '已开始' }]}
+              rows={[{ label: '距上线', target: T_NEXT_PATCH_START, expired: '已上线', daysOnly: true }]}
               compact
-              url="https://ff.web.sdo.com/web8/index.html#/newstab/newscont/394876"
+              url="https://ff14.huijiwiki.com/wiki/%E7%89%88%E6%9C%AC:8.0"
               open={openId === 'next-patch'}
               onToggle={() => toggle('next-patch')}
               onHoverOpen={() => openPanel('next-patch')}
               onHoverClose={() => closePanel('next-patch')}
             />
             <ActivityCapsule
+              accent="#EF5350"
+              badge="联动活动"
+              title="纵使前路狱火焰毒"
+              subtitle="FF16 联动复刻"
+              dates={[
+                '活动时间：2026年11月18日 16:00 – 12月9日 22:59',
+                '参与条件：战斗/魔法职业50级且完成2.0主线',
+                '奖励：美堤亚套装、托加尔坐骑/宠物、幻卡与乐谱',
+              ]}
+              rows={[{ label: '距结束', target: T_FF16_END, expired: '已结束' }]}
+              url="https://ff14.huijiwiki.com/wiki/%E7%BA%B5%E4%BD%BF%E5%89%8D%E8%B7%AF%E7%8B%B1%E7%81%AB%E7%84%B0%E6%AF%92"
+              open={openId === 'ff16-collab'}
+              onToggle={() => toggle('ff16-collab')}
+              onHoverOpen={() => openPanel('ff16-collab')}
+              onHoverClose={() => closePanel('ff16-collab')}
+            />
+            <ActivityCapsule
+              accent="#F4C161"
+              badge="特殊活动"
+              title="莫古莫古★大收集"
+              subtitle="天文的行路 第2阶段"
+              dates={[
+                '活动时间：2026年12月1日 16:00 – 2027年1月12日 15:59',
+                '神典石：稀少神典石：天文2章',
+                '主要奖励：呜噜怪角笛、渡渡鸟角笛、部队罩衣等',
+              ]}
+              rows={[{ label: '距结束', target: T_MOGMOG_END, expired: '已结束' }]}
+              url="https://actff1.web.sdo.com/project/20261118mogmog/59xh7egc29ya/index.html"
+              open={openId === 'mogmog'}
+              onToggle={() => toggle('mogmog')}
+              onHoverOpen={() => openPanel('mogmog')}
+              onHoverClose={() => closePanel('mogmog')}
+            />
+            <ActivityCapsule
               accent="#81C784"
               badge="联动活动"
               title="魔光键影"
-              subtitle="键影联动"
-              dates={['活动时间：2026年10月28日 16:00 – 8.0版本维护开始前']}
+              subtitle="FF7 联动打字玩法"
+              dates={[
+                '活动时间：2026年10月28日 16:00 – 8.0版本维护开始前',
+                '参与条件：任意职业15级，金碟游乐场接取',
+                '奖励：守卫机蝎坐骑、迷你巴雷特、雪崩外观等',
+              ]}
               rows={[]}
               url="https://actff1.web.sdo.com/project/20261014keybound_brawler/o48khqshmn6e/index.html"
               open={openId === 'magic-key'}
@@ -625,14 +664,48 @@ export default function DashboardSection() {
               onHoverClose={() => closePanel('gold-trial')}
             />
             <ActivityCapsule
+              accent="#64B5F6"
+              badge="国服运营活动"
+              title="8.0典藏包限时折扣"
+              subtitle="银海之天舟 抢先体验"
+              dates={[
+                '折扣时间：2026年11月4日 – 12月31日 24:00',
+                '特惠价：12800点券（原价25800点券）',
+                '附赠：8.0预约特典道具与抢先体验资格',
+              ]}
+              rows={[{ label: '距结束', target: T_CE_DISCOUNT_END, expired: '已结束' }]}
+              url="https://ff.web.sdo.com/web8/index.html#/newstab/newscont/394997"
+              open={openId === 'ce-discount'}
+              onToggle={() => toggle('ce-discount')}
+              onHoverOpen={() => openPanel('ce-discount')}
+              onHoverClose={() => closePanel('ce-discount')}
+            />
+            <ActivityCapsule
+              accent="#BA68C8"
+              badge="国服运营活动"
+              title="金曦冒险录·银冬将至"
+              subtitle="7.4主线剧情直升道具"
+              dates={[
+                '销售时间：2026年11月16日 16:00 – 8.0版本维护开始前',
+                '效果：跳过6.1–7.4主线，直达7.5主线「缘起」',
+                '条件：已完成「晓月之终途」且战斗/魔法特职≥90级',
+              ]}
+              rows={[]}
+              url="https://actff1.web.sdo.com/project/20261110evercoldcampaign/o3valaygjemh/index.html"
+              open={openId === 'evercold-skip'}
+              onToggle={() => toggle('evercold-skip')}
+              onHoverOpen={() => openPanel('evercold-skip')}
+              onHoverClose={() => closePanel('evercold-skip')}
+            />
+            <ActivityCapsule
               accent="#F06292"
               badge="国服运营活动"
               title="月卡启航计划"
               subtitle="首次购买月卡限时特惠"
               dates={[
-                '活动时间：2026年7月25日 18:00 – 2027年2月1日 14:00',
+                '活动时间：2026年7月25日 18:00 – 2027年3月1日 14:00',
                 '首次购买：30天月卡时长仅需4500点券',
-                '持有月卡：活动期间可折扣购买月卡',
+                '持有月卡：有效期内复购享78元折扣价',
               ]}
               rows={[{ label: '距结束', target: T_CARD_PLAN_END, expired: '已结束' }]}
               url="https://actff1.web.sdo.com/20260704_CardBill/index.html#/index"
@@ -642,21 +715,21 @@ export default function DashboardSection() {
               onHoverClose={() => closePanel('card-plan')}
             />
             <ActivityCapsule
-              accent="#AB80D7"
-              badge="国服运营活动"
-              title="月卡礼赠"
-              subtitle="累计月卡天数领取奖励"
+              accent="#9575CD"
+              badge="商城上架"
+              title="维度漫游者等联动复刻"
+              subtitle="9款联动外观道具限时上架"
               dates={[
-                '活动时间：2026年7月25日 18:00 – 2026年11月20日 23:59',
-                '参与条件：已消耗与剩余月卡天数之和达到要求',
-                '奖励：肖像教材：随身神典石1&2',
+                '上架时间：2026年12月4日 – 2027年4月4日 15:00',
+                '包含：维度漫游者/威布拉公主/恩城预言师套装',
+                '其他：3款联动发型与3款激活神机演技教材',
               ]}
-              rows={[{ label: '距结束', target: T_CARD_GIFT_END, expired: '已结束' }]}
-              url="https://actff1.web.sdo.com/20260704_CardBill/gift/index.html#/index"
-              open={openId === 'card-gift'}
-              onToggle={() => toggle('card-gift')}
-              onHoverOpen={() => openPanel('card-gift')}
-              onHoverClose={() => closePanel('card-gift')}
+              rows={[{ label: '距结束', target: T_STORE_COLLAB_END, expired: '已结束' }]}
+              url="https://ff.web.sdo.com/web8/index.html#/newstab/newscont/396284"
+              open={openId === 'store-collab'}
+              onToggle={() => toggle('store-collab')}
+              onHoverOpen={() => openPanel('store-collab')}
+              onHoverClose={() => closePanel('store-collab')}
             />
           </div>
         </div>
