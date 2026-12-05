@@ -711,15 +711,251 @@ input[type="range"].glass-slider::-moz-range-thumb {
   }
 }
 
-.frontline-split {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: 0.75rem;
-  align-items: stretch;
+/* ── Frontline Schedule Widget ── */
+.frontline-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
 }
-@container (max-width: 330px) {
-  .frontline-split {
+.frontline-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 68% 62% at 14% 28%,
+    color-mix(in oklab, var(--fl-accent, var(--accent)) 16%, transparent) 0%,
+    transparent 72%
+  );
+  transition: opacity 0.24s var(--ease-out);
+}
+:root.light .frontline-card::before {
+  background: radial-gradient(
+    ellipse 68% 62% at 14% 28%,
+    color-mix(in oklab, var(--fl-accent, var(--accent)) 11%, transparent) 0%,
+    transparent 72%
+  );
+}
+
+.frontline-emblem {
+  position: relative;
+  width: 3.125rem;
+  height: 3.125rem;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.45rem;
+  line-height: 1;
+  background: color-mix(in oklab, var(--fl-accent, var(--accent)) 15%, var(--glass-inset));
+  border: 1px solid color-mix(in oklab, var(--fl-accent, var(--accent)) 40%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 22px -12px color-mix(in oklab, var(--fl-accent, var(--accent)) 55%, transparent);
+  transition:
+    transform 0.42s var(--ease-spring),
+    border-color 0.2s var(--ease-out),
+    box-shadow 0.24s var(--ease-out);
+}
+:root.light .frontline-emblem {
+  background: color-mix(in oklab, var(--fl-accent, var(--accent)) 11%, rgba(255, 255, 255, 0.72));
+  border-color: color-mix(in oklab, var(--fl-accent, var(--accent)) 30%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 8px 18px -12px color-mix(in oklab, var(--fl-accent, var(--accent)) 36%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .frontline-hero:hover .frontline-emblem {
+    transform: translateY(-2px) scale(1.04);
+  }
+}
+
+.frontline-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.frontline-countdown {
+  text-align: right;
+  flex-shrink: 0;
+}
+@container (max-width: 320px) {
+  .frontline-hero {
+    flex-wrap: wrap;
+  }
+  .frontline-countdown {
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    text-align: left;
+    padding-top: 0.125rem;
+  }
+}
+
+/* Native <progress> for 24h Frontline rotation window */
+progress.frontline-progress {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  inline-size: 100%;
+  block-size: 4px;
+  border: 0 solid;
+  border-radius: 9999px;
+  overflow: clip;
+  background: var(--glass-control);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.16);
+}
+progress.frontline-progress::-webkit-progress-bar {
+  background: transparent;
+}
+progress.frontline-progress::-webkit-progress-value {
+  background: var(--fl-accent, var(--accent));
+  border-radius: 9999px;
+  transition: inline-size 0.4s var(--ease-out);
+}
+progress.frontline-progress::-moz-progress-bar {
+  background: var(--fl-accent, var(--accent));
+  border-radius: 9999px;
+  transition: inline-size 0.4s var(--ease-out);
+}
+
+.frontline-icon {
+  display: inline-block;
+  line-height: 1;
+  flex-shrink: 0;
+}
+:root:not(.light) .frontline-icon {
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.28));
+}
+
+/* Upcoming 3-day rail with hairline dividers (zero nested boxes) */
+.frontline-upcoming {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--glass-border);
+}
+.frontline-upcoming-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-inline: 0.625rem;
+}
+.frontline-upcoming-item:first-child {
+  padding-inline-start: 0;
+}
+.frontline-upcoming-item:last-child {
+  padding-inline-end: 0;
+}
+.frontline-upcoming-item + .frontline-upcoming-item {
+  border-left: 1px solid var(--glass-border);
+}
+@container (max-width: 345px) {
+  .frontline-upcoming {
     grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+  .frontline-upcoming-item {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: 0;
+  }
+  .frontline-upcoming-item + .frontline-upcoming-item {
+    border-left: 0;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 0.4rem;
+  }
+}
+
+/* 8-day full cycle grid */
+.frontline-cycle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem 0.5rem;
+}
+.frontline-cycle-row {
+  display: grid;
+  grid-template-columns: 2.35rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+  padding: 0.3rem 0.5rem;
+  border-radius: 0.6875rem;
+  border: 1px solid transparent;
+  transition: background-color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+}
+.frontline-cycle-row:hover {
+  background: var(--glass-inset);
+}
+.frontline-cycle-row[data-today="true"] {
+  background: color-mix(in oklab, var(--fl-accent, var(--accent)) 14%, transparent);
+  border-color: color-mix(in oklab, var(--fl-accent, var(--accent)) 42%, transparent);
+}
+.frontline-cycle-day {
+  grid-column: 1;
+}
+.frontline-cycle-map {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.frontline-cycle-mode {
+  grid-column: 3;
+  flex-shrink: 0;
+  text-align: right;
+}
+@container (max-width: 404px) {
+  .frontline-cycle-grid {
+    gap: 0.375rem 0.5rem;
+  }
+  .frontline-cycle-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    gap: 0.15rem 0.375rem;
+    padding: 0.375rem 0.55rem;
+  }
+  .frontline-cycle-day {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .frontline-cycle-mode {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .frontline-cycle-map {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (forced-colors: active) {
+  .frontline-card::before {
+    display: none;
+  }
+  .frontline-emblem {
+    border-color: CanvasText;
+  }
+  progress.frontline-progress {
+    border: 1px solid CanvasText;
+  }
+  progress.frontline-progress::-webkit-progress-value {
+    background: Highlight;
+  }
+  progress.frontline-progress::-moz-progress-bar {
+    background: Highlight;
+  }
+  .frontline-cycle-row[data-today="true"] {
+    border-color: Highlight;
+    outline: 1px solid Highlight;
   }
 }
 
