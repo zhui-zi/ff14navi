@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, useRef } from 'react'
 import { useCountdown } from '../hooks/useCountdown'
 import { useCnEvents } from '../hooks/useCnEvents'
 import { useTheme } from '../hooks/useTheme'
@@ -298,144 +298,175 @@ function ActivityDetailTray({ activity, onClose }) {
   )
 }
 
-function VersionBanner({ patch, open, onToggle }) {
+function VersionBanner({ patch, open, onToggle, onClose }) {
   const { effective } = useTheme()
   const adapt = c => effective === 'light' ? adaptForLight(c) : c
+  const wrapRef = useRef(null)
+
+  useEffect(() => {
+    if (!open) return undefined
+    const onPointerDown = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) onClose()
+    }
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [open, onClose])
 
   return (
-    <div
-      className="glass-surface rounded-[1.35rem] overflow-hidden"
-      style={{
-        borderColor: open ? 'var(--accent-border)' : undefined,
-        transition: 'border-color 0.24s var(--ease-out)',
-      }}
-    >
-      <div className="px-4 sm:px-5 py-4 flex items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-expanded={open}
-          className="flex-1 min-w-0 flex items-center gap-3.5 text-left bg-transparent border-0 p-0 cursor-pointer"
-        >
-          <span
-            className="tabular-nums flex-shrink-0 px-3 py-1.5 rounded-xl text-[0.875rem] font-bold"
-            style={{
-              background: 'var(--accent-soft)',
-              border: '1px solid var(--accent-border)',
-              color: 'var(--accent-strong)',
-            }}
-          >
-            Patch {patch.version}
-          </span>
-
-          <div className="min-w-0">
-            <h2
-              className="font-bold tracking-tight truncate m-0"
-              style={{ fontSize: 'var(--text-heading)', color: 'var(--text-primary)' }}
-            >
-              {patch.title}
-            </h2>
-            <p className="text-[0.8125rem] m-0 mt-0.5 truncate" style={{ color: 'var(--text-muted)' }}>
-              国服当前版本 · {open ? '收起' : '展开'}摘要
-            </p>
-          </div>
-        </button>
-
-        <div className="flex items-center gap-2 flex-shrink-0">
-          <a
-            href={patch.notesUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glass-pill hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[0.8125rem] font-medium"
-          >
-            更新说明 ↗
-          </a>
+    <div ref={wrapRef} className="relative">
+      <div
+        className="glass-surface rounded-[1.35rem]"
+        style={{
+          borderColor: open ? 'var(--accent-border)' : undefined,
+          transition: 'border-color 0.24s var(--ease-out)',
+        }}
+      >
+        <div className="px-4 sm:px-5 py-4 flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={onToggle}
-            className="glass-icon-btn w-8 h-8"
-            aria-label={open ? '收起版本更新摘要' : '展开版本更新摘要'}
             aria-expanded={open}
+            className="flex-1 min-w-0 flex items-center gap-3.5 text-left bg-transparent border-0 p-0 cursor-pointer"
           >
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+            <span
+              className="tabular-nums flex-shrink-0 px-3 py-1.5 rounded-xl text-[0.875rem] font-bold"
               style={{
-                transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
-                transition: 'transform 0.42s var(--ease-spring)',
+                background: 'var(--accent-soft)',
+                border: '1px solid var(--accent-border)',
+                color: 'var(--accent-strong)',
               }}
-              aria-hidden="true"
             >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
+              Patch {patch.version}
+            </span>
+
+            <div className="min-w-0">
+              <h2
+                className="font-bold tracking-tight truncate m-0"
+                style={{ fontSize: 'var(--text-heading)', color: 'var(--text-primary)' }}
+              >
+                {patch.title}
+              </h2>
+              <p className="text-[0.8125rem] m-0 mt-0.5 truncate" style={{ color: 'var(--text-muted)' }}>
+                国服当前版本 · {open ? '收起' : '展开'}摘要
+              </p>
+            </div>
           </button>
+
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <a
+              href={patch.notesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-pill hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[0.8125rem] font-medium"
+            >
+              更新说明 ↗
+            </a>
+            <button
+              type="button"
+              onClick={onToggle}
+              className="glass-icon-btn w-8 h-8"
+              aria-label={open ? '收起版本更新摘要' : '展开版本更新摘要'}
+              aria-expanded={open}
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={{
+                  transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.42s var(--ease-spring)',
+                }}
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Smooth in-flow patch notes expand/collapse drawer */}
+      {/* Floating glass popover — keeps NewsBoard height untouched */}
       <div
-        className="collapse-drawer"
+        className="patch-popover rounded-[1.35rem] p-4 sm:p-5"
         data-open={open}
         aria-hidden={!open}
         inert={open ? undefined : ''}
       >
-        <div className="collapse-drawer-inner">
-          <div
-            className="collapse-drawer-content px-4 sm:px-5 pb-4 pt-3.5"
-            style={{ borderTop: '1px solid var(--glass-border)' }}
-          >
-            <div
-              key={open ? 'open' : 'closed'}
-              className="stagger-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
-            >
-              {patch.notes.map(section => {
-                const c = adapt(section.color)
-                return (
-                  <div key={section.category} className="glass-inset rounded-xl p-3">
-                    <div className="flex items-center gap-2 mb-2">
-                      <span
-                        className="w-2 h-2 rounded-full flex-shrink-0"
-                        style={{ background: c }}
-                        aria-hidden="true"
-                      />
-                      <span className="text-[0.8125rem] font-semibold" style={{ color: 'var(--text-primary)' }}>
-                        {section.category}
-                      </span>
-                    </div>
-                    <ul className="space-y-1.5 m-0 p-0 list-none">
-                      {section.items.map((item, i) => (
-                        <li
-                          key={i}
-                          className="text-[0.8125rem] leading-relaxed pl-3 relative"
-                          style={{ color: 'var(--text-secondary)' }}
-                        >
-                          <span className="absolute left-0" style={{ color: 'var(--text-faint)' }}>·</span>
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )
-              })}
-            </div>
-            <div className="mt-3 flex justify-end">
-              <a
-                href={patch.notesUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[0.8125rem] font-medium hover:underline"
-                style={{ color: 'var(--accent-strong)' }}
-              >
-                查看完整官方更新说明 →
-              </a>
-            </div>
+        <div className="flex items-center justify-between gap-2 mb-3.5">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-[0.875rem] font-semibold truncate" style={{ color: 'var(--text-primary)' }}>
+              Patch {patch.version} · {patch.title} 更新摘要
+            </span>
           </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="glass-icon-btn w-7 h-7"
+            aria-label="关闭更新摘要"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div
+          key={open ? 'open' : 'closed'}
+          className="stagger-grid grid grid-cols-1 sm:grid-cols-2 gap-3"
+        >
+          {patch.notes.map(section => {
+            const c = adapt(section.color)
+            return (
+              <div key={section.category} className="glass-inset rounded-xl p-3">
+                <div className="flex items-center gap-2 mb-2">
+                  <span
+                    className="w-2 h-2 rounded-full flex-shrink-0"
+                    style={{ background: c }}
+                    aria-hidden="true"
+                  />
+                  <span className="text-[0.8125rem] font-semibold" style={{ color: 'var(--text-primary)' }}>
+                    {section.category}
+                  </span>
+                </div>
+                <ul className="space-y-1.5 m-0 p-0 list-none">
+                  {section.items.map((item, i) => (
+                    <li
+                      key={i}
+                      className="text-[0.8125rem] leading-relaxed pl-3 relative"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
+                      <span className="absolute left-0" style={{ color: 'var(--text-faint)' }}>·</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          })}
+        </div>
+
+        <div className="mt-3.5 pt-3 flex justify-end" style={{ borderTop: '1px solid var(--glass-border)' }}>
+          <a
+            href={patch.notesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[0.8125rem] font-medium hover:underline"
+            style={{ color: 'var(--accent-strong)' }}
+          >
+            查看完整官方更新说明 →
+          </a>
         </div>
       </div>
     </div>
@@ -480,6 +511,7 @@ export default function DashboardSection() {
             patch={patch}
             open={bannerOpen}
             onToggle={() => setBannerOpen(v => !v)}
+            onClose={() => setBannerOpen(false)}
           />
         </div>
 

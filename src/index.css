@@ -602,11 +602,55 @@ input[type="range"].glass-slider::-moz-range-thumb {
 .bento-cell {
   position: relative;
   min-width: 0;
+  z-index: 1;
 }
-.bento-acts   { grid-area: acts; }
-.bento-banner { grid-area: banner; overflow: visible; }
-.bento-bottom { grid-area: bottom; }
-.bento-news   { grid-area: news; min-width: 0; }
+.bento-acts   { grid-area: acts; z-index: 10; }
+.bento-banner { grid-area: banner; overflow: visible; z-index: 25; }
+.bento-bottom { grid-area: bottom; z-index: 5; }
+.bento-news   { grid-area: news; min-width: 0; z-index: 5; }
+
+/* Floating Patch Notes Overlay (never alters sibling NewsBoard height) */
+.patch-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  max-height: min(68dvh, 32rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform-origin: top center;
+  background: var(--glass-panel-solid);
+  border: 1px solid var(--accent-border);
+  box-shadow: var(--glass-highlight), 0 26px 60px -18px rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.22s var(--ease-out),
+    transform 0.4s var(--ease-spring);
+}
+:root.light .patch-popover {
+  box-shadow: var(--glass-highlight), 0 24px 48px -18px rgba(15, 23, 42, 0.24);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .patch-popover {
+    transform: translateY(-10px) scale(0.975);
+  }
+  .patch-popover[data-open="true"] {
+    transform: translateY(0) scale(1);
+  }
+}
+.patch-popover[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .patch-popover {
+    transition-duration: 0.1s;
+  }
+}
 
 .acts-grid {
   display: grid;

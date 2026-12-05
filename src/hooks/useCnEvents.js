@@ -21,8 +21,20 @@ function computeRemainingRatio(startVal, endVal, now) {
   return Math.max(0, Math.min(1, remaining / total))
 }
 
+// Infer the next major patch release target for activities ending before next-patch maintenance.
+function getNextPatchTarget(list) {
+  const nextPatch = list.find(item => item.id === 'next-patch')
+  const target = nextPatch?.countdowns?.[0]?.target ?? nextPatch?.endAt ?? null
+  return parseDate(target)
+}
+
+function endsAtNextPatchMaintenance(activity) {
+  return Array.isArray(activity.dates)
+    && activity.dates.some(line => /版本维护开始前|维护开始前/.test(line))
+}
+
 // Build countdown rows from either explicit countdown definitions or startAt/endAt bounds.
-function buildRows(activity, now) {
+function buildRows(activity, now, effectiveEndAt, inferredDaysOnly) {
   if (Array.isArray(activity.countdowns)) {
     return activity.countdowns
       .map(row => {
@@ -40,14 +52,15 @@ function buildRows(activity, now) {
 
   const rows = []
   const startAt = parseDate(activity.startAt)
-  const endAt = parseDate(activity.endAt)
+  const endAt = parseDate(effectiveEndAt)
+  const daysOnly = Boolean(activity.daysOnly || inferredDaysOnly)
 
   if (startAt && startAt.getTime() > now) {
     rows.push({
       label: '距开始',
       target: startAt,
       expired: '已开始',
-      daysOnly: Boolean(activity.daysOnly),
+      daysOnly,
     })
   }
   if (endAt) {
@@ -55,21 +68,30 @@ function buildRows(activity, now) {
       label: '距结束',
       target: endAt,
       expired: '已结束',
-      daysOnly: Boolean(activity.daysOnly),
+      daysOnly,
     })
   }
   return rows
 }
 
 // Determine whether a configured activity has passed its end boundary and should be hidden.
-function isExpired(activity, rows, now) {
+function isExpired(activity, rows, now, effectiveEndAt) {
   if (activity.autoHide === false) return false
-  const endAt = parseDate(activity.endAt)
+  const endAt = parseDate(effectiveEndAt)
   if (endAt) return endAt.getTime() <= now
   if (Array.isArray(activity.countdowns) && rows.length > 0) {
     return rows.every(row => row.target.getTime() <= now)
   }
   return false
+}
+
+// Primary remaining milliseconds used to sort activity cards (soonest deadline first).
+function getRemainingMs(rows, effectiveEndAt, now) {
+  const nextRow = rows?.find(row => row.target.getTime() > now)
+  if (nextRow) return nextRow.target.getTime() - now
+  const endAt = parseDate(effectiveEndAt)
+  if (endAt && endAt.getTime() > now) return endAt.getTime() - now
+  return Number.POSITIVE_INFINITY
 }
 
 // Find the next upcoming transition timestamp so open tabs auto-refresh on stage boundaries.
@@ -110,9 +132,11 @@ export function useCnEvents() {
 
   const activities = useMemo(() => {
     const list = cnEvents.activities ?? []
+    const nextPatchTarget = getNextPatchTarget(list)
     const resolved = []
 
-    for (const item of list) {
+    for (let index = 0; index < list.length; index++) {
+      const item = list[index]
       if (item.type === 'gold-trial') {
         resolved.push({
           id: item.id ?? 'gold-trial',
@@ -123,13 +147,17 @@ export function useCnEvents() {
           dates: goldTrial.dates,
           rows: goldTrial.rows,
           remainingRatio: computeRemainingRatio(goldTrialData.challengeStart, goldTrialData.registrationEnd, now),
+          remainingMs: getRemainingMs(goldTrial.rows, goldTrialData.registrationEnd, now),
+          orderIndex: index,
           url: item.url,
         })
         continue
       }
 
-      const rows = buildRows(item, now)
-      if (isExpired(item, rows, now)) continue
+      const inferredNextPatch = !item.endAt && nextPatchTarget && endsAtNextPatchMaintenance(item)
+      const effectiveEndAt = item.endAt ?? (inferredNextPatch ? nextPatchTarget : null)
+      const rows = buildRows(item, now, effectiveEndAt, inferredNextPatch)
+      if (isExpired(item, rows, now, effectiveEndAt)) continue
 
       resolved.push({
         id: item.id,
@@ -139,11 +167,15 @@ export function useCnEvents() {
         subtitle: item.subtitle,
         dates: item.dates ?? [],
         rows,
-        remainingRatio: computeRemainingRatio(item.startAt, item.endAt, now),
+        remainingRatio: computeRemainingRatio(item.startAt, effectiveEndAt, now),
+        remainingMs: getRemainingMs(rows, effectiveEndAt, now),
+        orderIndex: index,
         url: item.url,
       })
     }
 
+    // Automatically sort by remaining time ascending (most urgent deadline first), keeping source order on ties
+    resolved.sort((a, b) => (a.remainingMs - b.remainingMs) || (a.orderIndex - b.orderIndex))
     return resolved
   }, [goldTrial, now])
 
