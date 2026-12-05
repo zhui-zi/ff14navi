@@ -9,6 +9,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 :root {
   color-scheme: dark;
+  interpolate-size: allow-keywords;
 
   /* ── Canvas & Atmospheric Backdrop ── */
   --canvas-bg: #06080E;
@@ -78,11 +79,26 @@
   --text-body: 0.875rem;
   --text-sm: 0.8125rem;
 
-  /* ── Easing ── */
+  /* ── Easing & Motion Tokens ── */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.85, 0.25, 1);
+  /* Fallback curve; overridden by physics-based linear() spring where supported */
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --ease-drawer: cubic-bezier(0.22, 1, 0.36, 1);
 
   accent-color: var(--accent);
   scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    /* Gently damped Apple-style UI spring (subtle settle, zero cartoon wobble) */
+    --ease-spring: linear(
+      0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.3%,
+      1.041 21.8%, 1.045 24.4%, 1.031 28.4%, 1.006 36.1%, 0.996 44.1%,
+      0.999 57.5%, 1
+    );
+  }
 }
 
 /* ── Palette: 耀金 (Gold) Dark ── */
@@ -428,7 +444,8 @@ input[type="range"].glass-slider::-moz-range-thumb {
     background-color 0.18s var(--ease-out),
     border-color 0.18s var(--ease-out),
     color 0.18s var(--ease-out),
-    transform 0.16s var(--ease-out);
+    box-shadow 0.2s var(--ease-out),
+    transform 0.36s var(--ease-spring);
 }
 .glass-pill:hover {
   background: var(--glass-control-hover);
@@ -436,7 +453,8 @@ input[type="range"].glass-slider::-moz-range-thumb {
   color: var(--text-primary);
 }
 .glass-pill:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
+  transition-duration: 0.1s;
 }
 .glass-pill[data-active="true"] {
   background: var(--glass-control-active);
@@ -462,7 +480,7 @@ input[type="range"].glass-slider::-moz-range-thumb {
     background-color 0.18s var(--ease-out),
     border-color 0.18s var(--ease-out),
     color 0.18s var(--ease-out),
-    transform 0.16s var(--ease-out);
+    transform 0.36s var(--ease-spring);
 }
 .glass-icon-btn:hover {
   background: var(--glass-control-hover);
@@ -470,7 +488,8 @@ input[type="range"].glass-slider::-moz-range-thumb {
   color: var(--text-primary);
 }
 .glass-icon-btn:active {
-  transform: scale(0.92);
+  transform: scale(0.90);
+  transition-duration: 0.1s;
 }
 
 .glass-btn-primary {
@@ -480,15 +499,16 @@ input[type="range"].glass-slider::-moz-range-thumb {
   font-weight: 600;
   transition:
     filter 0.18s var(--ease-out),
-    transform 0.16s var(--ease-out),
-    box-shadow 0.2s var(--ease-out);
+    transform 0.36s var(--ease-spring),
+    box-shadow 0.22s var(--ease-out);
 }
 .glass-btn-primary:hover {
   filter: brightness(1.08);
   box-shadow: 0 8px 22px -8px var(--accent-glow);
 }
 .glass-btn-primary:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
+  transition-duration: 0.1s;
 }
 
 /* Segmented toggle group (matches 每天/每周/累计 pill group in reference) */
@@ -654,25 +674,105 @@ input[type="range"].glass-slider::-moz-range-thumb {
   }
 }
 
-/* Activity card hover & progress track */
+/* Activity card hover, specular glass sheen & progress track */
 .activity-card {
+  position: relative;
+  overflow: hidden;
   background: var(--glass-panel);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-highlight);
   backdrop-filter: blur(22px) saturate(155%);
   -webkit-backdrop-filter: blur(22px) saturate(155%);
   transition:
-    background-color 0.2s var(--ease-out),
-    border-color 0.2s var(--ease-out),
-    transform 0.18s var(--ease-out);
+    background-color 0.22s var(--ease-out),
+    border-color 0.22s var(--ease-out),
+    box-shadow 0.24s var(--ease-out),
+    transform 0.42s var(--ease-spring);
+}
+.activity-card::before {
+  content: '';
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 58%
+  );
+  transform: translateX(-65%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.65s var(--ease-out), opacity 0.3s var(--ease-out);
+}
+:root.light .activity-card::before {
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 58%
+  );
 }
 .activity-card:hover {
   background: var(--glass-panel-elevated);
   border-color: var(--glass-border-strong);
+  box-shadow: var(--glass-highlight), 0 12px 26px -14px rgba(0, 0, 0, 0.55);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .activity-card:hover {
+    transform: translateY(-2px);
+  }
+  .activity-card:hover::before {
+    transform: translateX(65%);
+    opacity: 1;
+  }
+  .activity-card:active {
+    transform: scale(0.98);
+    transition-duration: 0.12s;
+  }
 }
 .activity-card[data-open="true"] {
   background: var(--glass-panel-elevated);
   border-color: var(--card-accent-border, var(--glass-border-strong));
+  box-shadow: var(--glass-highlight), 0 0 0 1px var(--card-accent-border, transparent), 0 14px 30px -14px rgba(0, 0, 0, 0.6);
+}
+
+/* ── Silky Intrinsic-Height Expand / Collapse Drawer ──
+   Uses CSS Grid 0fr <-> 1fr (cross-browser) paired with opacity + subtle rise */
+.collapse-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.36s var(--ease-drawer),
+    opacity 0.24s var(--ease-out),
+    margin-top 0.36s var(--ease-drawer);
+}
+.collapse-drawer[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.collapse-drawer-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+.collapse-drawer-content {
+  transition: transform 0.38s var(--ease-drawer), opacity 0.24s var(--ease-out);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .collapse-drawer[data-open="false"] .collapse-drawer-content {
+    transform: translateY(-8px) scale(0.985);
+    opacity: 0;
+  }
+  .collapse-drawer[data-open="true"] .collapse-drawer-content {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collapse-drawer,
+  .collapse-drawer-content {
+    transition: none !important;
+  }
 }
 
 .quota-track {
@@ -685,7 +785,10 @@ input[type="range"].glass-slider::-moz-range-thumb {
 .quota-fill {
   height: 100%;
   border-radius: 9999px;
-  transition: width 0.35s var(--ease-out);
+  transition: width 0.5s var(--ease-out), filter 0.2s var(--ease-out);
+}
+.activity-card:hover .quota-fill {
+  filter: brightness(1.14);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -728,22 +831,27 @@ input[type="range"].glass-slider::-moz-range-thumb {
   color: var(--chip-text);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   transition:
-    transform 0.18s var(--ease-out),
+    transform 0.38s var(--ease-spring),
     background-color 0.18s var(--ease-out),
     border-color 0.18s var(--ease-out),
-    box-shadow 0.2s var(--ease-out);
+    box-shadow 0.22s var(--ease-out);
 }
 .link-chip:hover {
-  transform: translateY(-1.5px);
   background: var(--glass-control-hover);
   border-color: var(--glass-border-strong);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 18px -10px rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 20px -12px rgba(0, 0, 0, 0.58);
 }
-.link-chip:active {
-  transform: scale(0.97);
+@media (prefers-reduced-motion: no-preference) {
+  .link-chip:hover {
+    transform: translateY(-2px);
+  }
+  .link-chip:active {
+    transform: scale(0.96);
+    transition-duration: 0.1s;
+  }
 }
 :root.light .link-chip:hover {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 18px -12px rgba(15, 23, 42, 0.20);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 10px 20px -12px rgba(15, 23, 42, 0.22);
 }
 
 .chip-dot {
@@ -753,6 +861,13 @@ input[type="range"].glass-slider::-moz-range-thumb {
   background: var(--chip-dot);
   flex-shrink: 0;
   opacity: 0.9;
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.2s var(--ease-out);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .link-chip:hover .chip-dot {
+    transform: scale(1.3);
+    box-shadow: 0 0 8px var(--chip-dot);
+  }
 }
 
 /* Dark tinted glass chip variants */
@@ -897,19 +1012,113 @@ dialog.glass-dialog[open]:where(:not([data-closing]))::backdrop {
 }
 
 @keyframes glass-enter {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(12px) scale(0.988); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes tray-swap-in {
+  from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+
+@keyframes icon-spring-in {
+  from { opacity: 0; transform: rotate(-75deg) scale(0.55); }
+  to   { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+
+@keyframes fortune-pop {
+  from { opacity: 0; transform: scale(0.84) translateY(6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes silk-breathe {
+  0%, 100% { opacity: 0.85; transform: translateY(0px); }
+  50%      { opacity: 1;    transform: translateY(-8px); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .bento-cell {
-    animation: glass-enter 0.36s var(--ease-out) both;
+    animation: glass-enter 0.44s var(--ease-out) both;
   }
-  .bento-cell:nth-child(2) { animation-delay: 45ms; }
-  .bento-cell:nth-child(3) { animation-delay: 90ms; }
-  .bento-cell:nth-child(4) { animation-delay: 135ms; }
+  .bento-cell:nth-child(2) { animation-delay: 55ms; }
+  .bento-cell:nth-child(3) { animation-delay: 110ms; }
+  .bento-cell:nth-child(4) { animation-delay: 165ms; }
 
-  .category-block {
-    animation: glass-enter 0.34s var(--ease-out) both;
+  /* Dynamic sibling stagger using sibling-index() with @supports fallback */
+  .stagger-grid > * {
+    --stagger-step: 38ms;
+    animation: glass-enter 0.38s var(--ease-out) both;
+  }
+  @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+    .stagger-grid > * {
+      animation-delay: calc(min(sibling-index() - 1, 8) * var(--stagger-step));
+    }
+  }
+  @supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+    .stagger-grid > *:nth-child(1) { animation-delay: 0ms; }
+    .stagger-grid > *:nth-child(2) { animation-delay: 38ms; }
+    .stagger-grid > *:nth-child(3) { animation-delay: 76ms; }
+    .stagger-grid > *:nth-child(4) { animation-delay: 114ms; }
+    .stagger-grid > *:nth-child(5) { animation-delay: 152ms; }
+    .stagger-grid > *:nth-child(6) { animation-delay: 190ms; }
+    .stagger-grid > *:nth-child(7) { animation-delay: 228ms; }
+    .stagger-grid > *:nth-child(8) { animation-delay: 266ms; }
+    .stagger-grid > *:nth-child(n+9) { animation-delay: 304ms; }
+  }
+
+  .tray-swap {
+    animation: tray-swap-in 0.24s var(--ease-out) both;
+  }
+
+  .icon-spring-in {
+    display: inline-flex;
+    animation: icon-spring-in 0.44s var(--ease-spring) both;
+  }
+
+  .fortune-reveal-badge {
+    animation: fortune-pop 0.48s var(--ease-spring) both;
+  }
+
+  .silk-ambient-glow {
+    animation: silk-breathe 22s ease-in-out infinite;
+    transform-origin: center;
+  }
+}
+
+.brand-emblem {
+  transition: transform 0.5s var(--ease-spring), border-color 0.2s var(--ease-out), box-shadow 0.24s var(--ease-out);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-link:hover .brand-emblem {
+    transform: rotate(45deg) scale(1.06);
+    border-color: var(--accent-border);
+    box-shadow: var(--glass-highlight), 0 0 18px -4px var(--accent-glow);
+  }
+}
+
+.news-row-link {
+  transition: background-color 0.18s var(--ease-out), padding-left 0.24s var(--ease-out);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .news-row-link:hover {
+    padding-left: 1.2rem;
+  }
+}
+
+.fortune-crystal-btn {
+  transition: background-color 0.22s var(--ease-out), border-color 0.22s var(--ease-out);
+}
+.fortune-crystal-orb {
+  transition: transform 0.52s var(--ease-spring), box-shadow 0.28s var(--ease-out);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fortune-crystal-btn:hover .fortune-crystal-orb {
+    transform: rotate(45deg) scale(1.1);
+    box-shadow: 0 0 24px -2px var(--accent-glow);
+  }
+  .fortune-crystal-btn:active .fortune-crystal-orb {
+    transform: rotate(20deg) scale(0.95);
+    transition-duration: 0.1s;
   }
 }
 
@@ -954,11 +1163,13 @@ dialog.glass-dialog[open]:where(:not([data-closing]))::backdrop {
   -webkit-backdrop-filter: blur(24px) saturate(165%);
   max-width: calc(100vw - 1.5rem);
   white-space: nowrap;
-  transition: opacity 0.22s var(--ease-out), transform 0.22s var(--ease-out);
+  transition:
+    opacity 0.26s var(--ease-out),
+    transform 0.44s var(--ease-spring);
 }
 .eorzea-dock[data-visible="false"] {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(14px) scale(0.94);
   pointer-events: none;
 }
 :root.light .eorzea-dock {

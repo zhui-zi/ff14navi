@@ -111,7 +111,7 @@ export default function NewsBoard({ noWrap = false }) {
 
       {/* Items */}
       {!loading && !error && (
-        <ul className="flex-1 flex flex-col m-0 p-0 list-none">
+        <ul key={server} className="stagger-grid flex-1 flex flex-col m-0 p-0 list-none">
           {items.map((item, i) => (
             <li
               key={i}
@@ -122,8 +122,7 @@ export default function NewsBoard({ noWrap = false }) {
                 href={item.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col flex-1 justify-center px-4 py-3 gap-1 w-full min-w-0 hover:bg-[var(--glass-control)]"
-                style={{ transition: 'background-color 0.16s var(--ease-out)' }}
+                className="news-row-link flex flex-col flex-1 justify-center px-4 py-3 gap-1 w-full min-w-0 hover:bg-[var(--glass-control)]"
               >
                 <span
                   className="text-[0.875rem] leading-snug line-clamp-2 font-medium"

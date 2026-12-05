@@ -278,11 +278,10 @@ export default function DailyFortune({ noWrap = false }) {
         <button
           type="button"
           onClick={handleReveal}
-          className="glass-inset flex-1 w-full rounded-2xl py-6 px-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-[var(--glass-control)]"
-          style={{ transition: 'background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out)' }}
+          className="fortune-crystal-btn glass-inset flex-1 w-full rounded-2xl py-6 px-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-[var(--glass-control)]"
         >
           <span
-            className="w-10 h-10 rounded-full flex items-center justify-center"
+            className="fortune-crystal-orb w-10 h-10 rounded-full flex items-center justify-center"
             style={{
               background: 'var(--accent-soft)',
               border: '1px solid var(--accent-border)',
@@ -306,7 +305,7 @@ export default function DailyFortune({ noWrap = false }) {
           {/* Grade + Interpretation */}
           <div className="flex items-center gap-3.5">
             <div
-              className="flex-shrink-0 px-3 py-2 rounded-2xl text-center"
+              className="fortune-reveal-badge flex-shrink-0 px-3 py-2 rounded-2xl text-center"
               style={{
                 background: `${accent}1A`,
                 border: `1px solid ${accent}44`,
@@ -320,7 +319,7 @@ export default function DailyFortune({ noWrap = false }) {
               </div>
             </div>
             <p
-              className="text-[0.8125rem] leading-relaxed m-0 line-clamp-3"
+              className="tray-swap text-[0.8125rem] leading-relaxed m-0 line-clamp-3"
               style={{ color: 'var(--text-secondary)' }}
             >
               {fortune.text}
@@ -328,7 +327,7 @@ export default function DailyFortune({ noWrap = false }) {
           </div>
 
           {/* 4-column (2x2 on narrow cards) inset telemetry tiles */}
-          <div className="fortune-meta-grid">
+          <div className="fortune-meta-grid stagger-grid">
             {[
               { label: '幸运职业', value: `${fortune.job.name}`, sub: ROLE_LABEL[fortune.job.role], color: adapt(fortune.job.color) },
               { label: '幸运副本', value: fortune.dungeon, color: 'var(--text-primary)' },

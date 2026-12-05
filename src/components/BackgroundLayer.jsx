@@ -89,6 +89,7 @@ export default function BackgroundLayer({ imageUrl, blur = 4, dim = 36, effectiv
           stroke="url(#ribbon-edge-1)"
           strokeWidth="26"
           filter="url(#silk-glow)"
+          className="silk-ambient-glow"
         />
         <path
           d="M-120 820 C 280 710, 620 510, 1560 220"
@@ -102,6 +103,8 @@ export default function BackgroundLayer({ imageUrl, blur = 4, dim = 36, effectiv
           stroke="url(#ribbon-edge-2)"
           strokeWidth="18"
           filter="url(#silk-glow)"
+          className="silk-ambient-glow"
+          style={{ animationDelay: '-10s' }}
         />
         <path
           d="M-100 180 C 360 340, 820 120, 1540 390"

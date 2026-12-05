@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import { useCountdown } from '../hooks/useCountdown'
 import { useCnEvents } from '../hooks/useCnEvents'
 import { useTheme } from '../hooks/useTheme'
@@ -79,12 +79,17 @@ function ActivityCard({ activity, active, onSelect }) {
       className="activity-card text-left w-full rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 min-w-0"
       style={{ '--card-accent-border': `${accent}88` }}
     >
-      {/* Top row: dot + title + chevron */}
+      {/* Top row: dot + title + spring chevron */}
       <div className="flex items-start justify-between gap-2 w-full">
         <div className="flex items-center gap-2 min-w-0">
           <span
             className="w-2 h-2 rounded-full flex-shrink-0"
-            style={{ background: accent, boxShadow: `0 0 8px ${accent}88` }}
+            style={{
+              background: accent,
+              boxShadow: `0 0 8px ${accent}88`,
+              transform: active ? 'scale(1.25)' : 'scale(1)',
+              transition: 'transform 0.36s var(--ease-spring)',
+            }}
             aria-hidden="true"
           />
           <span
@@ -107,7 +112,7 @@ function ActivityCard({ activity, active, onSelect }) {
           style={{
             color: active ? accent : 'var(--text-muted)',
             transform: active ? 'rotate(180deg)' : 'rotate(0deg)',
-            transition: 'transform 0.2s var(--ease-out), color 0.2s var(--ease-out)',
+            transition: 'transform 0.42s var(--ease-spring), color 0.2s var(--ease-out)',
           }}
           aria-hidden="true"
         >
@@ -155,119 +160,138 @@ function ActivityCard({ activity, active, onSelect }) {
 
 function ActivityDetailTray({ activity, onClose }) {
   const { effective } = useTheme()
-  if (!activity) return null
-  const accent = effective === 'light' ? adaptForLight(activity.accent) : activity.accent
-  const pct = typeof activity.remainingRatio === 'number'
-    ? Math.round(activity.remainingRatio * 100)
+  // Retain the last displayed activity while the collapse transition finishes
+  const [cached, setCached] = useState(activity)
+
+  useEffect(() => {
+    if (activity) setCached(activity)
+  }, [activity])
+
+  const open = Boolean(activity)
+  const shown = activity ?? cached
+  if (!shown) return null
+
+  const accent = effective === 'light' ? adaptForLight(shown.accent) : shown.accent
+  const pct = typeof shown.remainingRatio === 'number'
+    ? Math.round(shown.remainingRatio * 100)
     : null
 
   return (
     <div
-      className="glass-shell rounded-2xl p-4 sm:p-5 mt-2.5"
-      style={{ borderColor: `${accent}55` }}
+      className="collapse-drawer"
+      data-open={open}
+      aria-hidden={!open}
+      inert={open ? undefined : ''}
+      style={{ marginTop: open ? '0.625rem' : '0px' }}
     >
-      <div className="flex items-start justify-between gap-3 mb-3.5">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span
-              className="w-2.5 h-2.5 rounded-full flex-shrink-0"
-              style={{ background: accent, boxShadow: `0 0 10px ${accent}` }}
-              aria-hidden="true"
-            />
-            <h3 className="text-[1.0625rem] font-bold m-0" style={{ color: 'var(--text-primary)' }}>
-              {activity.title}
-            </h3>
-            <span className="text-[0.8125rem] font-medium" style={{ color: accent }}>
-              {activity.badge}
-            </span>
-          </div>
-          {activity.subtitle && (
-            <p className="text-[0.875rem] mt-1 mb-0" style={{ color: 'var(--text-secondary)' }}>
-              {activity.subtitle}
-            </p>
-          )}
-        </div>
-
-        <button
-          type="button"
-          onClick={onClose}
-          className="glass-icon-btn w-8 h-8"
-          aria-label="收起活动详情"
-          title="收起"
+      <div className="collapse-drawer-inner">
+        <div
+          className="collapse-drawer-content glass-shell rounded-2xl p-4 sm:p-5"
+          style={{ borderColor: `${accent}55` }}
         >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      {/* Progress summary when timed */}
-      {pct !== null && (
-        <div className="mb-3.5">
-          <div className="flex items-baseline justify-between text-[0.8125rem] mb-1.5">
-            <span style={{ color: 'var(--text-muted)' }}>活动周期剩余进度</span>
-            <span className="tabular-nums font-semibold" style={{ color: accent }}>
-              剩余 {pct}%
-            </span>
-          </div>
-          <div className="quota-track" style={{ height: '6px' }}>
-            <div
-              className="quota-fill"
-              style={{
-                width: `${Math.max(3, pct)}%`,
-                background: accent,
-                boxShadow: effective === 'dark' ? `0 0 12px ${accent}99` : 'none',
-              }}
-            />
-          </div>
-        </div>
-      )}
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-start">
-        {/* Left/Center: Schedule & Rewards */}
-        {activity.dates?.length > 0 && (
-          <div className="glass-inset rounded-xl p-3.5 md:col-span-2 flex flex-col gap-2">
-            {activity.dates.map((line, i) => {
-              const sep = line.indexOf('：')
-              const hasLabel = sep > 0 && sep <= 8
-              return (
-                <div key={i} className="flex items-baseline gap-2.5 text-[0.875rem] leading-relaxed">
-                  {hasLabel ? (
-                    <span className="text-[0.8125rem] font-semibold flex-shrink-0 min-w-[4.5rem]" style={{ color: accent }}>
-                      {line.slice(0, sep)}
-                    </span>
-                  ) : (
-                    <span className="text-[0.8125rem] flex-shrink-0" style={{ color: accent }} aria-hidden="true">·</span>
-                  )}
-                  <span style={{ color: 'var(--text-secondary)' }}>
-                    {hasLabel ? line.slice(sep + 1) : line}
+          <div key={shown.id} className="tray-swap">
+            <div className="flex items-start justify-between gap-3 mb-3.5">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span
+                    className="w-2.5 h-2.5 rounded-full flex-shrink-0"
+                    style={{ background: accent, boxShadow: `0 0 10px ${accent}` }}
+                    aria-hidden="true"
+                  />
+                  <h3 className="text-[1.0625rem] font-bold m-0" style={{ color: 'var(--text-primary)' }}>
+                    {shown.title}
+                  </h3>
+                  <span className="text-[0.8125rem] font-medium" style={{ color: accent }}>
+                    {shown.badge}
                   </span>
                 </div>
-              )
-            })}
+                {shown.subtitle && (
+                  <p className="text-[0.875rem] mt-1 mb-0" style={{ color: 'var(--text-secondary)' }}>
+                    {shown.subtitle}
+                  </p>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={onClose}
+                className="glass-icon-btn w-8 h-8"
+                aria-label="收起活动详情"
+                title="收起"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            {pct !== null && (
+              <div className="mb-3.5">
+                <div className="flex items-baseline justify-between text-[0.8125rem] mb-1.5">
+                  <span style={{ color: 'var(--text-muted)' }}>活动周期剩余进度</span>
+                  <span className="tabular-nums font-semibold" style={{ color: accent }}>
+                    剩余 {pct}%
+                  </span>
+                </div>
+                <div className="quota-track" style={{ height: '6px' }}>
+                  <div
+                    className="quota-fill"
+                    style={{
+                      width: `${Math.max(3, pct)}%`,
+                      background: accent,
+                      boxShadow: effective === 'dark' ? `0 0 12px ${accent}99` : 'none',
+                    }}
+                  />
+                </div>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-start">
+              {shown.dates?.length > 0 && (
+                <div className="glass-inset rounded-xl p-3.5 md:col-span-2 flex flex-col gap-2">
+                  {shown.dates.map((line, i) => {
+                    const sep = line.indexOf('：')
+                    const hasLabel = sep > 0 && sep <= 8
+                    return (
+                      <div key={i} className="flex items-baseline gap-2.5 text-[0.875rem] leading-relaxed">
+                        {hasLabel ? (
+                          <span className="text-[0.8125rem] font-semibold flex-shrink-0 min-w-[4.5rem]" style={{ color: accent }}>
+                            {line.slice(0, sep)}
+                          </span>
+                        ) : (
+                          <span className="text-[0.8125rem] flex-shrink-0" style={{ color: accent }} aria-hidden="true">·</span>
+                        )}
+                        <span style={{ color: 'var(--text-secondary)' }}>
+                          {hasLabel ? line.slice(sep + 1) : line}
+                        </span>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+
+              <div className={`flex flex-col gap-2.5 ${shown.dates?.length ? '' : 'md:col-span-3'}`}>
+                {shown.rows?.map((r, i) => (
+                  <CountdownDetail key={i} {...r} accentColor={accent} />
+                ))}
+
+                {shown.url && (
+                  <a
+                    href={shown.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="glass-pill inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-[0.875rem] font-semibold"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    <span>前往活动详情</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
-        )}
-
-        {/* Right: Live Countdowns + Action Link */}
-        <div className={`flex flex-col gap-2.5 ${activity.dates?.length ? '' : 'md:col-span-3'}`}>
-          {activity.rows?.map((r, i) => (
-            <CountdownDetail key={i} {...r} accentColor={accent} />
-          ))}
-
-          {activity.url && (
-            <a
-              href={activity.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-pill inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-[0.875rem] font-semibold"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              <span>前往活动详情</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7M7 7h10v10" />
-              </svg>
-            </a>
-          )}
         </div>
       </div>
     </div>
@@ -279,7 +303,13 @@ function VersionBanner({ patch, open, onToggle }) {
   const adapt = c => effective === 'light' ? adaptForLight(c) : c
 
   return (
-    <div className="glass-surface rounded-[1.35rem] overflow-hidden">
+    <div
+      className="glass-surface rounded-[1.35rem] overflow-hidden"
+      style={{
+        borderColor: open ? 'var(--accent-border)' : undefined,
+        transition: 'border-color 0.24s var(--ease-out)',
+      }}
+    >
       <div className="px-4 sm:px-5 py-4 flex items-center justify-between gap-3">
         <button
           type="button"
@@ -338,7 +368,7 @@ function VersionBanner({ patch, open, onToggle }) {
               strokeLinejoin="round"
               style={{
                 transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
-                transition: 'transform 0.22s var(--ease-out)',
+                transition: 'transform 0.42s var(--ease-spring)',
               }}
               aria-hidden="true"
             >
@@ -348,56 +378,66 @@ function VersionBanner({ patch, open, onToggle }) {
         </div>
       </div>
 
-      {/* In-flow patch notes drawer — never collides with cards below */}
-      {open && (
-        <div
-          className="px-4 sm:px-5 pb-4 pt-3.5"
-          style={{ borderTop: '1px solid var(--glass-border)' }}
-        >
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {patch.notes.map(section => {
-              const c = adapt(section.color)
-              return (
-                <div key={section.category} className="glass-inset rounded-xl p-3">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span
-                      className="w-2 h-2 rounded-full flex-shrink-0"
-                      style={{ background: c }}
-                      aria-hidden="true"
-                    />
-                    <span className="text-[0.8125rem] font-semibold" style={{ color: 'var(--text-primary)' }}>
-                      {section.category}
-                    </span>
-                  </div>
-                  <ul className="space-y-1.5 m-0 p-0 list-none">
-                    {section.items.map((item, i) => (
-                      <li
-                        key={i}
-                        className="text-[0.8125rem] leading-relaxed pl-3 relative"
-                        style={{ color: 'var(--text-secondary)' }}
-                      >
-                        <span className="absolute left-0" style={{ color: 'var(--text-faint)' }}>·</span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )
-            })}
-          </div>
-          <div className="mt-3 flex justify-end">
-            <a
-              href={patch.notesUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[0.8125rem] font-medium hover:underline"
-              style={{ color: 'var(--accent-strong)' }}
+      {/* Smooth in-flow patch notes expand/collapse drawer */}
+      <div
+        className="collapse-drawer"
+        data-open={open}
+        aria-hidden={!open}
+        inert={open ? undefined : ''}
+      >
+        <div className="collapse-drawer-inner">
+          <div
+            className="collapse-drawer-content px-4 sm:px-5 pb-4 pt-3.5"
+            style={{ borderTop: '1px solid var(--glass-border)' }}
+          >
+            <div
+              key={open ? 'open' : 'closed'}
+              className="stagger-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
             >
-              查看完整官方更新说明 →
-            </a>
+              {patch.notes.map(section => {
+                const c = adapt(section.color)
+                return (
+                  <div key={section.category} className="glass-inset rounded-xl p-3">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span
+                        className="w-2 h-2 rounded-full flex-shrink-0"
+                        style={{ background: c }}
+                        aria-hidden="true"
+                      />
+                      <span className="text-[0.8125rem] font-semibold" style={{ color: 'var(--text-primary)' }}>
+                        {section.category}
+                      </span>
+                    </div>
+                    <ul className="space-y-1.5 m-0 p-0 list-none">
+                      {section.items.map((item, i) => (
+                        <li
+                          key={i}
+                          className="text-[0.8125rem] leading-relaxed pl-3 relative"
+                          style={{ color: 'var(--text-secondary)' }}
+                        >
+                          <span className="absolute left-0" style={{ color: 'var(--text-faint)' }}>·</span>
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )
+              })}
+            </div>
+            <div className="mt-3 flex justify-end">
+              <a
+                href={patch.notesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[0.8125rem] font-medium hover:underline"
+                style={{ color: 'var(--accent-strong)' }}
+              >
+                查看完整官方更新说明 →
+              </a>
+            </div>
           </div>
         </div>
-      )}
+      </div>
     </div>
   )
 }
@@ -416,9 +456,9 @@ export default function DashboardSection() {
   return (
     <section aria-label="实时动态与仪表盘" className="max-w-7xl mx-auto px-4 sm:px-6 mb-7">
       <div className="bento-grid">
-        {/* ① Active CN Events Grid + Unified Detail Tray */}
+        {/* ① Active CN Events Grid + Animated Detail Tray */}
         <div className="bento-cell bento-acts">
-          <div className="acts-grid">
+          <div className="acts-grid stagger-grid">
             {activities.map(act => (
               <ActivityCard
                 key={act.id}

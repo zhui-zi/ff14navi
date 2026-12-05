@@ -193,7 +193,7 @@ export default function BackgroundModal({
 
         {/* Mode 1: Default Silk Backdrop */}
         {settings.mode === 'default' && (
-          <div className="flex flex-col gap-3">
+          <div key="default" className="tray-swap flex flex-col gap-3">
             <div
               className="relative rounded-2xl overflow-hidden aspect-[16/9]"
               style={{
@@ -242,7 +242,7 @@ export default function BackgroundModal({
 
         {/* Mode 2: Bing Daily Wallpaper */}
         {settings.mode === 'bing' && (
-          <div className="flex flex-col gap-3">
+          <div key="bing" className="tray-swap flex flex-col gap-3">
             <div
               className="relative rounded-2xl overflow-hidden aspect-[16/9]"
               style={{
@@ -313,7 +313,7 @@ export default function BackgroundModal({
 
         {/* Mode 3: Custom Background (Local Upload + URL) */}
         {settings.mode === 'custom' && (
-          <div className="flex flex-col gap-3.5">
+          <div key="custom" className="tray-swap flex flex-col gap-3.5">
             {/* Active custom preview if available */}
             {activeImageUrl && (
               <div

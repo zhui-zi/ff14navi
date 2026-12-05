@@ -35,10 +35,11 @@ function DropdownMenu({ open, children }) {
         position: 'absolute',
         right: 0,
         top: 'calc(100% + 8px)',
+        transformOrigin: 'top right',
         opacity: open ? 1 : 0,
-        transform: open ? 'translateY(0) scale(1)' : 'translateY(-4px) scale(0.97)',
+        transform: open ? 'translateY(0) scale(1)' : 'translateY(-6px) scale(0.94)',
         pointerEvents: open ? 'auto' : 'none',
-        transition: 'opacity 0.16s var(--ease-out), transform 0.18s var(--ease-out)',
+        transition: 'opacity 0.18s var(--ease-out), transform 0.36s var(--ease-spring)',
         zIndex: 50,
       }}
       className="glass-shell rounded-2xl p-2 min-w-[9.5rem]"
@@ -135,21 +136,23 @@ function ThemeToggle({ pref, cycle }) {
       title={`${current.label}（点击切换）`}
       aria-label={`${current.label}，点击切换`}
     >
-      {pref === 'light' ? (
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-        </svg>
-      ) : pref === 'dark' ? (
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-        </svg>
-      ) : (
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <rect x="2" y="3" width="20" height="14" rx="2" />
-          <path d="M8 21h8M12 17v4" />
-        </svg>
-      )}
+      <span key={pref} className="icon-spring-in">
+        {pref === 'light' ? (
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        ) : pref === 'dark' ? (
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        ) : (
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <path d="M8 21h8M12 17v4" />
+          </svg>
+        )}
+      </span>
       <span className="hidden sm:inline">{current.short}</span>
     </button>
   )
@@ -236,11 +239,11 @@ export default function Header({
         {/* Left: Brand Identity */}
         <a
           href="#top"
-          className="inline-flex items-center gap-2.5 min-w-0 group"
+          className="brand-link inline-flex items-center gap-2.5 min-w-0 group"
           style={{ textDecoration: 'none', color: 'var(--text-primary)' }}
         >
           <span
-            className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
+            className="brand-emblem w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
             style={{
               background: 'var(--glass-control)',
               border: '1px solid var(--glass-border-strong)',

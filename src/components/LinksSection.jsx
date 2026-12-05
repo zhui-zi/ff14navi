@@ -244,7 +244,7 @@ export default function LinksSection({
     <div className="max-w-7xl mx-auto px-4 sm:px-6">
       <div
         key={activeTab}
-        className="columns-layout"
+        className="columns-layout stagger-grid"
         style={{ columns: effectiveColumns, '--cols': effectiveColumns }}
       >
         {showCustomSection && (
