@@ -654,9 +654,14 @@ input[type="range"].glass-slider::-moz-range-thumb {
 
 .acts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 215px), 1fr));
   gap: 10px;
   align-items: stretch;
+}
+@media (min-width: 1024px) {
+  .acts-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 @media (max-width: 639px) {
   .acts-grid {

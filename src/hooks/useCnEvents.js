@@ -130,10 +130,11 @@ export function useCnEvents() {
     return () => clearTimeout(timer)
   }, [now])
 
-  const activities = useMemo(() => {
+  const { activities, nextPatch } = useMemo(() => {
     const list = cnEvents.activities ?? []
     const nextPatchTarget = getNextPatchTarget(list)
     const resolved = []
+    let resolvedNextPatch = null
 
     for (let index = 0; index < list.length; index++) {
       const item = list[index]
@@ -159,7 +160,7 @@ export function useCnEvents() {
       const rows = buildRows(item, now, effectiveEndAt, inferredNextPatch)
       if (isExpired(item, rows, now, effectiveEndAt)) continue
 
-      resolved.push({
+      const entry = {
         id: item.id,
         accent: item.accent,
         badge: item.badge,
@@ -171,17 +172,25 @@ export function useCnEvents() {
         remainingMs: getRemainingMs(rows, effectiveEndAt, now),
         orderIndex: index,
         url: item.url,
-      })
+      }
+
+      if (item.id === 'next-patch') {
+        resolvedNextPatch = entry
+        continue
+      }
+
+      resolved.push(entry)
     }
 
     // Automatically sort by remaining time ascending (most urgent deadline first), keeping source order on ties
     resolved.sort((a, b) => (a.remainingMs - b.remainingMs) || (a.orderIndex - b.orderIndex))
-    return resolved
+    return { activities: resolved, nextPatch: resolvedNextPatch }
   }, [goldTrial, now])
 
   return {
     updatedAt: cnEvents.updatedAt,
     patch: cnEvents.patch,
+    nextPatch,
     activities,
   }
 }
