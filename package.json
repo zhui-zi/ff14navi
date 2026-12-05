@@ -6,9 +6,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run validate:events && vite build",
     "preview": "vite preview",
-    "update:gold-trial": "node scripts/update-gold-trial.mjs"
+    "update:gold-trial": "node scripts/update-gold-trial.mjs",
+    "validate:events": "node scripts/validate-cn-events.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

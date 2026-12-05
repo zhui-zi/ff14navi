@@ -1,8 +1,16 @@
 import { useState, useEffect } from 'react'
 
-// Returns null when the target has passed; callers treat null as "expired"
+// Returns null when the target is missing or has passed; callers treat null as "expired".
+function toTimestamp(target) {
+  if (target == null) return null
+  const ts = target instanceof Date ? target.getTime() : typeof target === 'string' ? Date.parse(target) : Number(target)
+  return Number.isFinite(ts) ? ts : null
+}
+
 function calc(target) {
-  const diff = target - Date.now()
+  const ts = toTimestamp(target)
+  if (ts === null) return null
+  const diff = ts - Date.now()
   if (diff <= 0) return null
   const d = Math.floor(diff / 86400000)
   const h = Math.floor((diff % 86400000) / 3600000)
@@ -14,6 +22,8 @@ function calc(target) {
 export function useCountdown(target) {
   const [t, setT] = useState(() => calc(target))
   useEffect(() => {
+    setT(calc(target))
+    if (toTimestamp(target) === null) return undefined
     const id = setInterval(() => setT(calc(target)), 1000)
     return () => clearInterval(id)
   }, [target])

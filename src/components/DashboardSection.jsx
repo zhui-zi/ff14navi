@@ -1,22 +1,11 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { useCountdown } from '../hooks/useCountdown'
-import { useGoldTrial } from '../hooks/useGoldTrial'
+import { useCnEvents } from '../hooks/useCnEvents'
 import { useTheme } from '../hooks/useTheme'
 import { adaptForLight } from '../utils/color'
 import NewsBoard from './NewsBoard'
 import DailyFortune from './DailyFortune'
 import FrontlineSchedule from './FrontlineSchedule'
-
-// ── CST time helpers ──────────────────────────────────────────────────────────
-const cst = (y, mo, d, h = 0, mi = 0) =>
-  new Date(Date.UTC(y, mo - 1, d, h - 8, mi))
-
-const T_NEXT_PATCH_START  = cst(2027,  2, 23,  0,  0)
-const T_FF16_END          = cst(2026, 12,  9, 23,  0)
-const T_MOGMOG_END        = cst(2027,  1, 12, 16,  0)
-const T_CE_DISCOUNT_END   = cst(2027,  1,  1,  0,  0)
-const T_CARD_PLAN_END     = cst(2027,  3,  1, 14,  0)
-const T_STORE_COLLAB_END  = cst(2027,  4,  4, 15,  0)
 
 const SPRING = 'cubic-bezier(0.34, 1.56, 0.64, 1)'
 const EASE   = 'cubic-bezier(0.4, 0, 0.2, 1)'
@@ -216,7 +205,7 @@ function ActivityCapsule({ accent: rawAccent, badge, title, subtitle, dates, row
 
   useEffect(() => {
     if (bodyRef.current) setBodyH(bodyRef.current.scrollHeight)
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [dates, rows, subtitle])
 
   // Keep z-index elevated during closing animation so panel doesn't clip behind sibling cells
   useEffect(() => {
@@ -228,10 +217,10 @@ function ActivityCapsule({ accent: rawAccent, badge, title, subtitle, dates, row
     }
   }, [open])
 
-  // useCountdown keeps this component ticking so the next live stage is promoted immediately
-  useCountdown(rows?.[0]?.target)
+  // Keep this component ticking on the active stage so the next live stage is promoted immediately.
   const primaryRow = rows?.find(row => new Date(row.target).getTime() > Date.now())
     ?? rows?.[rows.length - 1]
+  useCountdown(primaryRow?.target)
 
   return (
     <div
@@ -380,28 +369,8 @@ function ActivityCapsule({ accent: rawAccent, badge, title, subtitle, dates, row
   )
 }
 
-// ── Patch notes ───────────────────────────────────────────────────────────────
-const PATCH_759_NOTES = [
-  {
-    category: '大区自由匹配', color: '#4DD0E1',
-    items: ['12月3日维护结束后正式生效', '副本匹配与队员招募范围扩大至全大区', '水晶冲突段位赛支持全大区匹配', '大厅显示全部服务器，跨区改用跨界传送'],
-  },
-  {
-    category: '社交与部队', color: '#81C784',
-    items: ['跨服通讯贝、战队、同好会支持全大区使用', '全大区可用跨服通讯贝上限调整为8个', '好友在线状态、悄悄话与入队邀请全大区通用', '部队频道支持全大区聊天，莫古邮件通知互通'],
-  },
-  {
-    category: '系统与角色', color: '#A78BFA',
-    items: ['国服不再提供「超域传送」功能', '正式账号大厅最多显示80个角色（可用40个）', '黑名单、雇员、房屋、通讯贝与市场规则不变', '合并后重名跨服贝/战队/同好会将附带编号后缀'],
-  },
-  {
-    category: '调整与修复', color: '#F4C161',
-    items: ['「魔光键影」替换部分词汇并修复小队列表显示', '修复「斗兽奇弈」事件格卡死与复活状态异常', '修复团队查看幻卡对局室招募导致客户端崩溃', '修复维斯纳眨眼及克莱夫烙印颜色等显示问题'],
-  },
-]
-
 // ── Version banner ────────────────────────────────────────────────────────────
-function VersionBanner({ open, onToggle }) {
+function VersionBanner({ patch, open, onToggle }) {
   const { effective } = useTheme()
   const panelShadow = effective === 'light' ? 'none' : '0 12px 40px rgba(0,0,0,0.50)'
 
@@ -426,7 +395,7 @@ function VersionBanner({ open, onToggle }) {
             style={{ background: 'var(--md-primary)', color: 'var(--md-on-primary)' }}
           >
             <span style={{ fontFamily: '"Noto Serif SC", serif', fontWeight: 900, fontSize: '0.8rem', letterSpacing: '-0.02em' }}>
-              7.59
+              {patch.version}
             </span>
           </div>
           <div className="flex-1 min-w-0">
@@ -434,12 +403,12 @@ function VersionBanner({ open, onToggle }) {
               CURRENT PATCH
             </div>
             <div className="font-bold" style={{ fontFamily: '"Noto Serif SC", serif', fontSize: 'clamp(1rem, 2vw, 1.2rem)' }}>
-              天际的行路
+              {patch.title}
             </div>
           </div>
           <div className="flex-shrink-0 flex items-center gap-3">
             <a
-              href="https://ff.web.sdo.com/web8/index.html#/newstab/newscont/396115"
+              href={patch.notesUrl}
               target="_blank" rel="noopener noreferrer"
               className="text-xs opacity-45 hover:opacity-80"
               style={{ transition: 'opacity 0.15s', whiteSpace: 'nowrap' }}
@@ -474,7 +443,7 @@ function VersionBanner({ open, onToggle }) {
           className="px-5 pt-4 pb-4 grid gap-3"
           style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(185px, 1fr))' }}
         >
-          {PATCH_759_NOTES.map(section => (
+          {patch.notes.map(section => (
             <div key={section.category}>
               <div
                 className="text-xs font-semibold mb-1.5 px-2 py-0.5 rounded-full inline-block"
@@ -499,7 +468,7 @@ function VersionBanner({ open, onToggle }) {
         </div>
         <div className="px-5 pb-3 text-right" style={{ borderTop: '1px solid var(--md-outline-variant)' }}>
           <a
-            href="https://ff.web.sdo.com/web8/index.html#/newstab/newscont/396115"
+            href={patch.notesUrl}
             target="_blank" rel="noopener noreferrer"
             className="text-xs"
             style={{ color: 'var(--md-primary)', opacity: 0.8 }}
@@ -514,7 +483,7 @@ function VersionBanner({ open, onToggle }) {
 
 // ── Dashboard ─────────────────────────────────────────────────────────────────
 export default function DashboardSection() {
-  const goldTrial = useGoldTrial()
+  const { patch, activities } = useCnEvents()
   const [openId,     setOpenId]     = useState(null)
   const [bannerOpen, setBannerOpen] = useState(false)
   const [actsZ,   setActsZ]   = useState(false)
@@ -581,162 +550,28 @@ export default function DashboardSection() {
         {/* ① Activity capsule row — z-index 60 > banner's 50, delayed so closing panels don't clip */}
         <div className="bento-cell bento-acts" style={{ zIndex: actsZ ? 60 : 0 }}>
           <div className="acts-grid">
-            <ActivityCapsule
-              accent="#4DD0E1"
-              badge="下个版本"
-              title="8.0 银海之天舟"
-              subtitle="2027年2月23日 正式上线"
-              dates={[
-                '跑分软件：2026年12月7日公开',
-                '技能演示：2027年1月上旬公开',
-                '正式上线：2027年2月23日（含抢先体验）',
-              ]}
-              rows={[{ label: '距上线', target: T_NEXT_PATCH_START, expired: '已上线', daysOnly: true }]}
-              compact
-              url="https://ff14.huijiwiki.com/wiki/%E7%89%88%E6%9C%AC:8.0"
-              open={openId === 'next-patch'}
-              onToggle={() => toggle('next-patch')}
-              onHoverOpen={() => openPanel('next-patch')}
-              onHoverClose={() => closePanel('next-patch')}
-            />
-            <ActivityCapsule
-              accent="#EF5350"
-              badge="联动活动"
-              title="纵使前路狱火焰毒"
-              subtitle="FF16 联动复刻"
-              dates={[
-                '活动时间：2026年11月18日 16:00 – 12月9日 22:59',
-                '参与条件：战斗/魔法职业50级且完成2.0主线',
-                '奖励：美堤亚套装、托加尔坐骑/宠物、幻卡与乐谱',
-              ]}
-              rows={[{ label: '距结束', target: T_FF16_END, expired: '已结束' }]}
-              url="https://ff14.huijiwiki.com/wiki/%E7%BA%B5%E4%BD%BF%E5%89%8D%E8%B7%AF%E7%8B%B1%E7%81%AB%E7%84%B0%E6%AF%92"
-              open={openId === 'ff16-collab'}
-              onToggle={() => toggle('ff16-collab')}
-              onHoverOpen={() => openPanel('ff16-collab')}
-              onHoverClose={() => closePanel('ff16-collab')}
-            />
-            <ActivityCapsule
-              accent="#F4C161"
-              badge="特殊活动"
-              title="莫古莫古★大收集"
-              subtitle="天文的行路 第2阶段"
-              dates={[
-                '活动时间：2026年12月1日 16:00 – 2027年1月12日 15:59',
-                '神典石：稀少神典石：天文2章',
-                '主要奖励：呜噜怪角笛、渡渡鸟角笛、部队罩衣等',
-              ]}
-              rows={[{ label: '距结束', target: T_MOGMOG_END, expired: '已结束' }]}
-              url="https://actff1.web.sdo.com/project/20261118mogmog/59xh7egc29ya/index.html"
-              open={openId === 'mogmog'}
-              onToggle={() => toggle('mogmog')}
-              onHoverOpen={() => openPanel('mogmog')}
-              onHoverClose={() => closePanel('mogmog')}
-            />
-            <ActivityCapsule
-              accent="#81C784"
-              badge="联动活动"
-              title="魔光键影"
-              subtitle="FF7 联动打字玩法"
-              dates={[
-                '活动时间：2026年10月28日 16:00 – 8.0版本维护开始前',
-                '参与条件：任意职业15级，金碟游乐场接取',
-                '奖励：守卫机蝎坐骑、迷你巴雷特、雪崩外观等',
-              ]}
-              rows={[]}
-              url="https://actff1.web.sdo.com/project/20261014keybound_brawler/o48khqshmn6e/index.html"
-              open={openId === 'magic-key'}
-              onToggle={() => toggle('magic-key')}
-              onHoverOpen={() => openPanel('magic-key')}
-              onHoverClose={() => closePanel('magic-key')}
-            />
-            <ActivityCapsule
-              accent="#FFAB76"
-              badge="运营活动"
-              title={goldTrial.title}
-              subtitle={goldTrial.subtitle}
-              dates={goldTrial.dates}
-              rows={goldTrial.rows}
-              url="https://actff1.web.sdo.com/20241130_GoldTrial/#/index"
-              open={openId === 'gold-trial'}
-              onToggle={() => toggle('gold-trial')}
-              onHoverOpen={() => openPanel('gold-trial')}
-              onHoverClose={() => closePanel('gold-trial')}
-            />
-            <ActivityCapsule
-              accent="#64B5F6"
-              badge="国服运营活动"
-              title="8.0典藏包限时折扣"
-              subtitle="银海之天舟 抢先体验"
-              dates={[
-                '折扣时间：2026年11月4日 – 12月31日 24:00',
-                '特惠价：12800点券（原价25800点券）',
-                '附赠：8.0预约特典道具与抢先体验资格',
-              ]}
-              rows={[{ label: '距结束', target: T_CE_DISCOUNT_END, expired: '已结束' }]}
-              url="https://ff.web.sdo.com/web8/index.html#/newstab/newscont/394997"
-              open={openId === 'ce-discount'}
-              onToggle={() => toggle('ce-discount')}
-              onHoverOpen={() => openPanel('ce-discount')}
-              onHoverClose={() => closePanel('ce-discount')}
-            />
-            <ActivityCapsule
-              accent="#BA68C8"
-              badge="国服运营活动"
-              title="金曦冒险录·银冬将至"
-              subtitle="7.4主线剧情直升道具"
-              dates={[
-                '销售时间：2026年11月16日 16:00 – 8.0版本维护开始前',
-                '效果：跳过6.1–7.4主线，直达7.5主线「缘起」',
-                '条件：已完成「晓月之终途」且战斗/魔法特职≥90级',
-              ]}
-              rows={[]}
-              url="https://actff1.web.sdo.com/project/20261110evercoldcampaign/o3valaygjemh/index.html"
-              open={openId === 'evercold-skip'}
-              onToggle={() => toggle('evercold-skip')}
-              onHoverOpen={() => openPanel('evercold-skip')}
-              onHoverClose={() => closePanel('evercold-skip')}
-            />
-            <ActivityCapsule
-              accent="#F06292"
-              badge="国服运营活动"
-              title="月卡启航计划"
-              subtitle="首次购买月卡限时特惠"
-              dates={[
-                '活动时间：2026年7月25日 18:00 – 2027年3月1日 14:00',
-                '首次购买：30天月卡时长仅需4500点券',
-                '持有月卡：有效期内复购享78元折扣价',
-              ]}
-              rows={[{ label: '距结束', target: T_CARD_PLAN_END, expired: '已结束' }]}
-              url="https://actff1.web.sdo.com/20260704_CardBill/index.html#/index"
-              open={openId === 'card-plan'}
-              onToggle={() => toggle('card-plan')}
-              onHoverOpen={() => openPanel('card-plan')}
-              onHoverClose={() => closePanel('card-plan')}
-            />
-            <ActivityCapsule
-              accent="#9575CD"
-              badge="商城上架"
-              title="维度漫游者等联动复刻"
-              subtitle="9款联动外观道具限时上架"
-              dates={[
-                '上架时间：2026年12月4日 – 2027年4月4日 15:00',
-                '包含：维度漫游者/威布拉公主/恩城预言师套装',
-                '其他：3款联动发型与3款激活神机演技教材',
-              ]}
-              rows={[{ label: '距结束', target: T_STORE_COLLAB_END, expired: '已结束' }]}
-              url="https://ff.web.sdo.com/web8/index.html#/newstab/newscont/396284"
-              open={openId === 'store-collab'}
-              onToggle={() => toggle('store-collab')}
-              onHoverOpen={() => openPanel('store-collab')}
-              onHoverClose={() => closePanel('store-collab')}
-            />
+            {activities.map(act => (
+              <ActivityCapsule
+                key={act.id}
+                accent={act.accent}
+                badge={act.badge}
+                title={act.title}
+                subtitle={act.subtitle}
+                dates={act.dates}
+                rows={act.rows}
+                url={act.url}
+                open={openId === act.id}
+                onToggle={() => toggle(act.id)}
+                onHoverOpen={() => openPanel(act.id)}
+                onHoverClose={() => closePanel(act.id)}
+              />
+            ))}
           </div>
         </div>
 
         {/* ② Version banner — z-index held during open + close animation */}
         <div className="bento-cell bento-banner" style={{ zIndex: bannerZ ? 50 : 0 }}>
-          <VersionBanner open={bannerOpen} onToggle={handleBannerToggle} />
+          <VersionBanner patch={patch} open={bannerOpen} onToggle={handleBannerToggle} />
         </div>
 
         {/* ③ Fortune + Frontline */}
