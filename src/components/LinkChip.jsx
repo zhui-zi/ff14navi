@@ -24,21 +24,59 @@ const BRAND = {
   ),
 }
 
+// Emoji icons for link chips
+const EMOJI = {
+  globe:           '🌐',
+  'shopping cart': '🛒',
+  cart:            '🛒',
+  database:        '🗄️',
+  seedling:        '🌱',
+  fish:            '🐟',
+  cat:             '🐱',
+  sun:             '☀️',
+  book:            '📖',
+  search:          '🔍',
+  home:            '🏠',
+  bell:            '🔔',
+  clock:           '🕐',
+  paw:             '🐾',
+  coins:           '🪙',
+  donate:          '💝',
+  mountain:        '⛰️',
+  dice:            '🎲',
+  otter:           '🦦',
+  tools:           '🔧',
+  map:             '🗺️',
+  bird:            '🐦',
+  shirt:           '👕',
+  document:        '📄',
+  ban:             '🚫',
+  exclamation:     '⚠️',
+  weibo:           '🐦',
+  calc:            '🧮',
+  star:            '🌠',
+  mod:             '🧩',
+  bolt:            '⚡',
+}
+
 export default function LinkChip({ link }) {
   const styleKey = link.style || 'basic'
   const styleClass = `chip-${styleKey}`
   const brandSvg = link.icon ? BRAND[link.icon] : null
-  const showDot = !brandSvg && styleKey !== 'basic'
+  const emoji = !brandSvg && link.icon ? EMOJI[link.icon] : null
+  const showDot = !brandSvg && !emoji && styleKey !== 'basic'
 
   return (
     <a
       href={link.url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`link-chip ${styleClass} inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-[0.875rem] font-medium leading-tight`}
+      className={`link-chip ${styleClass} inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[0.875rem] font-medium leading-tight`}
     >
       {brandSvg ? (
         <span className="flex-shrink-0 leading-none">{brandSvg}</span>
+      ) : emoji ? (
+        <span className="text-[0.875rem] leading-none flex-shrink-0" aria-hidden="true">{emoji}</span>
       ) : showDot ? (
         <span className="chip-dot" aria-hidden="true" />
       ) : null}

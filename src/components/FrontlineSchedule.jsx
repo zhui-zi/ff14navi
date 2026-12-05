@@ -30,14 +30,14 @@ function getNextReset(now) {
 }
 
 const MAPS = [
-  { name: '尘封秘岩',   en: 'Borderland Ruins', mode: '争夺战', color: '#A78BFA' },
-  { name: '荣誉野',     en: 'Fields of Glory',  mode: '碎冰战', color: '#38BDF8' },
-  { name: '昂萨哈凯尔', en: 'Onsal Hakair',     mode: '竞争战', color: '#4ADE80' },
-  { name: '沃刻其特',   en: 'Worqor Chirteh',   mode: '演习战', color: '#FB923C' },
-  { name: '尘封秘岩',   en: 'Borderland Ruins', mode: '争夺战', color: '#A78BFA' },
-  { name: '周边遗迹群', en: 'Seal Rock',         mode: '阵地战', color: '#2DD4BF' },
-  { name: '昂萨哈凯尔', en: 'Onsal Hakair',     mode: '竞争战', color: '#4ADE80' },
-  { name: '沃刻其特',   en: 'Worqor Chirteh',   mode: '演习战', color: '#FB923C' },
+  { name: '尘封秘岩',   en: 'Borderland Ruins', mode: '争夺战', color: '#A78BFA', icon: '🏰' },
+  { name: '荣誉野',     en: 'Fields of Glory',  mode: '碎冰战', color: '#38BDF8', icon: '❄️' },
+  { name: '昂萨哈凯尔', en: 'Onsal Hakair',     mode: '竞争战', color: '#4ADE80', icon: '🏴' },
+  { name: '沃刻其特',   en: 'Worqor Chirteh',   mode: '演习战', color: '#FB923C', icon: '🐉' },
+  { name: '尘封秘岩',   en: 'Borderland Ruins', mode: '争夺战', color: '#A78BFA', icon: '🏰' },
+  { name: '周边遗迹群', en: 'Seal Rock',         mode: '阵地战', color: '#2DD4BF', icon: '🪨' },
+  { name: '昂萨哈凯尔', en: 'Onsal Hakair',     mode: '竞争战', color: '#4ADE80', icon: '🏴' },
+  { name: '沃刻其特',   en: 'Worqor Chirteh',   mode: '演习战', color: '#FB923C', icon: '🐉' },
 ]
 
 function ResetCountdown({ nextReset }) {
@@ -95,19 +95,31 @@ export default function FrontlineSchedule({ noWrap = false }) {
 
       {/* Split body: Left = today hero, Right = inset upcoming sub-panel */}
       <div className="frontline-split flex-1">
-        <div className="flex flex-col justify-center gap-1 min-w-0 pr-1">
-          <span className="text-[0.8125rem] font-medium" style={{ color: accent }}>
-            今日 · {todayMap.mode}
-          </span>
+        <div className="flex items-center gap-3 min-w-0 pr-1">
           <div
-            className="font-bold tracking-tight truncate"
-            style={{ fontSize: '1.25rem', color: 'var(--text-primary)', letterSpacing: '-0.02em' }}
+            className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-[1.25rem] leading-none"
+            style={{
+              background: `${accent}1A`,
+              border: `1px solid ${accent}40`,
+            }}
+            aria-hidden="true"
           >
-            {todayMap.name}
+            {todayMap.icon}
           </div>
-          <span className="text-[0.8125rem] truncate" style={{ color: 'var(--text-muted)' }}>
-            {todayMap.en}
-          </span>
+          <div className="flex flex-col justify-center gap-0.5 min-w-0">
+            <span className="text-[0.8125rem] font-medium" style={{ color: accent }}>
+              今日 · {todayMap.mode}
+            </span>
+            <div
+              className="font-bold tracking-tight truncate"
+              style={{ fontSize: '1.1875rem', color: 'var(--text-primary)', letterSpacing: '-0.02em' }}
+            >
+              {todayMap.name}
+            </div>
+            <span className="text-[0.75rem] truncate" style={{ color: 'var(--text-muted)' }}>
+              {todayMap.en}
+            </span>
+          </div>
         </div>
 
         <div className="glass-inset rounded-2xl p-3 flex flex-col justify-center gap-2.5 min-w-0">
@@ -115,16 +127,14 @@ export default function FrontlineSchedule({ noWrap = false }) {
             const mc = adapt(m.color)
             return (
               <div key={i} className="flex items-center justify-between gap-2 min-w-0">
-                <div className="flex items-center gap-2 min-w-0">
+                <div className="flex items-center gap-1.5 min-w-0">
                   <span className="text-[0.8125rem] flex-shrink-0" style={{ color: 'var(--text-muted)' }}>
                     {i === 0 ? '明天' : '后天'}
                   </span>
-                  <span
-                    className="w-1.5 h-1.5 rounded-full flex-shrink-0"
-                    style={{ background: mc }}
-                    aria-hidden="true"
-                  />
-                  <span className="text-[0.8125rem] font-semibold truncate" style={{ color: 'var(--text-primary)' }}>
+                  <span className="text-[0.8125rem] leading-none flex-shrink-0" aria-hidden="true">
+                    {m.icon}
+                  </span>
+                  <span className="text-[0.8125rem] font-semibold truncate" style={{ color: mc }}>
                     {m.name}
                   </span>
                 </div>

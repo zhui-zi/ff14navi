@@ -111,6 +111,7 @@ export const categories = [
       { name: '豆芽站-副本文字攻略',  style: 'green',  url: 'https://ff14.org/duty/' },
       { name: 'CN FFLogs',           style: 'basic',  url: 'https://cn.fflogs.com/' },
       { name: '警察网',              style: 'basic',  url: 'https://xivanalysis.com/' },
+      { name: 'DalamudACT',          icon: 'bolt',   style: 'teal',   url: 'https://dact.localhost2019.com/' },
       { name: '呆萌ACT',             style: 'basic',  url: 'https://act.diemoe.net/' },
       { name: '咖啡ACT',             style: 'basic',  url: 'https://www.ffcafe.cn/act/' },
       { name: 'ACT日志解析',         style: 'orange', url: 'https://parser.ffxiv.cyou/' },

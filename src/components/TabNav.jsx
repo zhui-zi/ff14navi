@@ -59,9 +59,12 @@ export default function TabNav({
                 aria-selected={active}
                 data-active={active}
                 onClick={() => setActiveTab(tab.id)}
-                className="glass-pill flex-shrink-0 px-4 h-9 rounded-full text-[0.875rem] font-medium select-none"
+                className="glass-pill flex-shrink-0 inline-flex items-center gap-1.5 px-4 h-9 rounded-full text-[0.875rem] font-medium select-none"
               >
-                {tab.label}
+                {tab.emoji && (
+                  <span className="text-[0.9375rem] leading-none" aria-hidden="true">{tab.emoji}</span>
+                )}
+                <span>{tab.label}</span>
               </button>
             )
           })}

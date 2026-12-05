@@ -1200,11 +1200,11 @@ dialog.glass-dialog[open]:where(:not([data-closing]))::backdrop {
 }
 @media (prefers-reduced-motion: no-preference) {
   .fortune-crystal-btn:hover .fortune-crystal-orb {
-    transform: rotate(45deg) scale(1.1);
+    transform: translateY(-2px) scale(1.1);
     box-shadow: 0 0 24px -2px var(--accent-glow);
   }
   .fortune-crystal-btn:active .fortune-crystal-orb {
-    transform: rotate(20deg) scale(0.95);
+    transform: scale(0.95);
     transition-duration: 0.1s;
   }
 }

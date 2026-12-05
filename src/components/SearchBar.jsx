@@ -3,12 +3,12 @@ import { useState, useRef, useEffect } from 'react'
 const STORAGE_KEY = 'ff14navi-search-mode'
 
 const MODES = [
-  { id: 'wiki',   label: '中文维基', placeholder: '搜索中文维基攻略、任务或副本…' },
-  { id: 'item',   label: '物品搜索', placeholder: '搜索物品名称或配方…' },
-  { id: 'nga',    label: 'NGA 艾欧泽亚', placeholder: '在 NGA FF14 板块中搜索…' },
-  { id: 'google', label: 'Google',   placeholder: '使用 Google 搜索…' },
-  { id: 'bing',   label: 'Bing',     placeholder: '使用 Bing 搜索…' },
-  { id: 'baidu',  label: '百度',     placeholder: '使用百度搜索…' },
+  { id: 'wiki',   label: '中文维基',    icon: '📖', placeholder: '搜索中文维基攻略、任务或副本…' },
+  { id: 'item',   label: '物品搜索',    icon: '🔮', placeholder: '搜索物品名称或配方…' },
+  { id: 'nga',    label: 'NGA 艾欧泽亚', icon: '📋', placeholder: '在 NGA FF14 板块中搜索…' },
+  { id: 'google', label: 'Google',      icon: '🌐', placeholder: '使用 Google 搜索…' },
+  { id: 'bing',   label: 'Bing',        icon: '🔷', placeholder: '使用 Bing 搜索…' },
+  { id: 'baidu',  label: '百度',        icon: '🔵', placeholder: '使用百度搜索…' },
 ]
 
 const SEARCH_URL = {
@@ -96,22 +96,13 @@ export default function SearchBar() {
 
         {/* Frosted Glass Command Input */}
         <form onSubmit={handleSubmit} className="search-command rounded-full p-1.5 pl-4 flex items-center gap-2">
-          <svg
-            width="17"
-            height="17"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="flex-shrink-0"
-            style={{ color: 'var(--text-muted)' }}
+          <span
+            key={current.id}
+            className="icon-spring-in text-[1rem] leading-none flex-shrink-0 select-none"
             aria-hidden="true"
           >
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
+            {current.icon}
+          </span>
 
           <input
             ref={inputRef}

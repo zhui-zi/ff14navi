@@ -281,17 +281,14 @@ export default function DailyFortune({ noWrap = false }) {
           className="fortune-crystal-btn glass-inset flex-1 w-full rounded-2xl py-6 px-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-[var(--glass-control)]"
         >
           <span
-            className="fortune-crystal-orb w-10 h-10 rounded-full flex items-center justify-center"
+            className="fortune-crystal-orb w-11 h-11 rounded-full flex items-center justify-center text-[1.4rem] leading-none"
             style={{
               background: 'var(--accent-soft)',
               border: '1px solid var(--accent-border)',
-              color: 'var(--accent-strong)',
             }}
             aria-hidden="true"
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
-            </svg>
+            🔮
           </span>
           <span className="text-[0.875rem] font-medium" style={{ color: 'var(--text-primary)' }}>
             点击占卜今日运势
