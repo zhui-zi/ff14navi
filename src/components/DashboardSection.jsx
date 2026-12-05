@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useCallback } from 'react'
 import { useCountdown } from '../hooks/useCountdown'
 import { useCnEvents } from '../hooks/useCnEvents'
 import { useTheme } from '../hooks/useTheme'
@@ -7,26 +7,20 @@ import NewsBoard from './NewsBoard'
 import DailyFortune from './DailyFortune'
 import FrontlineSchedule from './FrontlineSchedule'
 
-const SPRING = 'cubic-bezier(0.34, 1.56, 0.64, 1)'
-const EASE   = 'cubic-bezier(0.4, 0, 0.2, 1)'
-
-// Consistent with rounded-3xl used across all cards
-const CARD_R = '1.5rem'
-
-// ── Compact inline countdown for pill row 2 ───────────────────────────────────
 function CountdownCompact({ target, expired, daysOnly }) {
   const t = useCountdown(target)
-  if (!t) return (
-    <span style={{ opacity: 'var(--t-faint)', fontSize: '0.7rem', fontWeight: 500 }}>{expired}</span>
-  )
+  if (!t) {
+    return (
+      <span className="text-[0.8125rem] font-medium" style={{ color: 'var(--text-muted)' }}>
+        {expired}
+      </span>
+    )
+  }
   if (daysOnly) {
     const days = (t.h || t.m || t.s) ? t.d + 1 : t.d
     return (
-      <span className="tabular-nums" style={{
-        fontFamily: 'ui-monospace, "Cascadia Code", monospace',
-        fontSize: '0.72rem', fontWeight: 700,
-      }}>
-        {days}天
+      <span className="tabular-nums text-[0.8125rem] font-bold">
+        {days} 天
       </span>
     )
   }
@@ -34,547 +28,422 @@ function CountdownCompact({ target, expired, daysOnly }) {
   const mm = String(t.m).padStart(2, '0')
   const ss = String(t.s).padStart(2, '0')
   return (
-    <span className="tabular-nums" style={{
-      fontFamily: 'ui-monospace, "Cascadia Code", monospace',
-      fontSize: '0.72rem', fontWeight: 700,
-    }}>
-      {t.d > 0 ? `${t.d}d ` : ''}{hh}:{mm}:{ss}
+    <span className="tabular-nums text-[0.8125rem] font-bold">
+      {t.d > 0 ? `${t.d}天 ` : ''}{hh}:{mm}:{ss}
     </span>
   )
 }
 
-// ── Full countdown row for detail panel ───────────────────────────────────────
-function CountdownRow({ label, target, expired, accentColor, daysOnly }) {
+function CountdownDetail({ label, target, expired, accentColor, daysOnly }) {
   const t = useCountdown(target)
   const days = t && (t.h || t.m || t.s) ? t.d + 1 : t?.d
+
   return (
-    <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem', marginTop: '0.5rem' }}>
-      {label && (
-        <span style={{ fontSize: '0.72rem', color: 'var(--md-on-surface-variant)', opacity: 'var(--t-label)', flexShrink: 0 }}>
-          {label}
-        </span>
-      )}
+    <div className="glass-inset rounded-xl px-3.5 py-2.5 flex items-baseline justify-between gap-3">
+      <span className="text-[0.8125rem] font-medium" style={{ color: 'var(--text-muted)' }}>
+        {label || '剩余时间'}
+      </span>
       {t ? (
-        <span className="tabular-nums" style={{
-          fontFamily: 'ui-monospace, "Cascadia Code", monospace',
-          fontWeight: 700, fontSize: '1.15rem', color: accentColor, whiteSpace: 'nowrap',
-        }}>
-          {daysOnly ? (
-            `${days}天`
-          ) : (
+        <span className="tabular-nums text-base font-bold" style={{ color: accentColor }}>
+          {daysOnly ? `${days} 天` : (
             <>
-              {t.d > 0 && (
-                <span style={{ marginRight: 3 }}>
-                  {t.d}<span style={{ fontSize: '0.7rem', fontWeight: 500, marginLeft: 1 }}>d</span>
-                </span>
-              )}
+              {t.d > 0 ? `${t.d}天 ` : ''}
               {String(t.h).padStart(2, '0')}:{String(t.m).padStart(2, '0')}:{String(t.s).padStart(2, '0')}
             </>
           )}
         </span>
       ) : (
-        <span style={{ fontSize: '0.75rem', color: 'var(--md-on-surface-variant)', opacity: 0.5 }}>{expired}</span>
+        <span className="text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>{expired}</span>
       )}
     </div>
   )
 }
 
-// ── Shared toggle indicator — M3 Expressive pill chip, purely visual ──────────
-function ToggleBtn({ open, accent }) {
-  return (
-    <div
-      aria-hidden="true"
-      style={{
-        flexShrink: 0,
-        display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-        height: '1.375rem',
-        padding: '0 0.45rem',
-        borderRadius: '9999px',
-        background: open ? `${accent}2A` : `${accent}14`,
-        border: `1.5px solid ${open ? accent + '55' : accent + '28'}`,
-        color: accent,
-        pointerEvents: 'none',
-        transition: [
-          `background 0.22s ${EASE}`,
-          `border-color 0.22s ${EASE}`,
-        ].join(', '),
-      }}
-    >
-      <svg
-        width="9" height="9" viewBox="0 0 9 9"
-        fill="none" stroke="currentColor" strokeWidth="1.8"
-        strokeLinecap="round" strokeLinejoin="round"
-        style={{
-          display: 'block',
-          transition: `transform 0.42s ${SPRING}`,
-          transform: open ? 'rotate(90deg)' : 'rotate(0deg)',
-          transformOrigin: 'center',
-        }}
-      >
-        <path d="M2.5 1.5 L6.5 4.5 L2.5 7.5" />
-      </svg>
-    </div>
-  )
-}
-
-// ── 2-row pill shell — shared by both capsule types ───────────────────────────
-// Row 1: dot + title (wraps if needed) + toggle button
-// Row 2: badge + primary info (countdown / match count)
-function CapsulePill({ accent, badge, title, open, onToggle, children }) {
-  return (
-    <div
-      role="button"
-      tabIndex={0}
-      aria-expanded={open}
-      onClick={onToggle}
-      onKeyDown={e => e.key === 'Enter' && onToggle()}
-      style={{
-        flex: 1,
-        padding: '0.55rem 0.625rem 0.55rem 0.875rem',
-        borderRadius: CARD_R,
-        background: open
-          ? `linear-gradient(135deg, ${accent}2E 0%, var(--md-surface-container) 55%)`
-          : `linear-gradient(135deg, ${accent}1E 0%, var(--md-surface-container) 60%)`,
-        border: `1.5px solid ${open ? accent + 'BB' : accent + '50'}`,
-        cursor: 'pointer',
-        outline: 'none',
-        userSelect: 'none',
-        maxWidth: '100%',
-        overflow: 'hidden',
-        transition: [
-          `background 0.25s ${EASE}`,
-          `border-color 0.2s ${EASE}`,
-        ].join(', '),
-      }}
-      onMouseEnter={e => {
-        if (!open) e.currentTarget.style.borderColor = `${accent}88`
-      }}
-      onMouseLeave={e => {
-        if (!open) e.currentTarget.style.borderColor = `${accent}50`
-      }}
-    >
-      {/* Row 1: dot + title + toggle */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <span style={{
-          width: 7, height: 7, borderRadius: '50%',
-          background: accent, flexShrink: 0, opacity: 0.85,
-        }} />
-        <span style={{
-          flex: 1, minWidth: 0,
-          fontFamily: '"Noto Serif SC", serif',
-          fontWeight: 700, fontSize: '0.9rem',
-          color: 'var(--md-on-surface)',
-          lineHeight: 1.3,
-          wordBreak: 'break-word', overflowWrap: 'break-word',
-        }}>
-          {title}
-        </span>
-        <ToggleBtn open={open} accent={accent} />
-      </div>
-
-      {/* Row 2: badge + secondary info (injected via children) */}
-      <div style={{
-        display: 'flex', alignItems: 'baseline', gap: '0.375rem',
-        paddingLeft: '1.1875rem', marginTop: '0.2rem',
-      }}>
-        <span style={{
-          fontSize: '0.6rem', fontWeight: 700,
-          color: accent, opacity: 'var(--t-label)',
-          letterSpacing: '0.05em', textTransform: 'uppercase', flexShrink: 0,
-        }}>
-          {badge}
-        </span>
-        {children}
-      </div>
-    </div>
-  )
-}
-
-// ── Activity Capsule ──────────────────────────────────────────────────────────
-// open/onToggle controlled by parent — only one capsule open at a time.
-// Detail panel is position:absolute so it floats without affecting sibling layout.
-function ActivityCapsule({ accent: rawAccent, badge, title, subtitle, dates, rows, url, compact, open, onToggle, onHoverOpen, onHoverClose }) {
-  const bodyRef = useRef(null)
-  const [bodyH, setBodyH] = useState(0)
-  const [elevated, setElevated] = useState(false)
+function ActivityCard({ activity, active, onSelect }) {
   const { effective } = useTheme()
-  const accent = effective === 'light' ? adaptForLight(rawAccent) : rawAccent
-  const panelShadow = effective === 'light' ? 'none' : '0 8px 28px rgba(0,0,0,0.38)'
-  const wasTouchRef = useRef(false)
-  const touchResetRef = useRef(null)
-
-  useEffect(() => {
-    if (bodyRef.current) setBodyH(bodyRef.current.scrollHeight)
-  }, [dates, rows, subtitle])
-
-  // Keep z-index elevated during closing animation so panel doesn't clip behind sibling cells
-  useEffect(() => {
-    if (open) {
-      setElevated(true)
-    } else {
-      const t = setTimeout(() => setElevated(false), 450)
-      return () => clearTimeout(t)
-    }
-  }, [open])
-
-  // Keep this component ticking on the active stage so the next live stage is promoted immediately.
-  const primaryRow = rows?.find(row => new Date(row.target).getTime() > Date.now())
-    ?? rows?.[rows.length - 1]
+  const accent = effective === 'light' ? adaptForLight(activity.accent) : activity.accent
+  const primaryRow = activity.rows?.find(row => new Date(row.target).getTime() > Date.now())
+    ?? activity.rows?.[activity.rows.length - 1]
   useCountdown(primaryRow?.target)
 
+  const pct = typeof activity.remainingRatio === 'number'
+    ? Math.max(4, Math.round(activity.remainingRatio * 100))
+    : null
+
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-expanded={active}
+      data-open={active}
+      className="activity-card text-left w-full rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 min-w-0"
+      style={{ '--card-accent-border': `${accent}88` }}
+    >
+      {/* Top row: dot + title + chevron */}
+      <div className="flex items-start justify-between gap-2 w-full">
+        <div className="flex items-center gap-2 min-w-0">
+          <span
+            className="w-2 h-2 rounded-full flex-shrink-0"
+            style={{ background: accent, boxShadow: `0 0 8px ${accent}88` }}
+            aria-hidden="true"
+          />
+          <span
+            className="font-semibold text-[0.875rem] leading-snug line-clamp-1"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            {activity.title}
+          </span>
+        </div>
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="flex-shrink-0 mt-0.5"
+          style={{
+            color: active ? accent : 'var(--text-muted)',
+            transform: active ? 'rotate(180deg)' : 'rotate(0deg)',
+            transition: 'transform 0.2s var(--ease-out), color 0.2s var(--ease-out)',
+          }}
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </div>
+
+      {/* Bottom: status label + countdown + optional luminous progress track */}
+      <div className="flex flex-col gap-2 w-full">
+        <div className="flex items-baseline justify-between gap-2 min-w-0">
+          <span className="text-[0.8125rem] truncate" style={{ color: 'var(--text-muted)' }}>
+            {primaryRow?.label ?? activity.badge}
+          </span>
+          {primaryRow ? (
+            <span className="flex-shrink-0" style={{ color: accent }}>
+              <CountdownCompact
+                target={primaryRow.target}
+                expired={primaryRow.expired}
+                daysOnly={primaryRow.daysOnly}
+              />
+            </span>
+          ) : (
+            <span className="text-[0.8125rem] font-medium flex-shrink-0" style={{ color: 'var(--text-secondary)' }}>
+              进行中
+            </span>
+          )}
+        </div>
+
+        {pct !== null && (
+          <div className="quota-track" aria-hidden="true">
+            <div
+              className="quota-fill"
+              style={{
+                width: `${pct}%`,
+                background: accent,
+                boxShadow: effective === 'dark' ? `0 0 10px ${accent}88` : 'none',
+              }}
+            />
+          </div>
+        )}
+      </div>
+    </button>
+  )
+}
+
+function ActivityDetailTray({ activity, onClose }) {
+  const { effective } = useTheme()
+  if (!activity) return null
+  const accent = effective === 'light' ? adaptForLight(activity.accent) : activity.accent
+  const pct = typeof activity.remainingRatio === 'number'
+    ? Math.round(activity.remainingRatio * 100)
+    : null
+
   return (
     <div
-      style={{ position: 'relative', zIndex: elevated ? 1 : 0, display: 'flex', flexDirection: 'column' }}
-      onTouchStart={() => { clearTimeout(touchResetRef.current); wasTouchRef.current = true }}
-      onTouchEnd={() => { touchResetRef.current = setTimeout(() => { wasTouchRef.current = false }, 600) }}
-      onMouseEnter={() => { if (!wasTouchRef.current) onHoverOpen?.() }}
-      onMouseLeave={() => { if (!wasTouchRef.current) onHoverClose?.() }}
+      className="glass-shell rounded-2xl p-4 sm:p-5 mt-2.5"
+      style={{ borderColor: `${accent}55` }}
     >
-      <CapsulePill
-        accent={accent}
-        badge={primaryRow?.label ?? badge}
-        title={title}
-        open={open}
-        onToggle={onToggle}
-      >
-        {primaryRow && (
-          <span style={{ color: accent }}>
-            <CountdownCompact target={primaryRow.target} expired={primaryRow.expired} daysOnly={primaryRow.daysOnly} />
-          </span>
-        )}
-      </CapsulePill>
+      <div className="flex items-start justify-between gap-3 mb-3.5">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span
+              className="w-2.5 h-2.5 rounded-full flex-shrink-0"
+              style={{ background: accent, boxShadow: `0 0 10px ${accent}` }}
+              aria-hidden="true"
+            />
+            <h3 className="text-[1.0625rem] font-bold m-0" style={{ color: 'var(--text-primary)' }}>
+              {activity.title}
+            </h3>
+            <span className="text-[0.8125rem] font-medium" style={{ color: accent }}>
+              {activity.badge}
+            </span>
+          </div>
+          {activity.subtitle && (
+            <p className="text-[0.875rem] mt-1 mb-0" style={{ color: 'var(--text-secondary)' }}>
+              {activity.subtitle}
+            </p>
+          )}
+        </div>
 
-      {/* Bridge div — transparent, covers the gap so mouseleave doesn't fire mid-transition */}
-      <div style={{
-        position: 'absolute', top: '100%', left: 0, right: 0,
-        height: '8px', pointerEvents: open ? 'auto' : 'none',
-      }} />
-
-      {/* Floating detail panel — absolute so it doesn't push sibling capsules */}
-      <div style={{
-        position: 'absolute',
-        top: 'calc(100% + 6px)',
-        left: 0, right: 0,
-        zIndex: 10,
-        maxHeight: open ? `${(bodyH || 400) + 4}px` : 0,
-        overflow: 'hidden',
-        pointerEvents: open ? 'auto' : 'none',
-        transition: `max-height ${open ? `0.42s ${SPRING}` : `0.26s ${EASE}`}`,
-      }}>
-        <div
-          ref={bodyRef}
-          style={{
-            padding: '0.875rem 1rem 1rem',
-            borderRadius: CARD_R,
-            background: 'var(--md-surface-container-high)',
-            border: `1.5px solid ${accent}44`,
-            boxShadow: panelShadow,
-          }}
+        <button
+          type="button"
+          onClick={onClose}
+          className="glass-icon-btn w-8 h-8"
+          aria-label="收起活动详情"
+          title="收起"
         >
-          {/* Subtitle chip */}
-          {subtitle && (
-            <div style={{
-              display: 'inline-flex', alignItems: 'center', gap: '0.35rem',
-              padding: '0.2rem 0.625rem 0.2rem 0.45rem',
-              borderRadius: '0.5rem',
-              background: `${accent}14`,
-              border: `1px solid ${accent}30`,
-              marginBottom: '0.625rem',
-            }}>
-              <span style={{ color: accent, fontSize: '0.58rem', opacity: 0.85, lineHeight: 1 }}>◈</span>
-              <span style={{
-                fontSize: '0.74rem', fontWeight: 500,
-                color: 'var(--md-on-surface-variant)',
-              }}>
-                {subtitle}
-              </span>
-            </div>
-          )}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
 
-          {/* Info block — each item auto-parsed: "label：value" gets label+value columns, otherwise bullet */}
-          {dates?.length > 0 && (
-            <div style={{
-              borderRadius: '0.625rem',
-              background: `${accent}08`,
-              border: `1px solid ${accent}1E`,
-              padding: '0.5rem 0.625rem',
-              marginBottom: rows?.length ? '0.5rem' : 0,
-              display: 'flex', flexDirection: 'column', gap: '0.3rem',
-            }}>
-              {dates.map((d, i) => {
-                const sep = d.indexOf('：')
-                const hasLabel = sep > 0 && sep <= 8
-                return (
-                  <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.45rem' }}>
-                    {hasLabel ? (
-                      <span style={{
-                        fontSize: '0.63rem', fontWeight: 600,
-                        color: accent, opacity: 0.8,
-                        flexShrink: 0, lineHeight: 1.55,
-                        minWidth: '4.25rem',
-                      }}>
-                        {d.slice(0, sep)}
-                      </span>
-                    ) : (
-                      <span style={{
-                        color: accent, opacity: 0.65, fontSize: '0.55rem',
-                        flexShrink: 0, lineHeight: 1, paddingTop: '0.25rem',
-                      }}>
-                        ▸
-                      </span>
-                    )}
-                    <span style={{
-                      fontSize: '0.72rem', lineHeight: 1.55,
-                      color: 'var(--md-on-surface-variant)', opacity: 0.8,
-                    }}>
-                      {hasLabel ? d.slice(sep + 1) : d}
+      {/* Progress summary when timed */}
+      {pct !== null && (
+        <div className="mb-3.5">
+          <div className="flex items-baseline justify-between text-[0.8125rem] mb-1.5">
+            <span style={{ color: 'var(--text-muted)' }}>活动周期剩余进度</span>
+            <span className="tabular-nums font-semibold" style={{ color: accent }}>
+              剩余 {pct}%
+            </span>
+          </div>
+          <div className="quota-track" style={{ height: '6px' }}>
+            <div
+              className="quota-fill"
+              style={{
+                width: `${Math.max(3, pct)}%`,
+                background: accent,
+                boxShadow: effective === 'dark' ? `0 0 12px ${accent}99` : 'none',
+              }}
+            />
+          </div>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-start">
+        {/* Left/Center: Schedule & Rewards */}
+        {activity.dates?.length > 0 && (
+          <div className="glass-inset rounded-xl p-3.5 md:col-span-2 flex flex-col gap-2">
+            {activity.dates.map((line, i) => {
+              const sep = line.indexOf('：')
+              const hasLabel = sep > 0 && sep <= 8
+              return (
+                <div key={i} className="flex items-baseline gap-2.5 text-[0.875rem] leading-relaxed">
+                  {hasLabel ? (
+                    <span className="text-[0.8125rem] font-semibold flex-shrink-0 min-w-[4.5rem]" style={{ color: accent }}>
+                      {line.slice(0, sep)}
                     </span>
-                  </div>
-                )
-              })}
-            </div>
-          )}
+                  ) : (
+                    <span className="text-[0.8125rem] flex-shrink-0" style={{ color: accent }} aria-hidden="true">·</span>
+                  )}
+                  <span style={{ color: 'var(--text-secondary)' }}>
+                    {hasLabel ? line.slice(sep + 1) : line}
+                  </span>
+                </div>
+              )
+            })}
+          </div>
+        )}
 
-          {rows?.map((r, i) => (
-            <CountdownRow key={i} {...r} accentColor={accent} />
+        {/* Right: Live Countdowns + Action Link */}
+        <div className={`flex flex-col gap-2.5 ${activity.dates?.length ? '' : 'md:col-span-3'}`}>
+          {activity.rows?.map((r, i) => (
+            <CountdownDetail key={i} {...r} accentColor={accent} />
           ))}
 
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: '0.25rem',
-              marginTop: '0.875rem', padding: '0.35rem 0.875rem',
-              borderRadius: '9999px',
-              background: `${accent}1E`, border: `1.5px solid ${accent}55`,
-              color: accent, fontSize: '0.75rem', fontWeight: 600,
-              textDecoration: 'none',
-              transition: `background 0.18s ${EASE}, border-color 0.18s ${EASE}`,
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.background = `${accent}36`
-              e.currentTarget.style.borderColor = `${accent}99`
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.background = `${accent}1E`
-              e.currentTarget.style.borderColor = `${accent}55`
-            }}
-          >
-            前往 ↗
-          </a>
+          {activity.url && (
+            <a
+              href={activity.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-pill inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-[0.875rem] font-semibold"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              <span>前往活动详情</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
+          )}
         </div>
       </div>
     </div>
   )
 }
 
-// ── Version banner ────────────────────────────────────────────────────────────
 function VersionBanner({ patch, open, onToggle }) {
   const { effective } = useTheme()
-  const panelShadow = effective === 'light' ? 'none' : '0 12px 40px rgba(0,0,0,0.50)'
-
-  const toggle = () => onToggle?.(!open)
+  const adapt = c => effective === 'light' ? adaptForLight(c) : c
 
   return (
-    <div className="relative">
-      <div className="relative rounded-3xl" style={{
-        background: 'var(--md-primary-container)',
-        border: '1.5px solid var(--md-primary)',
-        color: 'var(--md-on-primary-container)',
-      }}>
-        <div
-          className="flex items-center gap-4 px-5 cursor-pointer rounded-3xl"
-          style={{ minHeight: '6.5rem', padding: '1.5rem 1.25rem', transition: `filter 0.18s ${EASE}` }}
-          onClick={toggle}
-          onMouseEnter={e => (e.currentTarget.style.filter = 'brightness(1.08)')}
-          onMouseLeave={e => (e.currentTarget.style.filter = '')}
+    <div className="glass-surface rounded-[1.35rem] overflow-hidden">
+      <div className="px-4 sm:px-5 py-4 flex items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={open}
+          className="flex-1 min-w-0 flex items-center gap-3.5 text-left bg-transparent border-0 p-0 cursor-pointer"
         >
-          <div
-            className="flex-shrink-0 rounded-2xl px-3 py-1.5"
-            style={{ background: 'var(--md-primary)', color: 'var(--md-on-primary)' }}
+          <span
+            className="tabular-nums flex-shrink-0 px-3 py-1.5 rounded-xl text-[0.875rem] font-bold"
+            style={{
+              background: 'var(--accent-soft)',
+              border: '1px solid var(--accent-border)',
+              color: 'var(--accent-strong)',
+            }}
           >
-            <span style={{ fontFamily: '"Noto Serif SC", serif', fontWeight: 900, fontSize: '0.8rem', letterSpacing: '-0.02em' }}>
-              {patch.version}
-            </span>
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="text-xs font-medium mb-0.5" style={{ opacity: 0.5, letterSpacing: '0.08em' }}>
-              CURRENT PATCH
-            </div>
-            <div className="font-bold" style={{ fontFamily: '"Noto Serif SC", serif', fontSize: 'clamp(1rem, 2vw, 1.2rem)' }}>
-              {patch.title}
-            </div>
-          </div>
-          <div className="flex-shrink-0 flex items-center gap-3">
-            <a
-              href={patch.notesUrl}
-              target="_blank" rel="noopener noreferrer"
-              className="text-xs opacity-45 hover:opacity-80"
-              style={{ transition: 'opacity 0.15s', whiteSpace: 'nowrap' }}
-              onClick={e => e.stopPropagation()}
+            Patch {patch.version}
+          </span>
+
+          <div className="min-w-0">
+            <h2
+              className="font-bold tracking-tight truncate m-0"
+              style={{ fontSize: 'var(--text-heading)', color: 'var(--text-primary)' }}
             >
-              更新说明 ↗
-            </a>
-            <span style={{
-              display: 'inline-block', opacity: 0.5, fontSize: '1.1rem',
-              transition: `transform 0.28s ${SPRING}`,
-              transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
-            }}>
-              ▾
-            </span>
+              {patch.title}
+            </h2>
+            <p className="text-[0.8125rem] m-0 mt-0.5 truncate" style={{ color: 'var(--text-muted)' }}>
+              国服当前版本 · {open ? '收起' : '展开'}摘要
+            </p>
           </div>
+        </button>
+
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <a
+            href={patch.notesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass-pill hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[0.8125rem] font-medium"
+          >
+            更新说明 ↗
+          </a>
+          <button
+            type="button"
+            onClick={onToggle}
+            className="glass-icon-btn w-8 h-8"
+            aria-label={open ? '收起版本更新摘要' : '展开版本更新摘要'}
+            aria-expanded={open}
+          >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              style={{
+                transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
+                transition: 'transform 0.22s var(--ease-out)',
+              }}
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
         </div>
       </div>
 
-      <div style={{
-        position: 'absolute', top: 'calc(100% + 8px)', left: 0, right: 0, zIndex: 100,
-        borderRadius: CARD_R,
-        background: 'var(--md-surface-container-highest)',
-        border: '1.5px solid var(--md-primary)',
-        boxShadow: panelShadow,
-        overflow: 'hidden',
-        opacity: open ? 1 : 0,
-        transform: open ? 'translateY(0) scale(1)' : 'translateY(-10px) scale(0.97)',
-        pointerEvents: open ? 'auto' : 'none',
-        transition: `opacity 0.24s ${EASE}, transform 0.28s ${SPRING}`,
-      }}>
+      {/* In-flow patch notes drawer — never collides with cards below */}
+      {open && (
         <div
-          className="px-5 pt-4 pb-4 grid gap-3"
-          style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(185px, 1fr))' }}
+          className="px-4 sm:px-5 pb-4 pt-3.5"
+          style={{ borderTop: '1px solid var(--glass-border)' }}
         >
-          {patch.notes.map(section => (
-            <div key={section.category}>
-              <div
-                className="text-xs font-semibold mb-1.5 px-2 py-0.5 rounded-full inline-block"
-                style={{ background: `${section.color}28`, color: section.color, letterSpacing: '0.04em' }}
-              >
-                {section.category}
-              </div>
-              <ul className="space-y-1">
-                {section.items.map((item, i) => (
-                  <li
-                    key={i}
-                    className="text-xs leading-snug"
-                    style={{ color: 'var(--md-on-surface)', opacity: 0.8, paddingLeft: '0.75rem', position: 'relative' }}
-                  >
-                    <span style={{ position: 'absolute', left: 0, opacity: 0.4 }}>·</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {patch.notes.map(section => {
+              const c = adapt(section.color)
+              return (
+                <div key={section.category} className="glass-inset rounded-xl p-3">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span
+                      className="w-2 h-2 rounded-full flex-shrink-0"
+                      style={{ background: c }}
+                      aria-hidden="true"
+                    />
+                    <span className="text-[0.8125rem] font-semibold" style={{ color: 'var(--text-primary)' }}>
+                      {section.category}
+                    </span>
+                  </div>
+                  <ul className="space-y-1.5 m-0 p-0 list-none">
+                    {section.items.map((item, i) => (
+                      <li
+                        key={i}
+                        className="text-[0.8125rem] leading-relaxed pl-3 relative"
+                        style={{ color: 'var(--text-secondary)' }}
+                      >
+                        <span className="absolute left-0" style={{ color: 'var(--text-faint)' }}>·</span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            })}
+          </div>
+          <div className="mt-3 flex justify-end">
+            <a
+              href={patch.notesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[0.8125rem] font-medium hover:underline"
+              style={{ color: 'var(--accent-strong)' }}
+            >
+              查看完整官方更新说明 →
+            </a>
+          </div>
         </div>
-        <div className="px-5 pb-3 text-right" style={{ borderTop: '1px solid var(--md-outline-variant)' }}>
-          <a
-            href={patch.notesUrl}
-            target="_blank" rel="noopener noreferrer"
-            className="text-xs"
-            style={{ color: 'var(--md-primary)', opacity: 0.8 }}
-          >
-            查看完整更新说明 →
-          </a>
-        </div>
-      </div>
+      )}
     </div>
   )
 }
 
-// ── Dashboard ─────────────────────────────────────────────────────────────────
 export default function DashboardSection() {
   const { patch, activities } = useCnEvents()
-  const [openId,     setOpenId]     = useState(null)
+  const [selectedId, setSelectedId] = useState(null)
   const [bannerOpen, setBannerOpen] = useState(false)
-  const [actsZ,   setActsZ]   = useState(false)
-  const [bannerZ, setBannerZ] = useState(false)
-  const actsTimerRef   = useRef(null)
-  const closeTimerRef  = useRef(null)
-  const bannerTimerRef = useRef(null)
 
-  // Banner toggle — closes all activity panels; z-index held during close animation
-  const handleBannerToggle = useCallback((next) => {
-    setBannerOpen(next)
-    clearTimeout(bannerTimerRef.current)
-    if (next) {
-      setBannerZ(true)
-      // close any open activity panel
-      setOpenId(null)
-      clearTimeout(actsTimerRef.current)
-      actsTimerRef.current = setTimeout(() => setActsZ(false), 500)
-    } else {
-      bannerTimerRef.current = setTimeout(() => setBannerZ(false), 400)
-    }
-  }, [])
+  const selectedActivity = activities.find(a => a.id === selectedId) ?? null
 
-  // Click toggle — closes banner; keeps touch/keyboard working
-  const toggle = useCallback((id) => {
-    clearTimeout(closeTimerRef.current)
-    // close banner if open
-    setBannerOpen(false)
-    clearTimeout(bannerTimerRef.current)
-    bannerTimerRef.current = setTimeout(() => setBannerZ(false), 400)
-    setOpenId(v => {
-      const next = v === id ? null : id
-      clearTimeout(actsTimerRef.current)
-      if (next) { setActsZ(true) }
-      else { actsTimerRef.current = setTimeout(() => setActsZ(false), 500) }
-      return next
-    })
-  }, [])
-
-  // Hover open — closes banner; immediate
-  const openPanel = useCallback((id) => {
-    clearTimeout(closeTimerRef.current)
-    setBannerOpen(false)
-    clearTimeout(bannerTimerRef.current)
-    bannerTimerRef.current = setTimeout(() => setBannerZ(false), 400)
-    setOpenId(id)
-    clearTimeout(actsTimerRef.current)
-    setActsZ(true)
-  }, [])
-
-  // Hover close — 200 ms delay to bridge the pill→panel gap
-  const closePanel = useCallback((id) => {
-    clearTimeout(closeTimerRef.current)
-    closeTimerRef.current = setTimeout(() => {
-      setOpenId(v => v === id ? null : v)
-      actsTimerRef.current = setTimeout(() => setActsZ(false), 500)
-    }, 200)
+  const handleSelectActivity = useCallback((id) => {
+    setSelectedId(prev => prev === id ? null : id)
   }, [])
 
   return (
-    <div className="max-w-7xl mx-auto px-4 mb-6">
+    <section aria-label="实时动态与仪表盘" className="max-w-7xl mx-auto px-4 sm:px-6 mb-7">
       <div className="bento-grid">
-
-        {/* ① Activity capsule row — z-index 60 > banner's 50, delayed so closing panels don't clip */}
-        <div className="bento-cell bento-acts" style={{ zIndex: actsZ ? 60 : 0 }}>
+        {/* ① Active CN Events Grid + Unified Detail Tray */}
+        <div className="bento-cell bento-acts">
           <div className="acts-grid">
             {activities.map(act => (
-              <ActivityCapsule
+              <ActivityCard
                 key={act.id}
-                accent={act.accent}
-                badge={act.badge}
-                title={act.title}
-                subtitle={act.subtitle}
-                dates={act.dates}
-                rows={act.rows}
-                url={act.url}
-                open={openId === act.id}
-                onToggle={() => toggle(act.id)}
-                onHoverOpen={() => openPanel(act.id)}
-                onHoverClose={() => closePanel(act.id)}
+                activity={act}
+                active={selectedId === act.id}
+                onSelect={() => handleSelectActivity(act.id)}
               />
             ))}
           </div>
+          <ActivityDetailTray
+            activity={selectedActivity}
+            onClose={() => setSelectedId(null)}
+          />
         </div>
 
-        {/* ② Version banner — z-index held during open + close animation */}
-        <div className="bento-cell bento-banner" style={{ zIndex: bannerZ ? 50 : 0 }}>
-          <VersionBanner patch={patch} open={bannerOpen} onToggle={handleBannerToggle} />
+        {/* ② Current Patch Banner */}
+        <div className="bento-cell bento-banner">
+          <VersionBanner
+            patch={patch}
+            open={bannerOpen}
+            onToggle={() => setBannerOpen(v => !v)}
+          />
         </div>
 
-        {/* ③ Fortune + Frontline */}
+        {/* ③ Daily Fortune + Frontline Schedule */}
         <div className="bento-cell bento-bottom">
           <div className="bottom-grid">
             <DailyFortune noWrap />
@@ -582,12 +451,11 @@ export default function DashboardSection() {
           </div>
         </div>
 
-        {/* ④ News sidebar */}
+        {/* ④ Game News Sidebar */}
         <div className="bento-cell bento-news flex flex-col">
           <NewsBoard noWrap />
         </div>
-
       </div>
-    </div>
+    </section>
   )
 }

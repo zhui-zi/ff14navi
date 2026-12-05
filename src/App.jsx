@@ -1,11 +1,15 @@
 import { useState, useCallback, useEffect } from 'react'
 import { useTheme } from './hooks/useTheme'
+import { useBackground } from './hooks/useBackground'
+import BackgroundLayer from './components/BackgroundLayer'
+import BackgroundModal from './components/BackgroundModal'
 import Header from './components/Header'
 import SearchBar from './components/SearchBar'
 import DashboardSection from './components/DashboardSection'
 import TabNav from './components/TabNav'
 import LinksSection from './components/LinksSection'
 import AddLinkModal from './components/AddLinkModal'
+import EorzeaDock from './components/EorzeaDock'
 import { tabs, categories } from './data/links'
 
 const STORAGE_KEY   = 'ff14navi-custom-links'
@@ -29,8 +33,9 @@ function loadColumns() {
 function loadCatOrder() {
   const allIds = categories.map(c => c.id)
   try {
-    const saved = JSON.parse(localStorage.getItem(CAT_ORDER_KEY))
-    if (Array.isArray(saved) && saved.length > 0) {
+    const raw = JSON.parse(localStorage.getItem(CAT_ORDER_KEY))
+    const saved = Array.isArray(raw) ? raw.filter(id => allIds.includes(id)) : []
+    if (saved.length > 0) {
       const missing = allIds.filter(id => !saved.includes(id))
       if (missing.length === 0) return saved
       const result = [...saved]
@@ -51,9 +56,11 @@ function loadCatOrder() {
 
 export default function App() {
   const { pref, effective, cycle, palette, setPalette } = useTheme()
+  const bg = useBackground()
   const [activeTab, setActiveTab]     = useState('all')
   const [customLinks, setCustomLinks] = useState(loadCustomLinks)
   const [showModal, setShowModal]     = useState(false)
+  const [showBgModal, setShowBgModal] = useState(false)
   const [columnCount, setColumnCount] = useState(loadColumns)
   const [catOrder, setCatOrder]       = useState(loadCatOrder)
 
@@ -92,67 +99,101 @@ export default function App() {
   }, [])
 
   return (
-    <div className="min-h-screen" style={{ background: 'var(--md-surface)', color: 'var(--md-on-surface)' }}>
-      <Header
-        themePref={pref}
-        themeEffective={effective}
-        onCycleTheme={cycle}
-        palette={palette}
-        onSetPalette={setPalette}
+    <div id="top" className="relative min-h-[100dvh] flex flex-col">
+      <BackgroundLayer
+        imageUrl={bg.activeImageUrl}
+        blur={bg.settings.blur}
+        dim={bg.settings.dim}
+        effectiveTheme={effective}
       />
-      <main className="pb-28">
-        <SearchBar />
-        <DashboardSection />
-        <TabNav
-          tabs={tabs}
-          activeTab={activeTab}
-          setActiveTab={setActiveTab}
-          columnCount={columnCount}
-          setColumnCount={setColumnCount}
-          isSorting={isSorting}
-          setIsSorting={setIsSorting}
-          onResetCatOrder={resetCatOrder}
-          linkSort={linkSort}
-          onToggleLinkSort={() => setLinkSort(s => s === 'default' ? 'alpha' : 'default')}
-        />
-        <LinksSection
-          activeTab={activeTab}
-          customLinks={customLinks}
-          onDeleteCustomLink={handleDeleteLink}
-          columnCount={columnCount}
-          onOpenAddModal={() => setShowModal(true)}
-          catOrder={catOrder}
-          setCatOrder={setCatOrder}
-          isSorting={isSorting}
-          linkSort={linkSort}
-        />
-      </main>
 
-      {showModal && (
-        <AddLinkModal
-          onAdd={handleAddLink}
-          onClose={() => setShowModal(false)}
+      <div className="relative z-10 flex-1 flex flex-col">
+        <Header
+          themePref={pref}
+          themeEffective={effective}
+          onCycleTheme={cycle}
+          palette={palette}
+          onSetPalette={setPalette}
+          bgMode={bg.settings.mode}
+          onOpenBgModal={() => setShowBgModal(true)}
         />
-      )}
 
-      <footer className="text-center py-10 px-4" style={{ borderTop: '1px solid var(--md-outline-variant)', color: 'var(--md-outline)' }}>
-        <p className="text-sm font-medium mb-4" style={{ color: 'var(--md-on-surface-variant)' }}>
-          固执己见的最终幻想14导航站。其中 100% 的代码由 LLM 生成。
-        </p>
-        <p className="text-xs opacity-35 mb-2">FINAL FANTASY XIV © SQUARE ENIX</p>
-        <p className="text-xs opacity-45 leading-relaxed">
-          Built with React · Powered by Cloudflare Pages ·{' '}
-          <a href="https://keita.cc/" target="_blank" rel="noopener noreferrer"
-            className="underline underline-offset-2 hover:opacity-80 transition-opacity">
-            黑川启太
-          </a>
-          {' '}·{' '}
-          <a href="https://github.com/zhui-zi/ff14navi" target="_blank" rel="noopener noreferrer"
-            className="underline underline-offset-2 hover:opacity-80 transition-opacity">
-            GitHub
-          </a>
-        </p>
-      </footer>
+        <main className="flex-1 pb-10">
+          <SearchBar />
+          <DashboardSection />
+          <TabNav
+            tabs={tabs}
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+            columnCount={columnCount}
+            setColumnCount={setColumnCount}
+            isSorting={isSorting}
+            setIsSorting={setIsSorting}
+            onResetCatOrder={resetCatOrder}
+            linkSort={linkSort}
+            onToggleLinkSort={() => setLinkSort(s => s === 'default' ? 'alpha' : 'default')}
+          />
+          <LinksSection
+            activeTab={activeTab}
+            customLinks={customLinks}
+            onDeleteCustomLink={handleDeleteLink}
+            columnCount={columnCount}
+            onOpenAddModal={() => setShowModal(true)}
+            catOrder={catOrder}
+            setCatOrder={setCatOrder}
+            isSorting={isSorting}
+            linkSort={linkSort}
+          />
+        </main>
+
+        <footer
+          className="text-center pt-10 pb-24 px-4"
+          style={{ borderTop: '1px solid var(--glass-border)', color: 'var(--text-muted)' }}
+        >
+          <p className="text-[0.875rem] font-medium mb-3" style={{ color: 'var(--text-secondary)' }}>
+            固执己见的最终幻想14导航站。其中 100% 的代码由 LLM 生成。
+          </p>
+          <p className="text-[0.8125rem] mb-1.5" style={{ color: 'var(--text-faint)' }}>
+            FINAL FANTASY XIV © SQUARE ENIX
+          </p>
+          <p className="text-[0.8125rem] leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+            Built with React · Powered by Cloudflare Pages ·{' '}
+            <a
+              href="https://keita.cc/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 hover:text-[var(--text-primary)]"
+              style={{ transition: 'color 0.16s var(--ease-out)' }}
+            >
+              黑川启太
+            </a>
+            {' '}·{' '}
+            <a
+              href="https://github.com/zhui-zi/ff14navi"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 hover:text-[var(--text-primary)]"
+              style={{ transition: 'color 0.16s var(--ease-out)' }}
+            >
+              GitHub
+            </a>
+          </p>
+        </footer>
+      </div>
+
+      <AddLinkModal
+        open={showModal}
+        onAdd={handleAddLink}
+        onClose={() => setShowModal(false)}
+      />
+
+      <BackgroundModal
+        open={showBgModal}
+        onClose={() => setShowBgModal(false)}
+        bg={bg}
+      />
+
+      <EorzeaDock />
     </div>
   )
 }

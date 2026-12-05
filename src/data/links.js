@@ -1,5 +1,5 @@
 // ── 数据说明 ─────────────────────────────────────────────────────────────────
-// tab ID:  official | general | combat | crafting | life | tools
+// tab ID:  official | general | combat | crafting | life
 // 链接对象字段:
 //   name   — 显示名称（必填）
 //   url    — 目标地址（必填）
@@ -18,7 +18,6 @@ export const tabs = [
   { id: 'combat',   label: '副本战斗', emoji: '⚔' },
   { id: 'crafting', label: '生产采集', emoji: '🔨' },
   { id: 'life',     label: '娱乐生活', emoji: '🎪' },
-  { id: 'tools',    label: '科技',     emoji: '🔧' },
 ]
 
 export const categories = [
@@ -79,6 +78,7 @@ export const categories = [
     name: '玩家交流',
     links: [
       { name: 'NGA艾欧泽亚',              style: 'basic',  url: 'https://bbs.nga.cn/thread.php?fid=-362960' },
+      { name: 'NGA幻想科技',              style: 'basic',  url: 'https://bbs.nga.cn/thread.php?stid=20425950' },
       { name: '百度FF14贴吧',             style: 'basic',  url: 'https://tieba.baidu.com/f?kw=ff14&ie=utf-8&tp=0' },
       { name: '石之家',                   style: 'yellow', url: 'https://ff14risingstones.web.sdo.com/pc/index.html#/post' },
       { name: 'Reddit/FFXIV',   icon: 'reddit', style: 'orange', url: 'https://www.reddit.com/r/ffxiv/' },
@@ -111,6 +111,9 @@ export const categories = [
       { name: '豆芽站-副本文字攻略',  style: 'green',  url: 'https://ff14.org/duty/' },
       { name: 'CN FFLogs',           style: 'basic',  url: 'https://cn.fflogs.com/' },
       { name: '警察网',              style: 'basic',  url: 'https://xivanalysis.com/' },
+      { name: '呆萌ACT',             style: 'basic',  url: 'https://act.diemoe.net/' },
+      { name: '咖啡ACT',             style: 'basic',  url: 'https://www.ffcafe.cn/act/' },
+      { name: 'ACT日志解析',         style: 'orange', url: 'https://parser.ffxiv.cyou/' },
       { name: '导随记录',            style: 'basic',  url: 'https://dlog.luyulight.cn/' },
       { name: '招募查询',            style: 'basic',  url: 'https://xivpf.ff14.xin/' },
       { name: 'NGA幻想书库',         style: 'wheat',  url: 'https://bbs.nga.cn/thread.php?fid=698' },
@@ -215,6 +218,7 @@ export const categories = [
       { name: 'TexTools',             style: 'basic', url: 'https://www.ffxiv-textools.net/' },
       { name: '摄影工具 Anamnesis',   style: 'blue',  url: 'https://github.com/imchillin/Anamnesis' },
       { name: 'XIV Mod Archive',      icon: 'mod',    style: 'basic', url: 'https://www.xivmodarchive.com/' },
+      { name: 'Heliosphere',                          style: 'basic', url: 'https://heliosphere.app/' },
     ],
   },
   {
@@ -222,32 +226,19 @@ export const categories = [
     tab: 'general',
     name: '实用小工具',
     links: [
-      { name: '素素辣鸡排',   style: 'red',   url: 'https://tools.ffxiv.cn/lajipai/index.html' },
-      { name: 'むーむーのネタ帳', style: 'basic', url: 'https://ff14moomoo.com/' },
-      { name: '天气查询',     icon: 'sun',    style: 'basic', url: 'https://asvel.github.io/ffxiv-weather/' },
-      { name: '光之演奏家',                   style: 'basic', url: 'https://fffff.games/' },
-      { name: '网页战术板',                  style: 'basic', url: 'https://plan.xivstrat.cn/' },
-    ],
-  },
-  {
-    id: 'tech-tools',
-    tab: 'tools',
-    name: '科技',
-    links: [
-      { name: '呆萌ACT', style: 'basic', url: 'https://act.diemoe.net/' },
-      { name: '咖啡ACT', style: 'basic', url: 'https://www.ffcafe.cn/act/' },
-      { name: 'NGA幻想科技',                style: 'basic',  url: 'https://bbs.nga.cn/thread.php?stid=20425950' },
-      { name: '獭窝',               icon: 'otter',  style: 'brown',  url: 'http://xn--v9x.net/' },
-      { name: 'XIVLauncher',  icon: 'star',   style: 'blue',   url: 'https://ottercorp.github.io/' },
-      { name: '零的库链',                     style: 'navy',   url: 'https://wiki.ask0.cc/' },
-      { name: 'ACT日志解析',         style: 'orange', url: 'https://parser.ffxiv.cyou/' },
-      { name: '探索笔记时钟',               style: 'basic',  url: 'https://annangela.github.io/FFXIVSightseeingGuide/#/' },
-      { name: 'PostNamazu',                 style: 'basic',  url: 'https://github.com/Natsukage/PostNamazu' },
-      { name: '獭爹の工具箱',       icon: 'otter',  style: 'basic',  url: 'https://file.bluefissure.com/FFXIV/' },
-      { name: '塔塔露国际服翻译插件',        style: 'basic',  url: 'https://bbs.nga.cn/read.php?tid=30399830&rand=953' },
-      { name: 'Mod网',             icon: 'tools',   style: 'basic',  url: 'https://www.xivmodarchive.com/' },
-      { name: 'Heliosphere',                        style: 'basic',  url: 'https://heliosphere.app/' },
-      { name: '宝宝椅',                             style: 'basic',  url: 'https://www.123865.com/s/1xRXjv-n9qBH' },
+      { name: '素素辣鸡排',           style: 'red',   url: 'https://tools.ffxiv.cn/lajipai/index.html' },
+      { name: 'むーむーのネタ帳',     style: 'basic', url: 'https://ff14moomoo.com/' },
+      { name: '天气查询',             icon: 'sun',    style: 'basic', url: 'https://asvel.github.io/ffxiv-weather/' },
+      { name: '探索笔记时钟',         style: 'basic', url: 'https://annangela.github.io/FFXIVSightseeingGuide/#/' },
+      { name: '光之演奏家',           style: 'basic', url: 'https://fffff.games/' },
+      { name: '网页战术板',           style: 'basic', url: 'https://plan.xivstrat.cn/' },
+      { name: 'XIVLauncher',          icon: 'star',   style: 'blue',  url: 'https://ottercorp.github.io/' },
+      { name: '獭窝',                 icon: 'otter',  style: 'brown', url: 'http://xn--v9x.net/' },
+      { name: '零的库链',             style: 'navy',  url: 'https://wiki.ask0.cc/' },
+      { name: 'PostNamazu',           style: 'basic', url: 'https://github.com/Natsukage/PostNamazu' },
+      { name: '獭爹の工具箱',         icon: 'otter',  style: 'basic', url: 'https://file.bluefissure.com/FFXIV/' },
+      { name: '塔塔露国际服翻译插件', style: 'basic', url: 'https://bbs.nga.cn/read.php?tid=30399830&rand=953' },
+      { name: '宝宝椅',               style: 'basic', url: 'https://www.123865.com/s/1xRXjv-n9qBH' },
     ],
   },
 ]

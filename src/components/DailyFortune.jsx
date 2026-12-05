@@ -29,8 +29,6 @@ function pickWeighted(rand, arr) {
   return arr[arr.length - 1]
 }
 
-// ── Data ────────────────────────────────────────────────────────────────────
-
 const JOBS = [
   { name: '骑士',    role: 'tank',    color: '#64B5F6' },
   { name: '战士',    role: 'tank',    color: '#EF9A9A' },
@@ -58,7 +56,6 @@ const JOBS = [
 const ROLE_LABEL = { tank: '坦克', healer: '治疗', melee: '近战', ranged: '远敏', caster: '法系' }
 
 const DUNGEONS = [
-  // 迷宫挑战（重生之境）
   '天然要害沙斯塔夏溶洞', '地下灵殿塔姆·塔拉墓园', '封锁坑道铜铃铜山',
   '魔兽领域日影地修炼所', '监狱废墟托托·拉克千狱', '名门府邸静语庄园',
   '休养胜地布雷福洛克斯野营地', '古代遗迹喀恩埋没圣堂', '流沙迷宫樵鸣洞',
@@ -69,127 +66,91 @@ const DUNGEONS = [
   '纷争要地布雷福洛克斯野营地', '财宝传说破舰岛', '惨剧灵殿塔姆·塔拉墓园',
   '激战城塞石卫塔', '凛冽洞天披雪大冰壁', '逆转要害沙斯塔夏溶洞',
   '苏醒遗迹喀恩埋没圣堂', '幻龙残骸密约之塔', '武装圣域放浪神古神殿',
-  '邪念妖地无限城古堡',
-  // 迷宫挑战（苍穹之禁城）
-  '冰雪废堡暮卫塔', '天山绝顶索姆阿尔灵峰', '邪龙王座龙巢神殿',
-  '圣教中枢伊修加德教皇厅', '学识宝库迦巴勒幻想图书馆', '血战苍穹魔科学研究所',
-  '空中神域不获岛', '博物战舰无限回廊', '草木庭园圣茉夏娜植物园',
-  '地脉灵灯天狼星灯塔', '星海空间颠倒塔', '神圣遗迹无限城市街古迹',
-  '天龙宫殿忆罪宫', '黑涡传说破舰岛', '险峻峡谷塞尔法特尔溪谷',
-  '秘本宝库迦巴勒幻想图书馆', '坚牢铁壁巴埃萨长城', '天山深境索姆阿尔灵峰',
-  // 迷宫挑战（红莲之狂潮）
-  '漂流海域妖歌海', '海底宫殿紫水宫', '试炼行路巴儿达木霸道',
-  '解放决战多玛王城', '巨炮要塞帝国白山堡', '鏖战红莲阿拉米格',
-  '恶党孤城黄金阁', '修行古刹星导寺', '沉没神殿斯卡拉遗迹',
-  '红玉火山狱之盖', '疯狂战舰无限回廊', '风水灵庙岩燕庙',
-  '死亡大地终末焦土', '污染庭园圣茉夏娜植物园', '国境防线基姆利特暗区',
-  // 迷宫挑战（暗影之逆焰）
-  '遇袭集落水滩村', '水妖幻园多恩美格禁园', '文明古迹奇坦那神影洞',
-  '避暑离宫马利卡大井', '伪造天界格鲁格火山', '末日暗影亚马乌罗提',
-  '异界遗构希尔科斯孪晶塔', '创造机构阿尼德罗学院', '魔法宫殿宇宙宫',
-  '黑风海底阿尼德罗追忆馆', '暗影决战诺弗兰特', '魔术工房玛托雅工作室',
-  '黄金平原帕戈尔赞草原',
-  // 迷宫挑战（晓月之终途）
-  '异形楼阁佐特塔', '魔导神门巴别塔', '末日树海万相森国',
-  '创造环境极北造物院', '星海深幽寻因星晶镜', '最终幻想末世终迹',
-  '乐园都市笑笑镇', '电脑梦境斯提格玛四', '近东秘宝阿尔扎达尔海底遗迹群',
-  '异界孤城特罗亚宫廷',
-  // 迷宫挑战（金曦之遗辉）
+  '邪念妖地无限城古堡', '冰雪废堡暮卫塔', '天山绝顶索姆阿尔灵峰',
+  '邪龙王座龙巢神殿', '圣教中枢伊修加德教皇厅', '学识宝库迦巴勒幻想图书馆',
+  '血战苍穹魔科学研究所', '空中神域不获岛', '博物战舰无限回廊',
+  '草木庭园圣茉夏娜植物园', '地脉灵灯天狼星灯塔', '星海空间颠倒塔',
+  '神圣遗迹无限城市街古迹', '天龙宫殿忆罪宫', '黑涡传说破舰岛',
+  '险峻峡谷塞尔法特尔溪谷', '秘本宝库迦巴勒幻想图书馆', '坚牢铁壁巴埃萨长城',
+  '天山深境索姆阿尔灵峰', '漂流海域妖歌海', '海底宫殿紫水宫',
+  '试炼行路巴儿达木霸道', '解放决战多玛王城', '巨炮要塞帝国白山堡',
+  '鏖战红莲阿拉米格', '恶党孤城黄金阁', '修行古刹星导寺',
+  '沉没神殿斯卡拉遗迹', '红玉火山狱之盖', '疯狂战舰无限回廊',
+  '风水灵庙岩燕庙', '死亡大地终末焦土', '污染庭园圣茉夏娜植物园',
+  '国境防线基姆利特暗区', '遇袭集落水滩村', '水妖幻园多恩美格禁园',
+  '文明古迹奇坦那神影洞', '避暑离宫马利卡大井', '伪造天界格鲁格火山',
+  '末日暗影亚马乌罗提', '异界遗构希尔科斯孪晶塔', '创造机构阿尼德罗学院',
+  '魔法宫殿宇宙宫', '黑风海底阿尼德罗追忆馆', '暗影决战诺弗兰特',
+  '魔术工房玛托雅工作室', '黄金平原帕戈尔赞草原', '异形楼阁佐特塔',
+  '魔导神门巴别塔', '末日树海万相森国', '创造环境极北造物院',
+  '星海深幽寻因星晶镜', '最终幻想末世终迹', '乐园都市笑笑镇',
+  '电脑梦境斯提格玛四', '近东秘宝阿尔扎达尔海底遗迹群', '异界孤城特罗亚宫廷',
   '丛林竞流生息河岸', '通天绝壁沃刻佐莫山', '神圣禁地深空天坑',
   '前哨基地先锋营', '魂魄工厂创生设施', '忆中金曦亚历山德里亚',
   '荒野秘境仙人刺谷', '噩梦乐园迷途鬼区', '废弃据点玉韦亚瓦塔实验站',
   '王城古迹永护塔底', '永久幽界中央终端', '遗忘行路雾之迹',
-  '军工要地克吕提俄斯魔导工厂',
-  // 讨伐歼灭战（重生之境）
-  '伊弗利特讨伐战', '泰坦讨伐战', '迦楼罗讨伐战',
-  '究极神兵破坏作战', '那布里亚勒斯讨伐战', '死化奇美拉讨伐战',
-  '海德拉讨伐战', '大桥上的决斗', '艾玛吉娜杯斗技大会决赛', '无限城的死斗',
-  '伊弗利特歼灭战', '迦楼罗歼灭战', '泰坦歼灭战', '莫古力贤王歼灭战',
+  '军工要地克吕提俄斯魔导工厂', '伊弗利特讨伐战', '泰坦讨伐战',
+  '迦楼罗讨伐战', '究极神兵破坏作战', '那布里亚勒斯讨伐战',
+  '死化奇美拉讨伐战', '海德拉讨伐战', '大桥上的决斗',
+  '艾玛吉娜杯斗技大会决赛', '无限城的死斗', '伊弗利特歼灭战',
+  '迦楼罗歼灭战', '泰坦歼灭战', '莫古力贤王歼灭战',
   '利维亚桑歼灭战', '拉姆歼灭战', '希瓦歼灭战', '奥丁歼灭战',
-  // 讨伐歼灭战：高难度（重生之境）
   '究极神兵假想作战', '迦楼罗歼殛战', '泰坦歼殛战', '伊弗利特歼殛战',
   '莫古力贤王歼殛战', '利维亚桑歼殛战', '拉姆歼殛战', '希瓦歼殛战',
-  // 讨伐歼灭战（苍穹之禁城）
   '罗波那歼灭战', '俾斯麦歼灭战', '圆桌骑士歼灭战', '尼德霍格征龙战',
-  '萨菲洛特歼灭战', '索菲娅歼灭战', '祖尔宛歼灭战',
-  // 讨伐歼灭战：高难度（苍穹之禁城）
-  '俾斯麦歼殛战', '罗波那歼殛战', '圆桌骑士幻想歼灭战', '尼德霍格传奇征龙战',
-  '萨菲洛特歼殛战', '索菲娅歼殛战', '祖尔宛歼殛战',
-  // 讨伐歼灭战（红莲之狂潮）
-  '须佐之男歼灭战', '吉祥天女歼灭战', '神龙歼灭战', '月读歼灭战',
-  '保镖歼灭战', '火龙狩猎战', '白虎镇魂战', '朱雀镇魂战', '青龙镇魂战',
-  // 讨伐歼灭战：高难度（红莲之狂潮）
+  '萨菲洛特歼灭战', '索菲娅歼灭战', '祖尔宛歼灭战', '俾斯麦歼殛战',
+  '罗波那歼殛战', '圆桌骑士幻想歼灭战', '尼德霍格传奇征龙战',
+  '萨菲洛特歼殛战', '索菲娅歼殛战', '祖尔宛歼殛战', '须佐之男歼灭战',
+  '吉祥天女歼灭战', '神龙歼灭战', '月读歼灭战', '保镖歼灭战',
+  '火龙狩猎战', '白虎镇魂战', '朱雀镇魂战', '青龙镇魂战',
   '须佐之男歼殛战', '吉祥天女歼殛战', '神龙梦幻歼灭战', '月读幽夜歼灭战',
   '火龙上位狩猎战', '白虎诗魂战', '朱雀诗魂战', '青龙诗魂战',
-  // 讨伐歼灭战（暗影之逆焰）
   '缇坦妮雅歼灭战', '无瑕灵君歼灭战', '哈迪斯歼灭战', '红宝石神兵破坏作战',
   '光之战士歼灭战', '绿宝石神兵破坏作战', '钻石神兵捕获作战',
-  // 讨伐歼灭战：高难度（暗影之逆焰）
   '缇坦妮雅歼殛战', '无瑕灵君歼殛战', '哈迪斯孤念歼灭战', '红宝石神兵狂想作战',
   '博兹雅堡垒追忆战', '光之战士幻耀歼灭战', '绿宝石神兵狂想作战', '钻石神兵狂想作战',
-  // 讨伐歼灭战（晓月之终途）
-  '佐迪亚克歼灭战', '海德林歼灭战', '终结之战',
-  '巴尔巴莉希娅歼灭战', '卢比坎特歼灭战', '高贝扎歼灭战',
-  '泽罗姆斯歼灭战', '阿修罗歼灭战',
-  // 讨伐歼灭战：高难度（晓月之终途）
-  '佐迪亚克暝暗歼灭战', '海德林晖光歼灭战', '终极之战',
-  '巴尔巴莉希娅歼殛战', '卢比坎特歼殛战', '高贝扎歼殛战', '泽罗姆斯歼殛战',
-  // 讨伐歼灭战（金曦之遗辉）
-  '艳翼蛇鸟歼灭战', '佐拉加歼灭战', '永恒女王歼灭战', '泽莲尼娅歼灭战',
-  '永远之暗歼灭战', '护锁刃龙狩猎战', '格莱杨拉波尔歼灭战', '恩欧歼灭战',
-  // 讨伐歼灭战：高难度（金曦之遗辉）
-  '艳翼蛇鸟歼殛战', '佐拉加歼殛战', '永恒女王忆想歼灭战', '泽莲尼娅歼殛战',
-  '永远之暗悲惶歼灭战', '护锁刃龙上位狩猎战', '格莱杨拉波尔歼殛战', '恩欧歼殛战',
-  // 团队任务
+  '佐迪亚克歼灭战', '海德林歼灭战', '终结之战', '巴尔巴莉希娅歼灭战',
+  '卢比坎特歼灭战', '高贝扎歼灭战', '泽罗姆斯歼灭战', '阿修罗歼灭战',
+  '佐迪亚克暝暗歼灭战', '海德林晖光歼灭战', '终极之战', '巴尔巴莉希娅歼殛战',
+  '卢比坎特歼殛战', '高贝扎歼殛战', '泽罗姆斯歼殛战', '艳翼蛇鸟歼灭战',
+  '佐拉加歼灭战', '永恒女王歼灭战', '泽莲尼娅歼灭战', '永远之暗歼灭战',
+  '护锁刃龙狩猎战', '格莱杨拉波尔歼灭战', '恩欧歼灭战', '艳翼蛇鸟歼殛战',
+  '佐拉加歼殛战', '永恒女王忆想歼灭战', '泽莲尼娅歼殛战', '永远之暗悲惶歼灭战',
+  '护锁刃龙上位狩猎战', '格莱杨拉波尔歼殛战', '恩欧歼殛战',
   '水晶塔 古代人迷宫', '水晶塔 希尔科斯塔', '水晶塔 暗之世界',
   '魔航船虚无方舟', '禁忌城邦玛哈', '影之国',
   '失落之都拉巴纳斯塔', '封闭圣塔黎铎拉纳大灯塔', '乐欲之所瓯博讷修道院',
   '复制工厂废墟', '人偶军事基地', '希望之炮台："塔"',
   '灿烂神域阿格莱亚', '喜悦神域欧芙洛绪涅', '荣华神域塔利亚',
   '朱诺：第一巡行', '桑多利亚：第二巡行', '温达斯：第三巡行',
-  // 大型任务（苍穹之禁城）
   '亚历山大机神城 启动之章', '亚历山大机神城 律动之章', '亚历山大机神城 天动之章',
   '亚历山大零式机神城 启动之章', '亚历山大零式机神城 律动之章', '亚历山大零式机神城 天动之章',
-  // 大型任务（红莲之狂潮）
   '欧米茄时空狭缝 德尔塔幻境', '欧米茄时空狭缝 西格玛幻境', '欧米茄时空狭缝 阿尔法幻境',
   '欧米茄零式时空狭缝 德尔塔幻境', '欧米茄零式时空狭缝 西格玛幻境', '欧米茄零式时空狭缝 阿尔法幻境',
-  // 大型任务（暗影之逆焰）
   '伊甸希望乐园 觉醒之章', '伊甸希望乐园 共鸣之章', '伊甸希望乐园 再生之章',
   '伊甸零式希望乐园 觉醒之章', '伊甸零式希望乐园 共鸣之章', '伊甸零式希望乐园 再生之章',
-  // 大型任务（晓月之终途）
   '万魔殿 边境之狱', '万魔殿 炼净之狱', '万魔殿 荒天之狱',
   '零式万魔殿 边境之狱', '零式万魔殿 炼净之狱', '零式万魔殿 荒天之狱',
-  // 大型任务（金曦之遗辉）
   '阿卡狄亚登天斗技场 轻量级', '阿卡狄亚登天斗技场 中量级', '阿卡狄亚登天斗技场 重量级',
   '阿卡狄亚零式登天斗技场 轻量级', '阿卡狄亚零式登天斗技场 中量级', '阿卡狄亚零式登天斗技场 重量级',
-  // 绝境战 & 诛灭战
   '巴哈姆特绝境战', '究极神兵绝境战', '亚历山大绝境战',
   '幻想龙诗绝境战', '欧米茄绝境验证战', '光暗未来绝境战', '妖星乱舞绝境战',
-  '暗黑之云诛灭战',
-  // 深层迷宫
-  '死者宫殿', '天之御柱', '正统优雷卡', '朝圣交错路',
-  '卓异的悲寂歼灭战', '卓异的悲寂深想战',
-  // 禁地优雷卡
-  '禁地优雷卡 常风之地', '禁地优雷卡 恒冰之地',
-  '禁地优雷卡 涌火之地', '禁地优雷卡 丰水之地',
-  // 天佑女王
-  '南方博兹雅战线', '女王古殿', '零式女王古殿', '扎杜诺尔高原',
-  // 蜃景幻界 & 多变/异式迷宫
-  '蜃景幻界新月岛 南征之章',
+  '暗黑之云诛灭战', '死者宫殿', '天之御柱', '正统优雷卡', '朝圣交错路',
+  '卓异的悲寂歼灭战', '卓异的悲寂深想战', '禁地优雷卡 常风之地', '禁地优雷卡 恒冰之地',
+  '禁地优雷卡 涌火之地', '禁地优雷卡 丰水之地', '南方博兹雅战线', '女王古殿',
+  '零式女王古殿', '扎杜诺尔高原', '蜃景幻界新月岛 南征之章',
   '多变迷宫 希拉狄哈水道', '多变迷宫 六根山', '多变迷宫 阿罗阿罗岛', '多变迷宫 商客奇谭',
-  '异闻希拉狄哈水道', '零式异闻希拉狄哈水道',
-  '异闻六根山', '零式异闻六根山',
-  '异闻阿罗阿罗岛', '零式异闻阿罗阿罗岛',
-  '深读商客奇谭', '异闻商客奇谭',
+  '异闻希拉狄哈水道', '零式异闻希拉狄哈水道', '异闻六根山', '零式异闻六根山',
+  '异闻阿罗阿罗岛', '零式异闻阿罗阿罗岛', '深读商客奇谭', '异闻商客奇谭',
 ]
 
 const LEVELS = [
   { label: '大吉', color: '#FFD700', w: 1 },
-  { label: '吉',   color: '#81C784', w: 3 },
-  { label: '中吉', color: '#4FC3F7', w: 3 },
-  { label: '小吉', color: '#CE93D8', w: 3 },
-  { label: '末吉', color: '#FFB74D', w: 2 },
-  { label: '凶',   color: '#EF5350', w: 1 },
+  { label: '吉',   color: '#4ADE80', w: 3 },
+  { label: '中吉', color: '#38BDF8', w: 3 },
+  { label: '小吉', color: '#C084FC', w: 3 },
+  { label: '末吉', color: '#FB923C', w: 2 },
+  { label: '凶',   color: '#F87171', w: 1 },
 ]
 
 const TEXTS = {
@@ -234,8 +195,6 @@ const ACTIVITIES = [
   '刷取幻化收藏', '参加限时活动', '收集九宫幻卡',
 ]
 
-// ── Logic ────────────────────────────────────────────────────────────────────
-
 const REVEALED_KEY   = 'ff14navi-fortune-revealed'
 const USER_TOKEN_KEY = 'ff14navi-fortune-token'
 
@@ -259,7 +218,9 @@ function loadRevealed() {
     if (!raw) return false
     const { date } = JSON.parse(raw)
     return date === getTodayStr()
-  } catch { return false }
+  } catch {
+    return false
+  }
 }
 
 function saveRevealed() {
@@ -275,14 +236,11 @@ function buildFortune() {
   const job      = pick(rand, JOBS)
   const dungeon  = pick(rand, DUNGEONS)
   const activity = pick(rand, ACTIVITIES)
-  const texts    = TEXTS[level.label]
-  const text     = pick(rand, texts)
+  const text     = pick(rand, TEXTS[level.label])
   const luckyNum = Math.floor(rand() * 10)
 
   return { dateStr, level, job, dungeon, activity, text, luckyNum }
 }
-
-// ── Component ────────────────────────────────────────────────────────────────
 
 export default function DailyFortune({ noWrap = false }) {
   const [revealed, setRevealed] = useState(loadRevealed)
@@ -298,140 +256,112 @@ export default function DailyFortune({ noWrap = false }) {
   const accent = adapt(fortune.level.color)
 
   const content = (
-    <div
-      className="rounded-3xl overflow-hidden"
-      style={{
-        height: '150px',
-        background: 'var(--md-surface-container)',
-        border: `1px solid ${accent}30`,
-        display: 'flex', flexDirection: 'column',
-      }}
-    >
-      {/* Header bar */}
-      <div style={{
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        padding: '0.5rem 1.25rem 0.375rem', flexShrink: 0,
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
-          <span style={{ color: accent, fontSize: '0.72rem' }}>✦</span>
-          <span style={{
-            fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.12em',
-            textTransform: 'uppercase', color: 'var(--md-on-surface-variant)', opacity: 'var(--t-label)',
-          }}>每日运势</span>
+    <div className="widget-cq glass-surface rounded-[1.35rem] p-4 flex flex-col justify-between min-h-[178px] h-full">
+      {/* Header */}
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex items-center gap-2">
+          <span
+            className="w-2 h-2 rounded-full flex-shrink-0"
+            style={{ background: accent, boxShadow: `0 0 8px ${accent}88` }}
+            aria-hidden="true"
+          />
+          <h2 className="text-[0.875rem] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
+            每日运势
+          </h2>
         </div>
-        <span style={{ fontSize: '0.6rem', color: 'var(--md-outline)', opacity: 'var(--t-secondary)' }}>
+        <span className="tabular-nums text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>
           {fortune.dateStr}
         </span>
       </div>
 
       {!revealed ? (
-        /* ── Unrevealed state ── */
         <button
-          style={{
-            flex: 1, width: '100%', display: 'flex', flexDirection: 'column',
-            alignItems: 'center', justifyContent: 'center', gap: '0.625rem',
-            background: 'transparent', border: 'none', cursor: 'pointer',
-            transition: 'background 0.2s',
-          }}
-          onMouseEnter={e => (e.currentTarget.style.background = 'rgba(255,255,255,0.04)')}
-          onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
+          type="button"
           onClick={handleReveal}
+          className="glass-inset flex-1 w-full rounded-2xl py-6 px-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-[var(--glass-control)]"
+          style={{ transition: 'background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out)' }}
         >
-          <div style={{ fontSize: '2.2rem', lineHeight: 1 }}>🔮</div>
-          <div style={{ fontSize: '0.8rem', fontWeight: 500, color: 'var(--md-on-surface-variant)', opacity: 'var(--t-label)' }}>
+          <span
+            className="w-10 h-10 rounded-full flex items-center justify-center"
+            style={{
+              background: 'var(--accent-soft)',
+              border: '1px solid var(--accent-border)',
+              color: 'var(--accent-strong)',
+            }}
+            aria-hidden="true"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+            </svg>
+          </span>
+          <span className="text-[0.875rem] font-medium" style={{ color: 'var(--text-primary)' }}>
             点击占卜今日运势
-          </div>
+          </span>
+          <span className="text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>
+            查看今日幸运职业、副本与宜忌
+          </span>
         </button>
       ) : (
-        /* ── Revealed state ── */
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
-
-          {/* Main row: display-level + body text, spacing-only separation */}
-          <div style={{
-            flex: 1, minHeight: 0,
-            display: 'flex', alignItems: 'center',
-            padding: '0.25rem 1.25rem 0.25rem',
-            gap: '1rem',
-          }}>
-            {/* Fortune level — expressive display type */}
-            <div style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <div style={{
-                fontFamily: '"Noto Serif SC", serif',
-                fontSize: '2.2rem', fontWeight: 900,
-                color: accent, lineHeight: 1,
-                letterSpacing: '-0.02em',
-              }}>
+        <div className="flex-1 flex flex-col justify-between gap-3">
+          {/* Grade + Interpretation */}
+          <div className="flex items-center gap-3.5">
+            <div
+              className="flex-shrink-0 px-3 py-2 rounded-2xl text-center"
+              style={{
+                background: `${accent}1A`,
+                border: `1px solid ${accent}44`,
+              }}
+            >
+              <div
+                className="font-extrabold leading-none tracking-tight"
+                style={{ fontSize: '1.75rem', color: accent }}
+              >
                 {fortune.level.label}
               </div>
-              <div style={{
-                fontSize: '0.57rem', color: 'var(--md-on-surface-variant)',
-                opacity: 'var(--t-faint)', marginTop: '0.15rem', letterSpacing: '0.06em',
-              }}>
-                今日运势
-              </div>
             </div>
-
-            {/* Fortune text — body secondary */}
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <p style={{
-                fontSize: '0.72rem', lineHeight: 1.6,
-                color: 'var(--md-on-surface)', opacity: 'var(--t-label)',
-                letterSpacing: '0.02em',
-                overflow: 'hidden',
-                display: '-webkit-box',
-                WebkitLineClamp: 3,
-                WebkitBoxOrient: 'vertical',
-                margin: 0,
-              }}>
-                {fortune.text}
-              </p>
-            </div>
+            <p
+              className="text-[0.8125rem] leading-relaxed m-0 line-clamp-3"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              {fortune.text}
+            </p>
           </div>
 
-          {/* Metadata footer — spacing only, no dividers */}
-          <div style={{
-            display: 'flex', justifyContent: 'space-around',
-            padding: '0.2rem 0.5rem 0.375rem',
-            flexShrink: 0,
-          }}>
+          {/* 4-column (2x2 on narrow cards) inset telemetry tiles */}
+          <div className="fortune-meta-grid">
             {[
-              { label: '幸运职业', value: fortune.job.name, sub: ROLE_LABEL[fortune.job.role], color: adapt(fortune.job.color) },
-              { label: '幸运副本', value: fortune.dungeon, color: accent },
-              { label: '今日宜',   value: fortune.activity, color: 'var(--md-on-surface-variant)' },
-              { label: '幸运数字', value: String(fortune.luckyNum), color: accent, mono: true },
+              { label: '幸运职业', value: `${fortune.job.name}`, sub: ROLE_LABEL[fortune.job.role], color: adapt(fortune.job.color) },
+              { label: '幸运副本', value: fortune.dungeon, color: 'var(--text-primary)' },
+              { label: '今日宜',   value: fortune.activity, color: 'var(--text-primary)' },
+              { label: '幸运数字', value: String(fortune.luckyNum), color: accent, numeric: true },
             ].map((item, i) => (
-              <div key={i} style={{
-                display: 'flex', flexDirection: 'column',
-                alignItems: 'center', justifyContent: 'center',
-                gap: '0.2rem', flex: 1,
-                padding: '0.25rem 0.25rem',
-                minWidth: 0,
-              }}>
-                <div style={{ fontSize: '0.6rem', color: 'var(--md-outline)', opacity: 'var(--t-secondary)', letterSpacing: '0.04em' }}>
+              <div
+                key={i}
+                className="glass-inset rounded-xl px-2.5 py-2 min-w-0 flex flex-col gap-0.5"
+                title={item.value}
+              >
+                <span className="text-[0.75rem]" style={{ color: 'var(--text-muted)' }}>
                   {item.label}
-                </div>
-                <div style={{
-                  fontSize: '0.72rem', fontWeight: 600, lineHeight: 1.2,
-                  color: item.color, textAlign: 'center',
-                  fontFamily: item.mono ? 'ui-monospace, "Cascadia Code", monospace' : undefined,
-                  overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '100%',
-                }}>
+                </span>
+                <span
+                  className={`text-[0.8125rem] font-semibold truncate ${item.numeric ? 'tabular-nums' : ''}`}
+                  style={{ color: item.color }}
+                >
                   {item.value}
                   {item.sub && (
-                    <span style={{ opacity: 'var(--t-secondary)', fontSize: '0.57rem', marginLeft: '0.15rem' }}>
+                    <span className="ml-1 font-normal" style={{ color: 'var(--text-muted)' }}>
                       {item.sub}
                     </span>
                   )}
-                </div>
+                </span>
               </div>
             ))}
           </div>
-
         </div>
       )}
     </div>
   )
 
   if (noWrap) return content
-  return <div className="max-w-7xl mx-auto px-4 mb-6">{content}</div>
+  return <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-6">{content}</div>
 }

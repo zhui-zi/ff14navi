@@ -9,8 +9,6 @@ const CN_NEWS_LIST = 'https://ff.web.sdo.com/web8/index.html#/newstab/newslist'
 
 const get = (el, tag) => el.getElementsByTagName(tag)[0]?.textContent?.trim() || ''
 
-// RSSHub FF14 CN route uses stale ff.sdo.com domain (correct: ff.web.sdo.com)
-// and omits index.html#/ for SPA routes like /web8/555
 function fixLink(url) {
   if (!url?.startsWith('http')) return ''
   url = url.replace('https://ff.sdo.com/web8/', 'https://ff.web.sdo.com/web8/')
@@ -53,38 +51,25 @@ export default function NewsBoard({ noWrap = false }) {
   useEffect(() => { fetchFeed() }, [fetchFeed])
 
   const board = (
-    <div
-      className="rounded-3xl overflow-hidden h-full flex flex-col"
-      style={{
-        background: 'var(--md-surface-container)',
-        border: '1px solid var(--md-primary-container)',
-      }}
-    >
-      {/* Header */}
+    <div className="glass-surface rounded-[1.35rem] overflow-hidden h-full flex flex-col min-h-[220px]">
+      {/* Header + Segmented Switcher */}
       <div
-        className="flex items-center justify-between px-4 py-3"
-        style={{ borderBottom: '1px solid var(--md-outline-variant)' }}
+        className="flex items-center justify-between gap-2 px-4 py-3"
+        style={{ borderBottom: '1px solid var(--glass-border)' }}
       >
-        <div className="flex items-center gap-2">
-          <span style={{ color: 'var(--md-primary)', opacity: 0.7, fontSize: '0.75rem' }}>■</span>
-          <span className="text-xs font-semibold tracking-widest"
-            style={{ color: 'var(--md-on-surface-variant)', letterSpacing: '0.15em' }}>
-            游戏公告
-          </span>
-        </div>
-        <div className="flex gap-1">
+        <h2 className="text-[0.875rem] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
+          游戏公告
+        </h2>
+        <div className="segmented-group" role="tablist" aria-label="公告区服">
           {Object.entries(FEEDS).map(([key, { label }]) => (
             <button
               key={key}
+              type="button"
+              role="tab"
+              aria-selected={server === key}
+              data-active={server === key}
               onClick={() => setServer(key)}
-              className="px-2.5 py-1 rounded-full text-xs font-medium transition-all duration-150"
-              style={server === key ? {
-                background: 'var(--md-primary)',
-                color: 'var(--md-on-primary)',
-              } : {
-                background: 'var(--md-surface-container-high)',
-                color: 'var(--md-on-surface-variant)',
-              }}
+              className="segmented-item px-2.5 py-1 text-[0.8125rem] select-none"
             >
               {label}
             </button>
@@ -94,12 +79,15 @@ export default function NewsBoard({ noWrap = false }) {
 
       {/* Loading skeleton */}
       {loading && (
-        <div className="flex-1 flex flex-col">
-          {[72, 55, 65].map((w, i) => (
-            <div key={i} className="flex-1 flex flex-col justify-center px-4"
-              style={{ borderBottom: i < 2 ? '1px solid var(--md-outline-variant)' : 'none' }}>
+        <div className="flex-1 flex flex-col" aria-busy="true" aria-label="正在加载游戏公告">
+          {[78, 62, 70].map((w, i) => (
+            <div
+              key={i}
+              className="flex-1 flex flex-col justify-center px-4 py-3"
+              style={{ borderBottom: i < 2 ? '1px solid var(--glass-border)' : 'none' }}
+            >
               <div className="skeleton rounded-md mb-2" style={{ height: '14px', width: `${w}%` }} />
-              <div className="skeleton rounded-md" style={{ height: '11px', width: '52px' }} />
+              <div className="skeleton rounded-md" style={{ height: '12px', width: '68px' }} />
             </div>
           ))}
         </div>
@@ -107,40 +95,43 @@ export default function NewsBoard({ noWrap = false }) {
 
       {/* Error */}
       {!loading && error && (
-        <div className="flex items-center justify-between px-4 py-4 gap-3">
-          <span className="text-xs" style={{ color: 'var(--md-outline)' }}>加载失败</span>
+        <div className="flex-1 flex flex-col items-center justify-center gap-3 px-4 py-6 text-center">
+          <span className="text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>
+            公告暂不可用
+          </span>
           <button
+            type="button"
             onClick={fetchFeed}
-            className="text-xs px-3 py-1.5 rounded-full flex-shrink-0"
-            style={{ background: 'var(--md-surface-container-high)', color: 'var(--md-primary)' }}
+            className="glass-pill px-4 py-1.5 rounded-full text-[0.8125rem] font-medium"
           >
-            重试
+            重新加载
           </button>
         </div>
       )}
 
       {/* Items */}
       {!loading && !error && (
-        <ul className="flex-1 flex flex-col">
+        <ul className="flex-1 flex flex-col m-0 p-0 list-none">
           {items.map((item, i) => (
-            <li key={i} className="flex-1 flex flex-col"
-              style={{ borderBottom: i < items.length - 1 ? '1px solid var(--md-outline-variant)' : 'none' }}>
+            <li
+              key={i}
+              className="flex-1 flex flex-col"
+              style={{ borderBottom: i < items.length - 1 ? '1px solid var(--glass-border)' : 'none' }}
+            >
               <a
                 href={item.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col flex-1 justify-center px-4 gap-0.5 w-full min-w-0"
-                style={{
-                  transition: 'background 0.15s ease',
-                  overflow: 'hidden',
-                }}
-                onMouseEnter={e => e.currentTarget.style.background = 'var(--md-surface-container-high)'}
-                onMouseLeave={e => e.currentTarget.style.background = ''}
+                className="flex flex-col flex-1 justify-center px-4 py-3 gap-1 w-full min-w-0 hover:bg-[var(--glass-control)]"
+                style={{ transition: 'background-color 0.16s var(--ease-out)' }}
               >
-                <span className="text-sm leading-snug truncate" style={{ color: 'var(--md-on-surface)' }}>
+                <span
+                  className="text-[0.875rem] leading-snug line-clamp-2 font-medium"
+                  style={{ color: 'var(--text-primary)' }}
+                >
                   {item.title}
                 </span>
-                <span className="text-xs tabular-nums mt-0.5" style={{ color: 'var(--md-on-surface-variant)', opacity: 0.6 }}>
+                <span className="tabular-nums text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>
                   {item.dateStr}
                 </span>
               </a>
@@ -152,5 +143,5 @@ export default function NewsBoard({ noWrap = false }) {
   )
 
   if (noWrap) return board
-  return <div className="max-w-7xl mx-auto px-4 mb-6">{board}</div>
+  return <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-6">{board}</div>
 }

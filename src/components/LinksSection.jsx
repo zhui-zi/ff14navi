@@ -1,34 +1,39 @@
 import { useMemo, useState, useCallback, useEffect } from 'react'
 import { categories } from '../data/links'
 import LinkChip from './LinkChip'
-import ToolsGate from './ToolsGate'
-
-// Must match STORAGE_KEY in ToolsGate.jsx — both components read/write the same entry
-const TOOLS_KEY = 'ff14navi-tools-unlocked'
 
 function CustomChip({ link, onDelete, editMode }) {
-  const styleClass = `chip-${link.style || 'basic'}`
+  const styleKey = link.style || 'basic'
+  const styleClass = `chip-${styleKey}`
+
   return (
     <div className="inline-flex items-center gap-1">
       <a
         href={link.url}
         target="_blank"
         rel="noopener noreferrer"
-        className={`link-chip ${styleClass} inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-sm font-medium cursor-pointer select-none whitespace-nowrap`}
+        className={`link-chip ${styleClass} inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-[0.875rem] font-medium leading-tight`}
       >
-        {link.name}
+        {styleKey !== 'basic' && <span className="chip-dot" aria-hidden="true" />}
+        <span>{link.name}</span>
       </a>
       {editMode && (
         <button
+          type="button"
           onClick={() => onDelete(link.id)}
-          className="w-5 h-5 flex items-center justify-center rounded-full text-xs flex-shrink-0 transition-colors duration-150"
-          style={{ background: 'var(--md-surface-container-highest)', color: 'var(--md-on-surface-variant)' }}
-          onMouseEnter={e => { e.currentTarget.style.background = '#EF9A9A33'; e.currentTarget.style.color = '#EF9A9A' }}
-          onMouseLeave={e => { e.currentTarget.style.background = 'var(--md-surface-container-highest)'; e.currentTarget.style.color = 'var(--md-on-surface-variant)' }}
-          aria-label="删除"
+          className="w-6 h-6 inline-flex items-center justify-center rounded-full flex-shrink-0 hover:bg-red-500/20"
+          style={{
+            background: 'var(--glass-control)',
+            border: '1px solid var(--glass-border)',
+            color: 'var(--status-danger)',
+            transition: 'background-color 0.15s var(--ease-out)',
+          }}
+          aria-label={`删除 ${link.name}`}
           title="删除此链接"
         >
-          ✕
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
         </button>
       )}
     </div>
@@ -36,32 +41,49 @@ function CustomChip({ link, onDelete, editMode }) {
 }
 
 function SortButtons({ isFirst, isLast, onMoveUp, onMoveDown }) {
-  const base = 'w-7 h-7 flex items-center justify-center rounded-lg text-base font-bold transition-colors'
   return (
-    <div className="flex gap-1 ml-auto flex-shrink-0">
+    <div className="flex gap-1.5 ml-auto flex-shrink-0">
       <button
+        type="button"
         onClick={onMoveUp}
         disabled={isFirst}
-        className={base}
-        style={isFirst
-          ? { color: 'var(--md-outline)', opacity: 0.25, cursor: 'not-allowed' }
-          : { background: 'var(--md-surface-container-highest)', color: 'var(--md-on-surface)' }}
-        title="上移"
-      >↑</button>
+        className="glass-icon-btn w-7 h-7 disabled:opacity-25 disabled:pointer-events-none"
+        title="上移分类"
+        aria-label="上移分类"
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m18 15-6-6-6 6" />
+        </svg>
+      </button>
       <button
+        type="button"
         onClick={onMoveDown}
         disabled={isLast}
-        className={base}
-        style={isLast
-          ? { color: 'var(--md-outline)', opacity: 0.25, cursor: 'not-allowed' }
-          : { background: 'var(--md-surface-container-highest)', color: 'var(--md-on-surface)' }}
-        title="下移"
-      >↓</button>
+        className="glass-icon-btn w-7 h-7 disabled:opacity-25 disabled:pointer-events-none"
+        title="下移分类"
+        aria-label="下移分类"
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
     </div>
   )
 }
 
-function CategoryBlock({ cat, isCustom, customLinks, onDeleteCustomLink, onOpenAddModal, isSorting, isFirst, isLast, onMoveUp, onMoveDown, linkSort }) {
+function CategoryBlock({
+  cat,
+  isCustom,
+  customLinks,
+  onDeleteCustomLink,
+  onOpenAddModal,
+  isSorting,
+  isFirst,
+  isLast,
+  onMoveUp,
+  onMoveDown,
+  linkSort,
+}) {
   const [editMode, setEditMode] = useState(false)
 
   useEffect(() => {
@@ -70,63 +92,66 @@ function CategoryBlock({ cat, isCustom, customLinks, onDeleteCustomLink, onOpenA
 
   if (isCustom) {
     return (
-      <div className="category-block">
-        <div className="flex items-center gap-2 mb-4">
-          <h2 className="text-sm font-semibold tracking-widest" style={{ color: 'var(--md-on-surface-variant)' }}>我的收藏</h2>
-          {customLinks.length > 0 && (
-            <span className="text-xs px-2 py-0.5 rounded-full"
-              style={{ background: 'var(--md-surface-container-high)', color: 'var(--md-on-surface-variant)' }}>
-              {customLinks.length}
-            </span>
-          )}
+      <section className="category-block" aria-label="我的收藏">
+        <div className="flex items-center justify-between gap-2 mb-3.5">
+          <div className="flex items-baseline gap-2 min-w-0">
+            <h2 className="text-[1rem] font-semibold m-0 tracking-tight" style={{ color: 'var(--text-primary)' }}>
+              我的收藏
+            </h2>
+            {customLinks.length > 0 && (
+              <span className="tabular-nums text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>
+                {customLinks.length}
+              </span>
+            )}
+          </div>
+
           {isSorting ? (
-            <span className="ml-auto text-xs px-2 py-1 rounded"
-              style={{ color: 'var(--md-outline)', background: 'var(--md-surface-container)' }}>
+            <span className="text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>
               固定置顶
             </span>
           ) : (
-            <div className="ml-auto flex items-center gap-1 p-1 rounded-full"
-              style={{ background: 'var(--md-surface-container)', border: '1px solid var(--md-outline-variant)' }}>
+            <div className="flex items-center gap-1.5 flex-shrink-0">
               {customLinks.length > 0 && (
                 <button
+                  type="button"
                   onClick={() => setEditMode(v => !v)}
-                  className="text-xs px-3 h-8 rounded-full font-medium transition-all duration-150"
-                  style={editMode
-                    ? { background: 'var(--md-primary)', color: 'var(--md-on-primary)', fontWeight: 600 }
-                    : { color: 'var(--md-on-surface-variant)' }}
-                  onMouseEnter={e => { if (!editMode) e.currentTarget.style.background = 'var(--md-surface-container-high)' }}
-                  onMouseLeave={e => { if (!editMode) e.currentTarget.style.background = '' }}
+                  data-active={editMode}
+                  className="glass-pill px-3 h-8 rounded-full text-[0.8125rem] font-medium select-none"
                 >
                   {editMode ? '完成' : '管理'}
                 </button>
               )}
               {!editMode && (
                 <button
+                  type="button"
                   onClick={onOpenAddModal}
-                  className="flex items-center gap-1 px-3 h-8 rounded-full text-sm font-bold transition-all duration-150"
-                  style={{ background: 'var(--md-primary)', color: 'var(--md-on-primary)' }}
-                  onMouseEnter={e => { e.currentTarget.style.filter = 'brightness(1.1)' }}
-                  onMouseLeave={e => { e.currentTarget.style.filter = '' }}
+                  className="glass-btn-primary inline-flex items-center gap-1 px-3.5 h-8 rounded-full text-[0.8125rem]"
                 >
-                  <span className="text-base leading-none">+</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
                   <span>添加</span>
                 </button>
               )}
             </div>
           )}
         </div>
+
         {customLinks.length === 0 ? (
-          <p className="text-sm" style={{ color: 'var(--md-outline)' }}>
-            点击右上角 <strong style={{ color: 'var(--md-primary)' }}>+ 添加</strong> 收藏常用网站，数据保存在本地浏览器。
+          <p className="text-[0.875rem] m-0 leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+            点击右上角「添加」收藏常用网站，所有数据仅保存在本地浏览器。
           </p>
         ) : (
-          <div className="flex flex-wrap gap-2" style={isSorting ? { opacity: 0.35, pointerEvents: 'none' } : {}}>
-            {(linkSort === 'alpha' ? [...customLinks].sort((a, b) => a.name.localeCompare(b.name, 'zh-CN')) : customLinks).map(link => (
+          <div className="flex flex-wrap gap-2" style={isSorting ? { opacity: 0.4, pointerEvents: 'none' } : undefined}>
+            {(linkSort === 'alpha'
+              ? [...customLinks].sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'))
+              : customLinks
+            ).map(link => (
               <CustomChip key={link.id} link={link} onDelete={onDeleteCustomLink} editMode={editMode} />
             ))}
           </div>
         )}
-      </div>
+      </section>
     )
   }
 
@@ -136,24 +161,21 @@ function CategoryBlock({ cat, isCustom, customLinks, onDeleteCustomLink, onOpenA
   if (links.length === 0) return null
 
   return (
-    <div
+    <section
       className="category-block"
-      style={isSorting ? {
-        outline: '1px dashed var(--md-outline-variant)',
-        outlineOffset: '8px',
-        borderRadius: '4px',
-      } : {}}
+      aria-label={cat.name}
+      style={isSorting ? { borderStyle: 'dashed', borderColor: 'var(--accent-border)' } : undefined}
     >
-      <div className="flex items-center gap-2 mb-4">
+      <div className="flex items-center gap-2 mb-3.5">
         {isSorting && (
-          <span className="text-lg leading-none select-none flex-shrink-0"
-            style={{ color: 'var(--md-outline)', letterSpacing: '-2px' }}>
+          <span className="text-base leading-none select-none flex-shrink-0" style={{ color: 'var(--text-muted)' }} aria-hidden="true">
             ⠿
           </span>
         )}
-        <h2 className="text-sm font-semibold tracking-widest" style={{ color: 'var(--md-on-surface-variant)' }}>{cat.name}</h2>
-        <span className="text-xs px-2 py-0.5 rounded-full"
-          style={{ background: 'var(--md-surface-container-high)', color: 'var(--md-on-surface-variant)' }}>
+        <h2 className="text-[1rem] font-semibold m-0 tracking-tight" style={{ color: 'var(--text-primary)' }}>
+          {cat.name}
+        </h2>
+        <span className="tabular-nums text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>
           {links.length}
         </span>
         {isSorting && (
@@ -165,39 +187,40 @@ function CategoryBlock({ cat, isCustom, customLinks, onDeleteCustomLink, onOpenA
           />
         )}
       </div>
-      <div className="flex flex-wrap gap-2" style={isSorting ? { opacity: 0.35, pointerEvents: 'none' } : {}}>
+
+      <div className="flex flex-wrap gap-2" style={isSorting ? { opacity: 0.4, pointerEvents: 'none' } : undefined}>
         {links.map((link, i) => (
           <LinkChip key={`${link.name}-${link.url}-${i}`} link={link} />
         ))}
       </div>
-    </div>
+    </section>
   )
 }
 
-export default function LinksSection({ activeTab, customLinks, onDeleteCustomLink, columnCount, onOpenAddModal, catOrder, setCatOrder, isSorting, linkSort }) {
-  const [toolsUnlocked, setToolsUnlocked] = useState(() => !!localStorage.getItem(TOOLS_KEY))
-
-  const checkUnlocked = () => {
-    if (!toolsUnlocked && localStorage.getItem(TOOLS_KEY)) setToolsUnlocked(true)
-  }
-
+export default function LinksSection({
+  activeTab,
+  customLinks,
+  onDeleteCustomLink,
+  columnCount,
+  onOpenAddModal,
+  catOrder,
+  setCatOrder,
+  isSorting,
+  linkSort,
+}) {
   const visibleCats = useMemo(() => {
-    let cats
-    if (activeTab !== 'all') {
-      cats = categories.filter(c => c.tab === activeTab)
-    } else {
-      cats = toolsUnlocked ? categories : categories.filter(c => c.tab !== 'tools')
-    }
+    const cats = activeTab !== 'all'
+      ? categories.filter(c => c.tab === activeTab)
+      : categories
     return [...cats].sort((a, b) => {
       const ai = catOrder.indexOf(a.id)
       const bi = catOrder.indexOf(b.id)
-      // -1 means the category isn't in catOrder yet (added between syncs); push it to the end
       if (ai === -1 && bi === -1) return 0
       if (ai === -1) return 1
       if (bi === -1) return -1
       return ai - bi
     })
-  }, [activeTab, toolsUnlocked, catOrder])
+  }, [activeTab, catOrder])
 
   const handleMove = useCallback((catId, dir) => {
     const idx = visibleCats.findIndex(c => c.id === catId)
@@ -217,11 +240,12 @@ export default function LinksSection({ activeTab, customLinks, onDeleteCustomLin
   const showCustomSection = activeTab === 'all'
   const effectiveColumns = isSorting ? 1 : columnCount
 
-  const mainContent = (
-    <div
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <div
         key={activeTab}
         className="columns-layout"
-        style={{ columns: effectiveColumns, columnGap: '1.5rem' }}
+        style={{ columns: effectiveColumns, '--cols': effectiveColumns }}
       >
         {showCustomSection && (
           <CategoryBlock
@@ -246,17 +270,6 @@ export default function LinksSection({ activeTab, customLinks, onDeleteCustomLin
           />
         ))}
       </div>
-  )
-
-  return (
-    // onClick delegates to checkUnlocked: when ToolsGate confirms and sets the localStorage key,
-    // the next click inside this container picks it up and re-renders the tools content
-    <div className="max-w-7xl mx-auto px-4" onClick={checkUnlocked}>
-      {activeTab === 'tools' ? (
-        <ToolsGate>{mainContent}</ToolsGate>
-      ) : (
-        mainContent
-      )}
     </div>
   )
 }

@@ -1,5 +1,6 @@
 import { useMemo, useState, useEffect } from 'react'
 import cnEvents from '../data/cnEvents.json'
+import goldTrialData from '../data/goldTrial'
 import { useGoldTrial } from './useGoldTrial'
 
 // Parse an ISO-8601 timestamp into a Date, returning null for empty/invalid inputs.
@@ -7,6 +8,17 @@ function parseDate(value) {
   if (!value) return null
   const date = new Date(value)
   return Number.isNaN(date.getTime()) ? null : date
+}
+
+// Compute remaining time ratio (0..1) between start and end boundaries for progress display.
+function computeRemainingRatio(startVal, endVal, now) {
+  const start = parseDate(startVal)
+  const end = parseDate(endVal)
+  if (!start || !end) return null
+  const total = end.getTime() - start.getTime()
+  if (total <= 0) return null
+  const remaining = end.getTime() - now
+  return Math.max(0, Math.min(1, remaining / total))
 }
 
 // Build countdown rows from either explicit countdown definitions or startAt/endAt bounds.
@@ -110,6 +122,7 @@ export function useCnEvents() {
           subtitle: goldTrial.subtitle,
           dates: goldTrial.dates,
           rows: goldTrial.rows,
+          remainingRatio: computeRemainingRatio(goldTrialData.challengeStart, goldTrialData.registrationEnd, now),
           url: item.url,
         })
         continue
@@ -126,6 +139,7 @@ export function useCnEvents() {
         subtitle: item.subtitle,
         dates: item.dates ?? [],
         rows,
+        remainingRatio: computeRemainingRatio(item.startAt, item.endAt, now),
         url: item.url,
       })
     }

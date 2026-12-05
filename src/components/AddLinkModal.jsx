@@ -1,175 +1,193 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useId, useCallback } from 'react'
+import { attachDialogFallbacks, closeDialogAnimated } from '../utils/dialog'
 
 const STYLES = [
-  { id: 'basic',  label: '默认',  color: '#CCC5CF' },
-  { id: 'blue',   label: '蓝',    color: '#90CAF9' },
-  { id: 'green',  label: '绿',    color: '#A5D6A7' },
-  { id: 'red',    label: '红',    color: '#EF9A9A' },
-  { id: 'pink',   label: '粉',    color: '#F48FB1' },
-  { id: 'orange', label: '橙',    color: '#FFCC80' },
-  { id: 'teal',   label: '青',    color: '#80DEEA' },
-  { id: 'violet', label: '紫',    color: '#CE93D8' },
-  { id: 'yellow', label: '黄',    color: '#FFF176' },
-  { id: 'brown',  label: '棕',    color: '#BCAAA4' },
+  { id: 'basic',  label: '默认', dot: '#94A3B8' },
+  { id: 'blue',   label: '蓝',   dot: '#60A5FA' },
+  { id: 'green',  label: '绿',   dot: '#4ADE80' },
+  { id: 'red',    label: '红',   dot: '#F87171' },
+  { id: 'pink',   label: '粉',   dot: '#F472B6' },
+  { id: 'orange', label: '橙',   dot: '#FB923C' },
+  { id: 'teal',   label: '青',   dot: '#2DD4BF' },
+  { id: 'violet', label: '紫',   dot: '#C084FC' },
+  { id: 'yellow', label: '黄',   dot: '#FACC15' },
+  { id: 'brown',  label: '棕',   dot: '#D6B09A' },
 ]
 
-const STYLE_BG = {
-  basic:  'rgba(74,69,78,0.38)',
-  blue:   'rgba(33,150,243,0.16)',
-  green:  'rgba(76,175,80,0.16)',
-  red:    'rgba(244,67,54,0.16)',
-  pink:   'rgba(233,30,99,0.16)',
-  orange: 'rgba(255,152,0,0.16)',
-  teal:   'rgba(0,188,212,0.16)',
-  violet: 'rgba(156,39,176,0.18)',
-  yellow: 'rgba(255,235,59,0.14)',
-  brown:  'rgba(121,85,72,0.25)',
-}
-
-export default function AddLinkModal({ onAdd, onClose }) {
-  const [name, setName] = useState('')
-  const [url, setUrl]   = useState('')
+export default function AddLinkModal({ open, onAdd, onClose }) {
+  const [name, setName]   = useState('')
+  const [url, setUrl]     = useState('')
   const [style, setStyle] = useState('basic')
   const [error, setError] = useState('')
-  const nameRef = useRef(null)
+  const dialogRef = useRef(null)
+  const nameRef   = useRef(null)
+  const titleId   = useId()
+
+  const requestClose = useCallback(() => {
+    const dialog = dialogRef.current
+    if (dialog?.open) {
+      closeDialogAnimated(dialog)
+    } else {
+      onClose()
+    }
+  }, [onClose])
 
   useEffect(() => {
-    nameRef.current?.focus()
-    const handleKey = (e) => { if (e.key === 'Escape') onClose() }
-    document.addEventListener('keydown', handleKey)
-    return () => document.removeEventListener('keydown', handleKey)
-  }, [onClose])
+    const dialog = dialogRef.current
+    if (!dialog) return undefined
+    if (open) {
+      setName('')
+      setUrl('')
+      setStyle('basic')
+      setError('')
+      if (!dialog.open) dialog.showModal()
+      nameRef.current?.focus()
+    } else if (dialog.open) {
+      closeDialogAnimated(dialog)
+    }
+    return undefined
+  }, [open])
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return undefined
+    const handleClose = () => {
+      dialog.returnValue = ''
+      onClose()
+    }
+    dialog.addEventListener('close', handleClose)
+    const detach = attachDialogFallbacks(dialog, requestClose)
+    return () => {
+      dialog.removeEventListener('close', handleClose)
+      detach()
+    }
+  }, [onClose, requestClose])
 
   const handleSubmit = (e) => {
     e.preventDefault()
     if (!name.trim()) { setError('请输入链接名称'); return }
     let normalizedUrl = url.trim()
     if (!normalizedUrl) { setError('请输入链接地址'); return }
-    // Prepend https:// so users can paste bare domains (e.g. "example.com")
     if (!/^https?:\/\//i.test(normalizedUrl)) normalizedUrl = 'https://' + normalizedUrl
     try { new URL(normalizedUrl) } catch { setError('链接地址格式不正确'); return }
-    // Timestamp string as ID — sufficient for client-side uniqueness without a library
+
     onAdd({ id: Date.now().toString(), name: name.trim(), url: normalizedUrl, style })
-    onClose()
+    requestClose()
   }
 
-  const selectedStyle = STYLES.find(s => s.id === style)
-
   return (
-    /* Backdrop */
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(4px)' }}
-      onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
+    <dialog
+      ref={dialogRef}
+      closedby="any"
+      aria-labelledby={titleId}
+      className="glass-dialog"
     >
-      <div
-        className="w-full max-w-md rounded-3xl p-6 shadow-2xl animate-slide-up"
-        style={{ background: 'var(--md-surface-container-highest)' }}
-      >
-        <h2 className="text-xl font-bold mb-5" style={{ color: 'var(--md-on-surface)' }}>
-          ✦ 添加自定义链接
-        </h2>
+      <div className="p-6">
+        <div className="flex items-center justify-between gap-3 mb-5">
+          <h1 id={titleId} className="text-[1.125rem] font-bold m-0" style={{ color: 'var(--text-primary)' }}>
+            添加自定义链接
+          </h1>
+          <button
+            type="button"
+            onClick={requestClose}
+            className="glass-icon-btn w-8 h-8"
+            aria-label="关闭弹窗"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
 
         <form onSubmit={handleSubmit} noValidate>
-          {/* Name */}
-          <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--md-on-surface-variant)' }}>
-            链接名称
-          </label>
-          <input
-            ref={nameRef}
-            type="text"
-            value={name}
-            onChange={e => { setName(e.target.value); setError('') }}
-            placeholder="例：我常用的工具"
-            className="w-full px-4 py-3 rounded-2xl text-sm outline-none mb-4"
-            style={{
-              background: 'var(--md-surface-container)',
-              color: 'var(--md-on-surface)',
-              border: '2px solid var(--md-outline-variant)',
-            }}
-            onFocus={e => e.target.style.borderColor = 'var(--md-primary)'}
-            onBlur={e => e.target.style.borderColor = 'var(--md-outline-variant)'}
-          />
-
-          {/* URL */}
-          <label className="block text-sm font-medium mb-1.5" style={{ color: 'var(--md-on-surface-variant)' }}>
-            链接地址
-          </label>
-          <input
-            type="url"
-            value={url}
-            onChange={e => { setUrl(e.target.value); setError('') }}
-            placeholder="https://..."
-            className="w-full px-4 py-3 rounded-2xl text-sm outline-none mb-4"
-            style={{
-              background: 'var(--md-surface-container)',
-              color: 'var(--md-on-surface)',
-              border: '2px solid var(--md-outline-variant)',
-            }}
-            onFocus={e => e.target.style.borderColor = 'var(--md-primary)'}
-            onBlur={e => e.target.style.borderColor = 'var(--md-outline-variant)'}
-          />
-
-          {/* Style picker */}
-          <label className="block text-sm font-medium mb-2" style={{ color: 'var(--md-on-surface-variant)' }}>
-            颜色标签
-          </label>
-          <div className="flex flex-wrap gap-2 mb-2">
-            {STYLES.map(s => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => setStyle(s.id)}
-                className="px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-150"
-                style={{
-                  background: STYLE_BG[s.id],
-                  color: s.color,
-                  outline: style === s.id ? `2px solid ${s.color}` : '2px solid transparent',
-                  outlineOffset: '1px',
-                }}
-              >
-                {s.label}
-              </button>
-            ))}
+          <div className="mb-4">
+            <label htmlFor={`${titleId}-name`} className="block text-[0.8125rem] font-medium mb-1.5" style={{ color: 'var(--text-secondary)' }}>
+              链接名称
+            </label>
+            <input
+              id={`${titleId}-name`}
+              ref={nameRef}
+              autoFocus
+              type="text"
+              value={name}
+              onChange={e => { setName(e.target.value); setError('') }}
+              placeholder="例如：常用配装计算器"
+              className="glass-inset w-full px-3.5 py-2.5 rounded-xl text-[0.875rem] outline-none focus:border-[var(--accent-border)]"
+              style={{ color: 'var(--text-primary)' }}
+            />
           </div>
 
-          {/* Preview */}
-          <div className="mb-5 h-9 flex items-center">
-            {name && (
-              <span
-                className="inline-flex items-center px-4 py-2 rounded-2xl text-sm font-medium"
-                style={{ background: STYLE_BG[style], color: selectedStyle.color }}
-              >
-                {name}
+          <div className="mb-4">
+            <label htmlFor={`${titleId}-url`} className="block text-[0.8125rem] font-medium mb-1.5" style={{ color: 'var(--text-secondary)' }}>
+              链接地址
+            </label>
+            <input
+              id={`${titleId}-url`}
+              type="url"
+              value={url}
+              onChange={e => { setUrl(e.target.value); setError('') }}
+              placeholder="https://..."
+              className="glass-inset w-full px-3.5 py-2.5 rounded-xl text-[0.875rem] outline-none focus:border-[var(--accent-border)]"
+              style={{ color: 'var(--text-primary)' }}
+            />
+          </div>
+
+          <div className="mb-4">
+            <span className="block text-[0.8125rem] font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>
+              标记色
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {STYLES.map(s => {
+                const active = style === s.id
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    data-active={active}
+                    onClick={() => setStyle(s.id)}
+                    className="glass-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[0.8125rem] font-medium select-none"
+                  >
+                    <span className="w-2 h-2 rounded-full" style={{ background: s.dot }} aria-hidden="true" />
+                    <span>{s.label}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          {name && (
+            <div className="mb-4 flex items-center gap-2">
+              <span className="text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>预览</span>
+              <span className={`link-chip chip-${style} inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-[0.875rem] font-medium pointer-events-none`}>
+                {style !== 'basic' && <span className="chip-dot" aria-hidden="true" />}
+                <span>{name}</span>
               </span>
-            )}
-          </div>
-
-          {/* Error */}
-          {error && (
-            <p className="text-xs mb-3" style={{ color: '#EF9A9A' }}>{error}</p>
+            </div>
           )}
 
-          {/* Actions */}
-          <div className="flex gap-3 justify-end">
+          {error && (
+            <p className="text-[0.8125rem] mb-4 m-0" style={{ color: 'var(--status-danger)' }} role="alert">
+              {error}
+            </p>
+          )}
+
+          <div className="flex items-center justify-end gap-2.5 pt-2">
             <button
               type="button"
-              onClick={onClose}
-              className="px-5 py-2.5 rounded-full text-sm font-medium"
-              style={{ background: 'var(--md-surface-container-high)', color: 'var(--md-on-surface-variant)' }}
+              onClick={requestClose}
+              className="glass-pill px-5 py-2 rounded-full text-[0.875rem] font-medium"
             >
               取消
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-full text-sm font-bold"
-              style={{ background: 'var(--md-primary)', color: 'var(--md-on-primary)' }}
+              className="glass-btn-primary px-5 py-2 rounded-full text-[0.875rem]"
             >
-              添加
+              确认添加
             </button>
           </div>
         </form>
       </div>
-    </div>
+    </dialog>
   )
 }

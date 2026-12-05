@@ -3,12 +3,9 @@ import { useCountdown, fmtCountdown } from '../hooks/useCountdown'
 import { useTheme } from '../hooks/useTheme'
 import { adaptForLight } from '../utils/color'
 
-// ── Schedule algorithm ────────────────────────────────────────────────────────
-// Source: https://github.com/sijiamaoche/ff14-daily-frontline-widget
 // Rotation: 8-day cycle, resets at 23:00 CST (UTC+8) = 15:00 UTC
-
-const KNOWN_DATE   = '2026-05-08'
-const KNOWN_MAP    = 7
+const KNOWN_DATE     = '2026-05-08'
+const KNOWN_MAP      = 7
 const RESET_HOUR_UTC = 15
 
 function getResetTime(date) {
@@ -32,39 +29,34 @@ function getNextReset(now) {
   return d
 }
 
-// ── Map data ─────────────────────────────────────────────────────────────────
 const MAPS = [
-  { name: '尘封秘岩',   en: 'Borderland Ruins', mode: '争夺战', color: '#9575CD', icon: '🏰' },
-  { name: '荣誉野',     en: 'Fields of Glory',  mode: '碎冰战', color: '#4FC3F7', icon: '❄️'  },
-  { name: '昂萨哈凯尔', en: 'Onsal Hakair',     mode: '竞争战', color: '#66BB6A', icon: '🏴' },
-  { name: '沃刻其特',   en: 'Worqor Chirteh',   mode: '演习战', color: '#FFA726', icon: '🐉' },
-  { name: '尘封秘岩',   en: 'Borderland Ruins', mode: '争夺战', color: '#9575CD', icon: '🏰' },
-  { name: '周边遗迹群', en: 'Seal Rock',         mode: '阵地战', color: '#26C6DA', icon: '🪨' },
-  { name: '昂萨哈凯尔', en: 'Onsal Hakair',     mode: '竞争战', color: '#66BB6A', icon: '🏴' },
-  { name: '沃刻其特',   en: 'Worqor Chirteh',   mode: '演习战', color: '#FFA726', icon: '🐉' },
+  { name: '尘封秘岩',   en: 'Borderland Ruins', mode: '争夺战', color: '#A78BFA' },
+  { name: '荣誉野',     en: 'Fields of Glory',  mode: '碎冰战', color: '#38BDF8' },
+  { name: '昂萨哈凯尔', en: 'Onsal Hakair',     mode: '竞争战', color: '#4ADE80' },
+  { name: '沃刻其特',   en: 'Worqor Chirteh',   mode: '演习战', color: '#FB923C' },
+  { name: '尘封秘岩',   en: 'Borderland Ruins', mode: '争夺战', color: '#A78BFA' },
+  { name: '周边遗迹群', en: 'Seal Rock',         mode: '阵地战', color: '#2DD4BF' },
+  { name: '昂萨哈凯尔', en: 'Onsal Hakair',     mode: '竞争战', color: '#4ADE80' },
+  { name: '沃刻其特',   en: 'Worqor Chirteh',   mode: '演习战', color: '#FB923C' },
 ]
 
-// ── Reset countdown ───────────────────────────────────────────────────────────
 function ResetCountdown({ nextReset }) {
   const t = useCountdown(nextReset)
   const str = fmtCountdown(t)
-  if (!str) return (
-    <span style={{ fontSize: '0.68rem', color: 'var(--md-outline)', opacity: 0.5 }}>
-      已重置
-    </span>
-  )
+  if (!str) {
+    return (
+      <span className="text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>
+        已重置
+      </span>
+    )
+  }
   return (
-    <span className="tabular-nums" style={{
-      fontFamily: 'ui-monospace, "Cascadia Code", monospace',
-      fontSize: '0.72rem', fontWeight: 700,
-      color: 'var(--md-on-surface-variant)', opacity: 'var(--t-label)',
-    }}>
+    <span className="tabular-nums text-[0.8125rem] font-semibold" style={{ color: 'var(--text-secondary)' }}>
       {str}
     </span>
   )
 }
 
-// ── Component ─────────────────────────────────────────────────────────────────
 export default function FrontlineSchedule({ noWrap = false }) {
   const { effective } = useTheme()
   const adapt = c => effective === 'light' ? adaptForLight(c) : c
@@ -82,125 +74,71 @@ export default function FrontlineSchedule({ noWrap = false }) {
   const accent = adapt(todayMap.color)
 
   const content = (
-    <div
-      className="rounded-3xl overflow-hidden"
-      style={{
-        height: '150px',
-        background: 'var(--md-surface-container)',
-        border: `1.5px solid ${accent}30`,
-        display: 'flex', flexDirection: 'column',
-      }}
-    >
-      {/* ── Header ───────────────────────────────────────────────────────── */}
-      <div style={{
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        padding: '0.5rem 1.25rem 0.375rem', flexShrink: 0,
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
-          <span style={{ color: accent, fontSize: '0.72rem' }}>⚔</span>
-          <span style={{
-            fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.12em',
-            textTransform: 'uppercase', color: 'var(--md-on-surface-variant)', opacity: 0.65,
-          }}>纷争前线</span>
+    <div className="widget-cq glass-surface rounded-[1.35rem] p-4 flex flex-col justify-between min-h-[178px] h-full">
+      {/* Header */}
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex items-center gap-2">
+          <span
+            className="w-2 h-2 rounded-full flex-shrink-0"
+            style={{ background: accent, boxShadow: `0 0 8px ${accent}88` }}
+            aria-hidden="true"
+          />
+          <h2 className="text-[0.875rem] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
+            纷争前线
+          </h2>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
-          <span style={{ fontSize: '0.6rem', color: 'var(--md-outline)', opacity: 'var(--t-secondary)' }}>换图</span>
+        <div className="flex items-baseline gap-1.5">
+          <span className="text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>换图</span>
           <ResetCountdown nextReset={nextReset} />
         </div>
       </div>
 
-      {/* ── Body: left = today, right = upcoming ─────────────────────────── */}
-      <div style={{ flex: 1, minHeight: 0, display: 'flex', alignItems: 'stretch' }}>
-
-        {/* Left — today */}
-        <div style={{
-          flex: 1,
-          display: 'flex', flexDirection: 'row',
-          alignItems: 'center', justifyContent: 'center',
-          padding: '0.25rem 1rem 0.5rem 1.25rem', gap: '0.75rem',
-          minWidth: 0,
-        }}>
-          {/* Big icon */}
-          <div style={{
-            width: '2.75rem', height: '2.75rem', flexShrink: 0,
-            borderRadius: '1rem',
-            background: `${accent}22`,
-            border: `1.5px solid ${accent}44`,
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: '1.5rem',
-          }}>
-            {todayMap.icon}
+      {/* Split body: Left = today hero, Right = inset upcoming sub-panel */}
+      <div className="frontline-split flex-1">
+        <div className="flex flex-col justify-center gap-1 min-w-0 pr-1">
+          <span className="text-[0.8125rem] font-medium" style={{ color: accent }}>
+            今日 · {todayMap.mode}
+          </span>
+          <div
+            className="font-bold tracking-tight truncate"
+            style={{ fontSize: '1.25rem', color: 'var(--text-primary)', letterSpacing: '-0.02em' }}
+          >
+            {todayMap.name}
           </div>
-          {/* Name + mode badge */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem', minWidth: 0 }}>
-            <div style={{
-              fontFamily: '"Noto Serif SC", serif',
-              fontSize: '1.05rem', fontWeight: 900,
-              color: 'var(--md-on-surface)', lineHeight: 1.15,
-              whiteSpace: 'nowrap',
-            }}>
-              {todayMap.name}
-            </div>
-            <span style={{
-              display: 'inline-flex', alignItems: 'center', alignSelf: 'flex-start',
-              padding: '0.1rem 0.5rem', borderRadius: '9999px',
-              background: `${accent}1E`, border: `1px solid ${accent}44`,
-              color: accent, fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.04em',
-            }}>
-              {todayMap.mode}
-            </span>
-          </div>
+          <span className="text-[0.8125rem] truncate" style={{ color: 'var(--text-muted)' }}>
+            {todayMap.en}
+          </span>
         </div>
 
-        {/* Divider */}
-        <div style={{
-          width: 1, flexShrink: 0,
-          background: 'var(--md-outline-variant)', opacity: 0.35,
-          margin: '0.5rem 0',
-        }} />
-
-        {/* Right — upcoming */}
-        <div style={{
-          flex: 1, minWidth: 0,
-          display: 'flex', flexDirection: 'column', justifyContent: 'center',
-          padding: '0.25rem 1.25rem 0.5rem 0.875rem', gap: '0.45rem',
-        }}>
+        <div className="glass-inset rounded-2xl p-3 flex flex-col justify-center gap-2.5 min-w-0">
           {nextMaps.map((m, i) => {
             const mc = adapt(m.color)
             return (
-              <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.3rem' }}>
-                <span style={{
-                  fontSize: '0.6rem', color: 'var(--md-on-surface-variant)',
-                  opacity: 'var(--t-faint)', flexShrink: 0, minWidth: '1.75rem', paddingTop: '0.15rem',
-                }}>
-                  {i === 0 ? '明天' : '后天'}
-                </span>
-                <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', minWidth: 0 }}>
-                    <span style={{ fontSize: '0.8rem', flexShrink: 0, opacity: 'var(--t-secondary)' }}>{m.icon}</span>
-                    <span style={{
-                      fontSize: '0.72rem', fontWeight: 700, color: mc,
-                      flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-                    }}>
-                      {m.name}
-                    </span>
-                  </div>
-                  <span style={{
-                    fontSize: '0.58rem', color: 'var(--md-on-surface-variant)',
-                    opacity: 'var(--t-faint)',
-                  }}>
-                    {m.mode}
+              <div key={i} className="flex items-center justify-between gap-2 min-w-0">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-[0.8125rem] flex-shrink-0" style={{ color: 'var(--text-muted)' }}>
+                    {i === 0 ? '明天' : '后天'}
+                  </span>
+                  <span
+                    className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+                    style={{ background: mc }}
+                    aria-hidden="true"
+                  />
+                  <span className="text-[0.8125rem] font-semibold truncate" style={{ color: 'var(--text-primary)' }}>
+                    {m.name}
                   </span>
                 </div>
+                <span className="text-[0.75rem] flex-shrink-0" style={{ color: 'var(--text-muted)' }}>
+                  {m.mode}
+                </span>
               </div>
             )
           })}
         </div>
-
       </div>
     </div>
   )
 
   if (noWrap) return content
-  return <div className="max-w-7xl mx-auto px-4 mb-6">{content}</div>
+  return <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-6">{content}</div>
 }

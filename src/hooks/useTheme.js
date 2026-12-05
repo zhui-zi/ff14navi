@@ -17,44 +17,57 @@ function isOsDark() {
   return window.matchMedia('(prefers-color-scheme: dark)').matches
 }
 
+// Shared reactive store so every component calling useTheme() stays in sync immediately
+let store = {
+  pref: getSaved(),
+  sysDark: isOsDark(),
+  palette: getSavedPalette(),
+}
+const listeners = new Set()
+
+function notify() {
+  const effective = store.pref === 'auto' ? (store.sysDark ? 'dark' : 'light') : store.pref
+  const cl = document.documentElement.classList
+  cl.toggle('dark', effective === 'dark')
+  cl.toggle('light', effective === 'light')
+  cl.remove('palette-gold', 'palette-crystal')
+  if (store.palette === 'gold') cl.add('palette-gold')
+  if (store.palette === 'crystal') cl.add('palette-crystal')
+  listeners.forEach(fn => fn({ ...store }))
+}
+
+if (typeof window !== 'undefined') {
+  const mq = window.matchMedia('(prefers-color-scheme: dark)')
+  mq.addEventListener('change', (e) => {
+    store = { ...store, sysDark: e.matches }
+    notify()
+  })
+}
+
 export function useTheme() {
-  const [pref,    setPref]         = useState(getSaved)
-  const [sysDark, setSysDark]      = useState(isOsDark)
-  const [palette, setPaletteState] = useState(getSavedPalette)
-
-  const effective = pref === 'auto' ? (sysDark ? 'dark' : 'light') : pref
+  const [state, setState] = useState(() => ({ ...store }))
 
   useEffect(() => {
-    const cl = document.documentElement.classList
-    cl.toggle('dark',  effective === 'dark')
-    cl.toggle('light', effective === 'light')
-  }, [effective])
-
-  useEffect(() => {
-    const cl = document.documentElement.classList
-    cl.remove('palette-gold', 'palette-crystal')
-    if (palette === 'gold')    cl.add('palette-gold')
-    if (palette === 'crystal') cl.add('palette-crystal')
-  }, [palette])
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)')
-    const fn = e => setSysDark(e.matches)
-    mq.addEventListener('change', fn)
-    return () => mq.removeEventListener('change', fn)
+    listeners.add(setState)
+    notify()
+    return () => { listeners.delete(setState) }
   }, [])
 
-  // Cycle: auto → light → dark → auto
-  const cycle = () => setPref(p => {
-    const next = p === 'auto' ? 'light' : p === 'light' ? 'dark' : 'auto'
-    next === 'auto' ? localStorage.removeItem(THEME_KEY) : localStorage.setItem(THEME_KEY, next)
-    return next
-  })
+  const effective = state.pref === 'auto' ? (state.sysDark ? 'dark' : 'light') : state.pref
 
-  const setPalette = (p) => {
-    setPaletteState(p)
-    localStorage.setItem(PALETTE_KEY, p)
+  const cycle = () => {
+    const next = store.pref === 'auto' ? 'light' : store.pref === 'light' ? 'dark' : 'auto'
+    if (next === 'auto') localStorage.removeItem(THEME_KEY)
+    else localStorage.setItem(THEME_KEY, next)
+    store = { ...store, pref: next }
+    notify()
   }
 
-  return { pref, effective, cycle, palette, setPalette }
+  const setPalette = (p) => {
+    localStorage.setItem(PALETTE_KEY, p)
+    store = { ...store, palette: p }
+    notify()
+  }
+
+  return { pref: state.pref, effective, cycle, palette: state.palette, setPalette }
 }
