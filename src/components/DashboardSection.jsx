@@ -59,6 +59,48 @@ function CountdownDetail({ label, target, expired, accentColor, daysOnly }) {
   )
 }
 
+function ExpandChevron({ open, accent, asButton = false, onClick, ariaLabel }) {
+  const icon = (
+    <svg
+      width="13"
+      height="13"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  )
+
+  const style = accent ? { '--chevron-accent': accent } : undefined
+
+  if (asButton) {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        className="expand-chevron cursor-pointer"
+        data-open={open}
+        style={style}
+        aria-label={ariaLabel}
+        aria-expanded={open}
+      >
+        {icon}
+      </button>
+    )
+  }
+
+  return (
+    <span className="expand-chevron" data-open={open} style={style} aria-hidden="true">
+      {icon}
+    </span>
+  )
+}
+
 function ActivityCard({ activity, active, onSelect }) {
   const { effective } = useTheme()
   const accent = effective === 'light' ? adaptForLight(activity.accent) : activity.accent
@@ -79,8 +121,8 @@ function ActivityCard({ activity, active, onSelect }) {
       className="activity-card text-left w-full rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 min-w-0"
       style={{ '--card-accent-border': `${accent}88` }}
     >
-      {/* Top row: dot + title + spring chevron */}
-      <div className="flex items-start justify-between gap-2 w-full">
+      {/* Top row: dot + title + unified chevron */}
+      <div className="flex items-center justify-between gap-2 w-full">
         <div className="flex items-center gap-2 min-w-0">
           <span
             className="w-2 h-2 rounded-full flex-shrink-0"
@@ -99,25 +141,7 @@ function ActivityCard({ activity, active, onSelect }) {
             {activity.title}
           </span>
         </div>
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="flex-shrink-0 mt-0.5"
-          style={{
-            color: active ? accent : 'var(--text-muted)',
-            transform: active ? 'rotate(180deg)' : 'rotate(0deg)',
-            transition: 'transform 0.42s var(--ease-spring), color 0.2s var(--ease-out)',
-          }}
-          aria-hidden="true"
-        >
-          <path d="m6 9 6 6 6-6" />
-        </svg>
+        <ExpandChevron open={active} accent={accent} />
       </div>
 
       {/* Bottom: status label + countdown + optional luminous progress track */}
@@ -346,7 +370,7 @@ function VersionBanner({ patch, nextPatch, openTab, onSelectTab, onClose }) {
       >
         <div className="flex flex-col md:flex-row md:items-stretch">
           {/* Left: Current Patch */}
-          <div className="flex-1 min-w-0 px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3">
+          <div className="version-trigger flex-1 min-w-0 px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => toggleTab('current')}
@@ -377,7 +401,7 @@ function VersionBanner({ patch, nextPatch, openTab, onSelectTab, onClose }) {
               </div>
             </button>
 
-            <div className="flex items-center gap-1.5 flex-shrink-0">
+            <div className="flex items-center gap-2 flex-shrink-0">
               <a
                 href={patch.notesUrl}
                 target="_blank"
@@ -386,31 +410,12 @@ function VersionBanner({ patch, nextPatch, openTab, onSelectTab, onClose }) {
               >
                 说明 ↗
               </a>
-              <button
-                type="button"
+              <ExpandChevron
+                asButton
+                open={openTab === 'current'}
                 onClick={() => toggleTab('current')}
-                className="glass-icon-btn w-8 h-8"
-                aria-label={openTab === 'current' ? '收起当前版本摘要' : '展开当前版本摘要'}
-                aria-expanded={openTab === 'current'}
-              >
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  style={{
-                    transform: openTab === 'current' ? 'rotate(180deg)' : 'rotate(0deg)',
-                    transition: 'transform 0.42s var(--ease-spring)',
-                  }}
-                  aria-hidden="true"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </button>
+                ariaLabel={openTab === 'current' ? '收起当前版本摘要' : '展开当前版本摘要'}
+              />
             </div>
           </div>
 
@@ -426,7 +431,7 @@ function VersionBanner({ patch, nextPatch, openTab, onSelectTab, onClose }) {
                 type="button"
                 onClick={() => toggleTab('next')}
                 aria-expanded={openTab === 'next'}
-                className="md:w-[44%] lg:w-[42%] flex-shrink-0 px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left bg-transparent border-0 cursor-pointer hover:bg-[var(--glass-control)]"
+                className="version-trigger md:w-[44%] lg:w-[42%] flex-shrink-0 px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left bg-transparent border-0 cursor-pointer hover:bg-[var(--glass-control)]"
                 style={{
                   background: openTab === 'next' ? 'var(--glass-control)' : undefined,
                   transition: 'background-color 0.18s var(--ease-out)',
@@ -451,7 +456,7 @@ function VersionBanner({ patch, nextPatch, openTab, onSelectTab, onClose }) {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 flex-shrink-0">
+                <div className="flex items-center gap-2.5 flex-shrink-0">
                   {nextPrimaryRow && (
                     <div className="text-right">
                       <div className="text-[0.75rem]" style={{ color: 'var(--text-muted)' }}>
@@ -466,24 +471,7 @@ function VersionBanner({ patch, nextPatch, openTab, onSelectTab, onClose }) {
                       </div>
                     </div>
                   )}
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    style={{
-                      color: openTab === 'next' ? nextAccent : 'var(--text-muted)',
-                      transform: openTab === 'next' ? 'rotate(180deg)' : 'rotate(0deg)',
-                      transition: 'transform 0.42s var(--ease-spring), color 0.2s var(--ease-out)',
-                    }}
-                    aria-hidden="true"
-                  >
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
+                  <ExpandChevron open={openTab === 'next'} accent={nextAccent} />
                 </div>
               </button>
             </>

@@ -840,6 +840,44 @@ input[type="range"].glass-slider::-moz-range-thumb {
   filter: brightness(1.14);
 }
 
+/* Unified Expand / Collapse Chevron Indicator (shared across ActivityCard & VersionBanner) */
+.expand-chevron {
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--glass-control);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+  color: var(--text-muted);
+  transition:
+    background-color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    transform 0.36s var(--ease-spring);
+}
+.expand-chevron svg {
+  transition: transform 0.42s var(--ease-spring);
+}
+.activity-card:hover .expand-chevron,
+.version-trigger:hover .expand-chevron,
+.expand-chevron:hover {
+  background: var(--glass-control-hover);
+  border-color: var(--glass-border-strong);
+  color: var(--text-primary);
+}
+.expand-chevron[data-open="true"] {
+  background: color-mix(in srgb, var(--chevron-accent, var(--accent)) 18%, transparent);
+  border-color: color-mix(in srgb, var(--chevron-accent, var(--accent)) 52%, transparent);
+  color: var(--chevron-accent, var(--accent-strong));
+}
+.expand-chevron[data-open="true"] svg {
+  transform: rotate(180deg);
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    Links Directory — Glass Masonry Cards & Tactile Link Pills
    ═══════════════════════════════════════════════════════════════════════════ */
