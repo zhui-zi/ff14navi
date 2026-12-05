@@ -9,7 +9,8 @@
     "build": "npm run validate:events && vite build",
     "preview": "vite preview",
     "update:gold-trial": "node scripts/update-gold-trial.mjs",
-    "validate:events": "node scripts/validate-cn-events.mjs"
+    "validate:events": "node scripts/validate-cn-events.mjs",
+    "publish:events": "node scripts/publish-cn-events.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
