@@ -121,11 +121,11 @@ function ActivityCard({ activity, active, onSelect }) {
       className="activity-card text-left w-full rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 min-w-0"
       style={{ '--card-accent-border': `${accent}88` }}
     >
-      {/* Top row: dot + title + unified chevron */}
-      <div className="flex items-center justify-between gap-2 w-full">
-        <div className="flex items-center gap-2 min-w-0">
+      {/* Top row: dot + title/subtitle + unified chevron */}
+      <div className="flex items-start justify-between gap-2 w-full">
+        <div className="flex items-start gap-2 min-w-0 flex-1">
           <span
-            className="w-2 h-2 rounded-full flex-shrink-0"
+            className="w-2 h-2 rounded-full flex-shrink-0 mt-[0.36rem]"
             style={{
               background: accent,
               boxShadow: `0 0 8px ${accent}88`,
@@ -134,12 +134,23 @@ function ActivityCard({ activity, active, onSelect }) {
             }}
             aria-hidden="true"
           />
-          <span
-            className="font-semibold text-[0.875rem] leading-snug line-clamp-1"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            {activity.title}
-          </span>
+          <div className="min-w-0 flex-1">
+            <div
+              className="font-semibold text-[0.875rem] leading-snug truncate"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              {activity.title}
+            </div>
+            {activity.subtitle && (
+              <div
+                className={`text-[0.75rem] leading-snug truncate mt-0.5 ${activity.id === 'gold-trial' ? 'font-medium' : ''}`}
+                style={{ color: activity.id === 'gold-trial' ? 'var(--text-secondary)' : 'var(--text-muted)' }}
+                title={activity.subtitle}
+              >
+                {activity.subtitle}
+              </div>
+            )}
+          </div>
         </div>
         <ExpandChevron open={active} accent={accent} />
       </div>
