@@ -1,11 +1,12 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useId } from 'react'
+import { useScrollFade, scrollTabIntoView } from '../hooks/useScrollFade'
 
 const STORAGE_KEY = 'ff14navi-search-mode'
 
 const MODES = [
-  { id: 'wiki',   label: '中文维基',    icon: '📖', placeholder: '搜索中文维基攻略、任务或副本…' },
+  { id: 'wiki',   label: '中文维基',    icon: '📖', placeholder: '搜索维基攻略、任务或副本…' },
   { id: 'item',   label: '物品搜索',    icon: '🔮', placeholder: '搜索物品名称或配方…' },
-  { id: 'nga',    label: 'NGA 艾欧泽亚', icon: '📋', placeholder: '在 NGA FF14 板块中搜索…' },
+  { id: 'nga',    label: 'NGA 艾欧泽亚', icon: '📋', placeholder: '在 NGA FF14 板块搜索…' },
   { id: 'google', label: 'Google',      icon: '🌐', placeholder: '使用 Google 搜索…' },
   { id: 'bing',   label: 'Bing',        icon: '🔷', placeholder: '使用 Bing 搜索…' },
   { id: 'baidu',  label: '百度',        icon: '🔵', placeholder: '使用百度搜索…' },
@@ -29,7 +30,11 @@ export default function SearchBar() {
   const [mode,  setModeState] = useState(loadMode)
   const [query, setQuery]     = useState('')
   const inputRef = useRef(null)
+  const railRef  = useRef(null)
+  const inputId  = useId()
   const current  = MODES.find(m => m.id === mode) ?? MODES[0]
+
+  useScrollFade(railRef, mode)
 
   // Press "/" outside editable fields to jump straight to search
   useEffect(() => {
@@ -44,9 +49,10 @@ export default function SearchBar() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  const setMode = (id) => {
+  const setMode = (id, btnEl) => {
     setModeState(id)
     localStorage.setItem(STORAGE_KEY, id)
+    scrollTabIntoView(btnEl)
     inputRef.current?.focus()
   }
 
@@ -61,6 +67,7 @@ export default function SearchBar() {
   }
 
   const handleKeyDown = (e) => {
+    if (e.isComposing || e.keyCode === 229) return
     if (e.key === 'Escape') {
       setQuery('')
       inputRef.current?.blur()
@@ -70,11 +77,12 @@ export default function SearchBar() {
   return (
     <section aria-label="快捷搜索" className="max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-5">
       <div className="max-w-3xl mx-auto">
-        {/* Engine pill selector — matches reference pill bar */}
+        {/* Engine pill selector with horizontal scroll-fade affordance */}
         <div
+          ref={railRef}
           role="tablist"
           aria-label="搜索引擎"
-          className="flex items-center gap-1.5 overflow-x-auto scrollbar-hide pb-2.5 sm:justify-center"
+          className="scroll-fade-x flex items-center gap-1.5 overflow-x-auto scrollbar-hide pb-2.5 sm:justify-center"
         >
           {MODES.map(m => {
             const active = mode === m.id
@@ -85,7 +93,7 @@ export default function SearchBar() {
                 role="tab"
                 aria-selected={active}
                 data-active={active}
-                onClick={() => setMode(m.id)}
+                onClick={e => setMode(m.id, e.currentTarget)}
                 className="glass-pill flex-shrink-0 px-3.5 py-1.5 rounded-full text-[0.8125rem] font-medium select-none"
               >
                 {m.label}
@@ -104,14 +112,17 @@ export default function SearchBar() {
             {current.icon}
           </span>
 
+          <label htmlFor={inputId} className="sr-only">
+            在{current.label}中搜索
+          </label>
           <input
+            id={inputId}
             ref={inputRef}
             type="search"
             value={query}
             onChange={e => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={current.placeholder}
-            aria-label={`在${current.label}中搜索`}
             className="flex-1 min-w-0 py-2 text-[0.9375rem] bg-transparent outline-none"
             style={{ color: 'var(--text-primary)' }}
           />

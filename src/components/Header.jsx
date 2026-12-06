@@ -31,15 +31,17 @@ function useDismiss(ref, open, onClose) {
 function DropdownMenu({ open, children }) {
   return (
     <div
+      aria-hidden={!open}
+      inert={open ? undefined : ''}
       style={{
         position: 'absolute',
         right: 0,
         top: 'calc(100% + 8px)',
         transformOrigin: 'top right',
         opacity: open ? 1 : 0,
-        transform: open ? 'translateY(0) scale(1)' : 'translateY(-6px) scale(0.94)',
+        transform: open ? 'translateY(0) scale(1)' : 'translateY(-10px) scale(0.94)',
         pointerEvents: open ? 'auto' : 'none',
-        transition: 'opacity 0.18s var(--ease-out), transform 0.36s var(--ease-spring)',
+        transition: 'opacity 0.28s var(--ease-drawer), transform 0.48s var(--ease-spring)',
         zIndex: 50,
       }}
       className="glass-shell rounded-2xl p-2 min-w-[9.5rem]"
@@ -132,7 +134,7 @@ function ThemeToggle({ pref, cycle }) {
     <button
       type="button"
       onClick={cycle}
-      className="glass-pill h-9 px-3 rounded-full inline-flex items-center gap-1.5 text-[0.8125rem] font-medium select-none"
+      className="glass-pill w-9 h-9 sm:w-auto sm:px-3 rounded-full inline-flex items-center justify-center gap-1.5 text-[0.8125rem] font-medium select-none"
       title={`${current.label}（点击切换）`}
       aria-label={`${current.label}，点击切换`}
     >
@@ -235,7 +237,7 @@ export default function Header({
 
   return (
     <header className="hud-header" data-scrolled={scrolled}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
         {/* Left: Brand Identity */}
         <a
           href="#top"
@@ -294,6 +296,11 @@ export default function Header({
               ET {et}
             </span>
           </div>
+          <span
+            className="hidden sm:block w-px h-4 mx-0.5 flex-shrink-0"
+            style={{ background: 'var(--glass-border-strong)' }}
+            aria-hidden="true"
+          />
           {onOpenBgModal && (
             <button
               type="button"

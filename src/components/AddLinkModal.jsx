@@ -84,9 +84,9 @@ export default function AddLinkModal({ open, onAdd, onClose }) {
     >
       <div className="p-6">
         <div className="flex items-center justify-between gap-3 mb-5">
-          <h1 id={titleId} className="text-[1.125rem] font-bold m-0" style={{ color: 'var(--text-primary)' }}>
+          <h2 id={titleId} className="text-[1.125rem] font-bold m-0" style={{ color: 'var(--text-primary)' }}>
             添加自定义链接
-          </h1>
+          </h2>
           <button
             type="button"
             onClick={requestClose}
@@ -112,7 +112,7 @@ export default function AddLinkModal({ open, onAdd, onClose }) {
               value={name}
               onChange={e => { setName(e.target.value); setError('') }}
               placeholder="例如：常用配装计算器"
-              className="glass-inset w-full px-3.5 py-2.5 rounded-xl text-[0.875rem] outline-none focus:border-[var(--accent-border)]"
+              className="glass-inset glass-input w-full px-3.5 py-2.5 rounded-xl text-[0.875rem]"
               style={{ color: 'var(--text-primary)' }}
             />
           </div>
@@ -127,22 +127,24 @@ export default function AddLinkModal({ open, onAdd, onClose }) {
               value={url}
               onChange={e => { setUrl(e.target.value); setError('') }}
               placeholder="https://..."
-              className="glass-inset w-full px-3.5 py-2.5 rounded-xl text-[0.875rem] outline-none focus:border-[var(--accent-border)]"
+              className="glass-inset glass-input w-full px-3.5 py-2.5 rounded-xl text-[0.875rem]"
               style={{ color: 'var(--text-primary)' }}
             />
           </div>
 
           <div className="mb-4">
-            <span className="block text-[0.8125rem] font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>
+            <span id={`${titleId}-color`} className="block text-[0.8125rem] font-medium mb-2" style={{ color: 'var(--text-secondary)' }}>
               标记色
             </span>
-            <div className="flex flex-wrap gap-1.5">
+            <div role="radiogroup" aria-labelledby={`${titleId}-color`} className="flex flex-wrap gap-1.5">
               {STYLES.map(s => {
                 const active = style === s.id
                 return (
                   <button
                     key={s.id}
                     type="button"
+                    role="radio"
+                    aria-checked={active}
                     data-active={active}
                     onClick={() => setStyle(s.id)}
                     className="glass-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[0.8125rem] font-medium select-none"

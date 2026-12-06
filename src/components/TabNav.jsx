@@ -1,3 +1,6 @@
+import { useRef } from 'react'
+import { useScrollFade, scrollTabIntoView } from '../hooks/useScrollFade'
+
 function ColIcon({ n }) {
   return (
     <svg width="15" height="13" viewBox="0 0 16 14" fill="currentColor" aria-hidden="true">
@@ -39,15 +42,20 @@ export default function TabNav({
   onResetCatOrder,
   linkSort,
   onToggleLinkSort,
+  totalLinks,
 }) {
+  const railRef = useRef(null)
+  useScrollFade(railRef, activeTab)
+
   return (
     <nav aria-label="资源分类与视图控制" className="max-w-7xl mx-auto px-4 sm:px-6 mb-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        {/* Category pill tabs */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+        {/* Category pill tabs with horizontal scroll-fade affordance */}
         <div
+          ref={railRef}
           role="tablist"
           aria-label="资源分类"
-          className="flex items-center gap-1.5 overflow-x-auto scrollbar-hide pb-0.5 flex-1 min-w-0"
+          className="scroll-fade-x flex items-center gap-1.5 overflow-x-auto scrollbar-hide pb-0.5 flex-1 min-w-0"
         >
           {tabs.map(tab => {
             const active = activeTab === tab.id
@@ -58,7 +66,10 @@ export default function TabNav({
                 role="tab"
                 aria-selected={active}
                 data-active={active}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={e => {
+                  setActiveTab(tab.id)
+                  scrollTabIntoView(e.currentTarget)
+                }}
                 className="glass-pill flex-shrink-0 inline-flex items-center gap-1.5 px-4 h-9 rounded-full text-[0.875rem] font-medium select-none"
               >
                 {tab.emoji && (
@@ -70,8 +81,16 @@ export default function TabNav({
           })}
         </div>
 
-        {/* Layout & sorting segmented controls */}
-        <div className="flex items-center gap-2 flex-shrink-0 self-end sm:self-auto">
+        {/* Layout & sorting segmented controls (paired with mobile link count for balanced row alignment) */}
+        <div className="flex items-center justify-between sm:justify-end gap-2 flex-shrink-0 w-full sm:w-auto">
+          {typeof totalLinks === 'number' && (
+            <span
+              className="sm:hidden tabular-nums text-[0.8125rem] font-medium pl-1"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              共 {totalLinks} 项导航
+            </span>
+          )}
           <div className="segmented-group">
             {/* Desktop column count switcher */}
             <div className="hidden md:contents">

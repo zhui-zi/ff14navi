@@ -31,7 +31,7 @@ export async function closeDialogAnimated(dialog) {
     if (animations.length > 0) {
       await Promise.race([
         Promise.allSettled(animations.map(a => a.finished)),
-        new Promise(r => setTimeout(r, 400)),
+        new Promise(r => setTimeout(r, 550)),
       ])
     }
     if (!dialog.hasAttribute('data-closing')) return

@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback } from 'react'
 
 const FEEDS = {
-  cn:  { label: '国服',   path: '/rss?feed=cn' },
-  int: { label: '国际服', path: '/rss?feed=int' },
+  cn:  { label: '国服',   path: '/rss?feed=cn',  fallbackUrl: 'https://ff.web.sdo.com/web8/index.html#/newstab/newslist' },
+  int: { label: '国际服', path: '/rss?feed=int', fallbackUrl: 'https://jp.finalfantasyxiv.com/lodestone/news/' },
 }
 
 const CN_NEWS_LIST = 'https://ff.web.sdo.com/web8/index.html#/newstab/newslist'
@@ -51,16 +51,23 @@ export default function NewsBoard({ noWrap = false }) {
   useEffect(() => { fetchFeed() }, [fetchFeed])
 
   const board = (
-    <div className="glass-surface rounded-[1.35rem] overflow-hidden h-full flex flex-col min-h-[220px]">
+    <article className="glass-surface rounded-[1.35rem] overflow-hidden h-full flex flex-col min-h-[220px]" aria-label="游戏公告">
       {/* Header + Segmented Switcher */}
-      <div
+      <header
         className="flex items-center justify-between gap-2 px-4 py-3"
         style={{ borderBottom: '1px solid var(--glass-border)' }}
       >
-        <h2 className="text-[0.875rem] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
-          游戏公告
-        </h2>
-        <div className="segmented-group" role="tablist" aria-label="公告区服">
+        <div className="flex items-center gap-2 min-w-0">
+          <span
+            className="w-2 h-2 rounded-full flex-shrink-0"
+            style={{ background: 'var(--accent)', boxShadow: '0 0 8px var(--accent-glow)' }}
+            aria-hidden="true"
+          />
+          <h2 className="text-[0.875rem] font-semibold m-0 truncate" style={{ color: 'var(--text-primary)' }}>
+            游戏公告
+          </h2>
+        </div>
+        <div className="segmented-group flex-shrink-0" role="tablist" aria-label="公告区服">
           {Object.entries(FEEDS).map(([key, { label }]) => (
             <button
               key={key}
@@ -69,13 +76,13 @@ export default function NewsBoard({ noWrap = false }) {
               aria-selected={server === key}
               data-active={server === key}
               onClick={() => setServer(key)}
-              className="segmented-item px-2.5 py-1 text-[0.8125rem] select-none"
+              className="segmented-item px-2.5 py-0.5 text-[0.8125rem] select-none"
             >
               {label}
             </button>
           ))}
         </div>
-      </div>
+      </header>
 
       {/* Loading skeleton */}
       {loading && (
@@ -93,19 +100,45 @@ export default function NewsBoard({ noWrap = false }) {
         </div>
       )}
 
-      {/* Error */}
+      {/* Error / Offline fallback */}
       {!loading && error && (
         <div className="flex-1 flex flex-col items-center justify-center gap-3 px-4 py-6 text-center">
-          <span className="text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>
-            公告暂不可用
-          </span>
-          <button
-            type="button"
-            onClick={fetchFeed}
-            className="glass-pill px-4 py-1.5 rounded-full text-[0.8125rem] font-medium"
+          <span
+            className="w-10 h-10 rounded-2xl inline-flex items-center justify-center"
+            style={{
+              background: 'var(--glass-inset)',
+              border: '1px solid var(--glass-border)',
+              color: 'var(--text-muted)',
+            }}
+            aria-hidden="true"
           >
-            重新加载
-          </button>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 11a9 9 0 0 1 9 9" />
+              <path d="M4 4a16 16 0 0 1 16 16" />
+              <circle cx="5" cy="19" r="1" />
+            </svg>
+          </span>
+          <span className="text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>
+            实时公告暂不可用
+          </span>
+          <div className="flex items-center gap-2 flex-wrap justify-center">
+            <button
+              type="button"
+              onClick={fetchFeed}
+              className="glass-pill px-3.5 py-1.5 rounded-full text-[0.8125rem] font-medium"
+            >
+              重新加载
+            </button>
+            <a
+              href={FEEDS[server].fallbackUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[0.8125rem] font-medium hover:underline px-2 py-1"
+              style={{ color: 'var(--accent-strong)' }}
+            >
+              官网公告 ↗
+            </a>
+          </div>
         </div>
       )}
 
@@ -122,23 +155,25 @@ export default function NewsBoard({ noWrap = false }) {
                 href={item.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="news-row-link flex flex-col flex-1 justify-center px-4 py-3 gap-1 w-full min-w-0 hover:bg-[var(--glass-control)]"
+                className="news-row-link flex flex-1 items-center px-4 py-3 w-full min-w-0 hover:bg-[var(--glass-control)]"
               >
-                <span
-                  className="text-[0.875rem] leading-snug line-clamp-2 font-medium"
-                  style={{ color: 'var(--text-primary)' }}
-                >
-                  {item.title}
-                </span>
-                <span className="tabular-nums text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>
-                  {item.dateStr}
-                </span>
+                <div className="news-row-content flex flex-col gap-1 min-w-0 flex-1">
+                  <span
+                    className="text-[0.875rem] leading-snug line-clamp-2 font-medium"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    {item.title}
+                  </span>
+                  <span className="tabular-nums text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>
+                    {item.dateStr}
+                  </span>
+                </div>
               </a>
             </li>
           ))}
         </ul>
       )}
-    </div>
+    </article>
   )
 
   if (noWrap) return board

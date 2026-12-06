@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, useMemo } from 'react'
 import { useTheme } from './hooks/useTheme'
 import { useBackground } from './hooks/useBackground'
 import BackgroundLayer from './components/BackgroundLayer'
@@ -98,6 +98,12 @@ export default function App() {
     setCustomLinks(prev => prev.filter(l => l.id !== id))
   }, [])
 
+  const visibleLinkCount = useMemo(() => {
+    const cats = activeTab !== 'all' ? categories.filter(c => c.tab === activeTab) : categories
+    const base = cats.reduce((sum, c) => sum + c.links.length, 0)
+    return activeTab === 'all' ? base + customLinks.length : base
+  }, [activeTab, customLinks.length])
+
   return (
     <div id="top" className="relative min-h-[100dvh] flex flex-col">
       <BackgroundLayer
@@ -118,7 +124,7 @@ export default function App() {
           onOpenBgModal={() => setShowBgModal(true)}
         />
 
-        <main className="flex-1 pb-10">
+        <main className="relative z-0 flex-1 pb-12">
           <SearchBar />
           <DashboardSection />
           <TabNav
@@ -132,6 +138,7 @@ export default function App() {
             onResetCatOrder={resetCatOrder}
             linkSort={linkSort}
             onToggleLinkSort={() => setLinkSort(s => s === 'default' ? 'alpha' : 'default')}
+            totalLinks={visibleLinkCount}
           />
           <LinksSection
             activeTab={activeTab}
@@ -147,32 +154,35 @@ export default function App() {
         </main>
 
         <footer
-          className="text-center pt-10 pb-24 px-4"
+          className="relative z-0 text-center pt-10 pb-24 px-4"
           style={{ borderTop: '1px solid var(--glass-border)', color: 'var(--text-muted)' }}
         >
-          <p className="text-[0.875rem] font-medium mb-3" style={{ color: 'var(--text-secondary)' }}>
+          <p className="text-[0.875rem] font-medium mb-2.5" style={{ color: 'var(--text-secondary)' }}>
             固执己见的最终幻想14导航站。其中 100% 的代码由 LLM 生成。
           </p>
-          <p className="text-[0.8125rem] mb-1.5" style={{ color: 'var(--text-faint)' }}>
+          <p className="text-[0.8125rem] mb-2" style={{ color: 'var(--text-faint)' }}>
             FINAL FANTASY XIV © SQUARE ENIX
           </p>
-          <p className="text-[0.8125rem] leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-            Built with React · Powered by Cloudflare Pages ·{' '}
+          <p className="text-[0.8125rem] leading-relaxed flex flex-wrap items-center justify-center gap-x-2 gap-y-1" style={{ color: 'var(--text-muted)' }}>
+            <span className="whitespace-nowrap">Built with React</span>
+            <span aria-hidden="true">·</span>
+            <span className="whitespace-nowrap">Powered by Cloudflare Pages</span>
+            <span aria-hidden="true">·</span>
             <a
               href="https://keita.cc/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline underline-offset-4 hover:text-[var(--text-primary)]"
+              className="whitespace-nowrap underline underline-offset-4 hover:text-[var(--text-primary)]"
               style={{ transition: 'color 0.16s var(--ease-out)' }}
             >
               黑川启太
             </a>
-            {' '}·{' '}
+            <span aria-hidden="true">·</span>
             <a
               href="https://github.com/zhui-zi/ff14navi"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline underline-offset-4 hover:text-[var(--text-primary)]"
+              className="whitespace-nowrap underline underline-offset-4 hover:text-[var(--text-primary)]"
               style={{ transition: 'color 0.16s var(--ease-out)' }}
             >
               GitHub

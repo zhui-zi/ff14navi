@@ -256,41 +256,49 @@ export default function DailyFortune({ noWrap = false }) {
   const accent = adapt(fortune.level.color)
 
   const content = (
-    <div className="widget-cq glass-surface rounded-[1.35rem] p-4 flex flex-col justify-between min-h-[178px] h-full">
+    <article
+      className="widget-cq fortune-card glass-surface rounded-[1.35rem] p-4 flex flex-col justify-between min-h-[178px] h-full"
+      style={{ '--ft-accent': revealed ? accent : 'var(--accent)' }}
+      aria-label="每日运势"
+    >
       {/* Header */}
-      <div className="flex items-center justify-between gap-2 mb-3">
-        <div className="flex items-center gap-2">
+      <header className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex items-center gap-2 min-w-0">
           <span
             className="w-2 h-2 rounded-full flex-shrink-0"
-            style={{ background: accent, boxShadow: `0 0 8px ${accent}88` }}
+            style={{
+              background: revealed ? accent : 'var(--accent)',
+              boxShadow: `0 0 8px ${revealed ? `${accent}88` : 'var(--accent-glow)'}`,
+            }}
             aria-hidden="true"
           />
-          <h2 className="text-[0.875rem] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
+          <h2 className="text-[0.875rem] font-semibold m-0 truncate" style={{ color: 'var(--text-primary)' }}>
             每日运势
           </h2>
         </div>
-        <span className="tabular-nums text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>
+        <span className="tabular-nums text-[0.8125rem] flex-shrink-0" style={{ color: 'var(--text-muted)' }}>
           {fortune.dateStr}
         </span>
-      </div>
+      </header>
 
       {!revealed ? (
         <button
           type="button"
           onClick={handleReveal}
-          className="fortune-crystal-btn glass-inset flex-1 w-full rounded-2xl py-6 px-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-[var(--glass-control)]"
+          className="fortune-crystal-btn flex-1 w-full rounded-2xl py-5 px-3 flex flex-col items-center justify-center gap-2 cursor-pointer bg-transparent border-0 hover:bg-[var(--glass-inset)]"
         >
           <span
-            className="fortune-crystal-orb w-11 h-11 rounded-full flex items-center justify-center text-[1.4rem] leading-none"
+            className="fortune-crystal-orb w-12 h-12 rounded-2xl flex items-center justify-center text-[1.45rem] leading-none"
             style={{
               background: 'var(--accent-soft)',
               border: '1px solid var(--accent-border)',
+              boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.16)',
             }}
             aria-hidden="true"
           >
             🔮
           </span>
-          <span className="text-[0.875rem] font-medium" style={{ color: 'var(--text-primary)' }}>
+          <span className="text-[0.875rem] font-semibold" style={{ color: 'var(--text-primary)' }}>
             点击占卜今日运势
           </span>
           <span className="text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>
@@ -299,18 +307,12 @@ export default function DailyFortune({ noWrap = false }) {
         </button>
       ) : (
         <div className="flex-1 flex flex-col justify-between gap-3">
-          {/* Grade + Interpretation */}
+          {/* Grade Emblem + Interpretation */}
           <div className="flex items-center gap-3.5">
-            <div
-              className="fortune-reveal-badge flex-shrink-0 px-3 py-2 rounded-2xl text-center"
-              style={{
-                background: `${accent}1A`,
-                border: `1px solid ${accent}44`,
-              }}
-            >
+            <div className="fortune-reveal-badge fortune-emblem">
               <div
                 className="font-extrabold leading-none tracking-tight"
-                style={{ fontSize: '1.75rem', color: accent }}
+                style={{ fontSize: '1.625rem', color: accent }}
               >
                 {fortune.level.label}
               </div>
@@ -323,39 +325,39 @@ export default function DailyFortune({ noWrap = false }) {
             </p>
           </div>
 
-          {/* 4-column (2x2 on narrow cards) inset telemetry tiles */}
-          <div className="fortune-meta-grid stagger-grid">
+          {/* Hairline-divided telemetry rail (zero nested boxes) */}
+          <dl className="fortune-meta-grid stagger-grid m-0">
             {[
-              { label: '幸运职业', value: `${fortune.job.name}`, sub: ROLE_LABEL[fortune.job.role], color: adapt(fortune.job.color) },
+              { label: '幸运职业', value: fortune.job.name, sub: ROLE_LABEL[fortune.job.role], color: adapt(fortune.job.color) },
               { label: '幸运副本', value: fortune.dungeon, color: 'var(--text-primary)' },
               { label: '今日宜',   value: fortune.activity, color: 'var(--text-primary)' },
               { label: '幸运数字', value: String(fortune.luckyNum), color: accent, numeric: true },
             ].map((item, i) => (
               <div
                 key={i}
-                className="glass-inset rounded-xl px-2.5 py-2 min-w-0 flex flex-col gap-0.5"
-                title={item.value}
+                className="fortune-meta-cell"
+                title={item.sub ? `${item.value} · ${item.sub}` : item.value}
               >
-                <span className="text-[0.75rem]" style={{ color: 'var(--text-muted)' }}>
+                <dt className="text-[0.8125rem] m-0" style={{ color: 'var(--text-muted)' }}>
                   {item.label}
-                </span>
-                <span
-                  className={`text-[0.8125rem] font-semibold truncate ${item.numeric ? 'tabular-nums' : ''}`}
+                </dt>
+                <dd
+                  className={`text-[0.875rem] font-semibold truncate m-0 ${item.numeric ? 'tabular-nums' : ''}`}
                   style={{ color: item.color }}
                 >
                   {item.value}
                   {item.sub && (
-                    <span className="ml-1 font-normal" style={{ color: 'var(--text-muted)' }}>
+                    <span className="ml-1 text-[0.8125rem] font-normal" style={{ color: 'var(--text-muted)' }}>
                       {item.sub}
                     </span>
                   )}
-                </span>
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       )}
-    </div>
+    </article>
   )
 
   if (noWrap) return content

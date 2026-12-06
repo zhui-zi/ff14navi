@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect, useRef } from 'react'
 import { useCountdown } from '../hooks/useCountdown'
 import { useCnEvents } from '../hooks/useCnEvents'
 import { useTheme } from '../hooks/useTheme'
+import { useScrollFade } from '../hooks/useScrollFade'
 import { adaptForLight } from '../utils/color'
 import NewsBoard from './NewsBoard'
 import DailyFortune from './DailyFortune'
@@ -111,6 +112,7 @@ function ActivityCard({ activity, active, onSelect }) {
   const pct = typeof activity.remainingRatio === 'number'
     ? Math.max(4, Math.round(activity.remainingRatio * 100))
     : null
+  const isUrgent = typeof activity.remainingMs === 'number' && activity.remainingMs > 0 && activity.remainingMs < 48 * 3600 * 1000
 
   return (
     <button
@@ -118,8 +120,9 @@ function ActivityCard({ activity, active, onSelect }) {
       onClick={onSelect}
       aria-expanded={active}
       data-open={active}
+      data-urgent={isUrgent}
       className="activity-card text-left w-full rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 min-w-0"
-      style={{ '--card-accent-border': `${accent}88` }}
+      style={{ '--card-accent': accent, '--card-accent-border': `${accent}88` }}
     >
       {/* Top row: dot + title/subtitle + unified chevron */}
       <div className="flex items-start justify-between gap-2 w-full">
@@ -143,7 +146,7 @@ function ActivityCard({ activity, active, onSelect }) {
             </div>
             {activity.subtitle && (
               <div
-                className={`text-[0.75rem] leading-snug truncate mt-0.5 ${activity.id === 'gold-trial' ? 'font-medium' : ''}`}
+                className={`text-[0.8125rem] leading-snug truncate mt-0.5 ${activity.id === 'gold-trial' ? 'font-medium' : ''}`}
                 style={{ color: activity.id === 'gold-trial' ? 'var(--text-secondary)' : 'var(--text-muted)' }}
                 title={activity.subtitle}
               >
@@ -204,10 +207,8 @@ function ActivityDetailTray({ activity, onClose }) {
 
   const open = Boolean(activity)
   const shown = activity ?? cached
-  if (!shown) return null
-
-  const accent = effective === 'light' ? adaptForLight(shown.accent) : shown.accent
-  const pct = typeof shown.remainingRatio === 'number'
+  const accent = shown ? (effective === 'light' ? adaptForLight(shown.accent) : shown.accent) : 'var(--accent)'
+  const pct = shown && typeof shown.remainingRatio === 'number'
     ? Math.round(shown.remainingRatio * 100)
     : null
 
@@ -220,6 +221,7 @@ function ActivityDetailTray({ activity, onClose }) {
       style={{ marginTop: open ? '0.625rem' : '0px' }}
     >
       <div className="collapse-drawer-inner">
+        {shown && (
         <div
           className="collapse-drawer-content glass-shell rounded-2xl p-4 sm:p-5"
           style={{ borderColor: `${accent}55` }}
@@ -328,6 +330,7 @@ function ActivityDetailTray({ activity, onClose }) {
             </div>
           </div>
         </div>
+        )}
       </div>
     </div>
   )
@@ -381,7 +384,10 @@ function VersionBanner({ patch, nextPatch, openTab, onSelectTab, onClose }) {
       >
         <div className="flex flex-col md:flex-row md:items-stretch">
           {/* Left: Current Patch */}
-          <div className="version-trigger flex-1 min-w-0 px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3">
+          <div
+            className="version-trigger version-pane flex-1 min-w-0 px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3"
+            data-open={openTab === 'current'}
+          >
             <button
               type="button"
               onClick={() => toggleTab('current')}
@@ -417,7 +423,7 @@ function VersionBanner({ patch, nextPatch, openTab, onSelectTab, onClose }) {
                 href={patch.notesUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass-pill hidden xl:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[0.8125rem] font-medium"
+                className="glass-pill hidden lg:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[0.8125rem] font-medium"
               >
                 说明 ↗
               </a>
@@ -442,11 +448,8 @@ function VersionBanner({ patch, nextPatch, openTab, onSelectTab, onClose }) {
                 type="button"
                 onClick={() => toggleTab('next')}
                 aria-expanded={openTab === 'next'}
-                className="version-trigger md:w-[44%] lg:w-[42%] flex-shrink-0 px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left bg-transparent border-0 cursor-pointer hover:bg-[var(--glass-control)]"
-                style={{
-                  background: openTab === 'next' ? 'var(--glass-control)' : undefined,
-                  transition: 'background-color 0.18s var(--ease-out)',
-                }}
+                data-open={openTab === 'next'}
+                className="version-trigger version-pane md:w-[44%] lg:w-[42%] flex-shrink-0 px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left bg-transparent border-0 cursor-pointer"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5 text-[0.8125rem] mb-0.5">
@@ -461,7 +464,7 @@ function VersionBanner({ patch, nextPatch, openTab, onSelectTab, onClose }) {
                   </div>
                   <div
                     className="font-bold tracking-tight truncate"
-                    style={{ fontSize: '0.9375rem', color: 'var(--text-primary)' }}
+                    style={{ fontSize: 'var(--text-heading)', color: 'var(--text-primary)' }}
                   >
                     {nextPatch.title}
                   </div>
@@ -470,7 +473,7 @@ function VersionBanner({ patch, nextPatch, openTab, onSelectTab, onClose }) {
                 <div className="flex items-center gap-2.5 flex-shrink-0">
                   {nextPrimaryRow && (
                     <div className="text-right">
-                      <div className="text-[0.75rem]" style={{ color: 'var(--text-muted)' }}>
+                      <div className="text-[0.8125rem] leading-tight" style={{ color: 'var(--text-muted)' }}>
                         {nextPrimaryRow.label}
                       </div>
                       <div style={{ color: nextAccent }}>
@@ -492,12 +495,12 @@ function VersionBanner({ patch, nextPatch, openTab, onSelectTab, onClose }) {
 
       {/* Floating glass popover — switches seamlessly between Current Patch & Next Patch without altering NewsBoard height */}
       <div
-        className="patch-popover rounded-[1.35rem] p-4 sm:p-5"
+        className="patch-popover rounded-[1.35rem] p-3.5 sm:p-4"
         data-open={open}
         aria-hidden={!open}
         inert={open ? undefined : ''}
       >
-        <div className="flex items-center justify-between gap-2 mb-3.5">
+        <div className="flex items-center justify-between gap-2 mb-2.5">
           {nextPatch ? (
             <div className="segmented-group" role="tablist" aria-label="版本信息切换">
               <button
@@ -593,12 +596,12 @@ function VersionBanner({ patch, nextPatch, openTab, onSelectTab, onClose }) {
           </div>
         ) : (
           <div key="current" className="tray-swap">
-            <div className="stagger-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="stagger-grid grid grid-cols-1 sm:grid-cols-2 gap-2">
               {patch.notes.map(section => {
                 const c = adapt(section.color)
                 return (
-                  <div key={section.category} className="glass-inset rounded-xl p-3">
-                    <div className="flex items-center gap-2 mb-2">
+                  <div key={section.category} className="glass-inset rounded-xl px-3 py-2.5">
+                    <div className="flex items-center gap-2 mb-1">
                       <span
                         className="w-2 h-2 rounded-full flex-shrink-0"
                         style={{ background: c }}
@@ -608,11 +611,11 @@ function VersionBanner({ patch, nextPatch, openTab, onSelectTab, onClose }) {
                         {section.category}
                       </span>
                     </div>
-                    <ul className="space-y-1.5 m-0 p-0 list-none">
+                    <ul className="space-y-0.5 m-0 p-0 list-none">
                       {section.items.map((item, i) => (
                         <li
                           key={i}
-                          className="text-[0.8125rem] leading-relaxed pl-3 relative"
+                          className="text-[0.8125rem] leading-snug pl-3 relative"
                           style={{ color: 'var(--text-secondary)' }}
                         >
                           <span className="absolute left-0" style={{ color: 'var(--text-faint)' }}>·</span>
@@ -625,7 +628,7 @@ function VersionBanner({ patch, nextPatch, openTab, onSelectTab, onClose }) {
               })}
             </div>
 
-            <div className="mt-3.5 pt-3 flex justify-end" style={{ borderTop: '1px solid var(--glass-border)' }}>
+            <div className="mt-2.5 pt-2 flex justify-end" style={{ borderTop: '1px solid var(--glass-border)' }}>
               <a
                 href={patch.notesUrl}
                 target="_blank"
@@ -647,6 +650,9 @@ export default function DashboardSection() {
   const { patch, nextPatch, activities } = useCnEvents()
   const [selectedId, setSelectedId] = useState(null)
   const [bannerTab, setBannerTab] = useState(null)
+  const actsRailRef = useRef(null)
+
+  useScrollFade(actsRailRef, activities.length)
 
   const selectedActivity = activities.find(a => a.id === selectedId) ?? null
 
@@ -660,7 +666,7 @@ export default function DashboardSection() {
       <div className="bento-grid">
         {/* ① Active CN Events Grid + Animated Detail Tray */}
         <div className="bento-cell bento-acts">
-          <div className="acts-grid stagger-grid">
+          <div ref={actsRailRef} className="acts-grid scroll-fade-x stagger-grid">
             {activities.map(act => (
               <ActivityCard
                 key={act.id}

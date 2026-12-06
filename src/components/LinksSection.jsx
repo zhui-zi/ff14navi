@@ -2,6 +2,53 @@ import { useMemo, useState, useCallback, useEffect } from 'react'
 import { categories } from '../data/links'
 import LinkChip from './LinkChip'
 
+function useResponsiveColumns(requested) {
+  const getCap = () => {
+    if (typeof window === 'undefined') return requested
+    if (window.matchMedia('(max-width: 639px)').matches) return 1
+    if (window.matchMedia('(max-width: 1023px)').matches) return Math.min(2, requested)
+    return requested
+  }
+  const [cols, setCols] = useState(getCap)
+
+  useEffect(() => {
+    const mqSm = window.matchMedia('(max-width: 639px)')
+    const mqMd = window.matchMedia('(max-width: 1023px)')
+    const update = () => setCols(getCap())
+    update()
+    mqSm.addEventListener('change', update)
+    mqMd.addEventListener('change', update)
+    return () => {
+      mqSm.removeEventListener('change', update)
+      mqMd.removeEventListener('change', update)
+    }
+  }, [requested]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  return cols
+}
+
+// Estimate rendered card height (in px) so multi-column masonry distributes blocks evenly.
+function estimateBlockHeight(links, cols) {
+  if (!links || links.length === 0) return 116
+  const colWidth = cols === 2 ? 568 : cols === 3 ? 368 : 264
+  let rowWidth = 0
+  let rows = 1
+  for (const link of links) {
+    const text = link.name || ''
+    let textW = 0
+    for (const ch of text) textW += ch.charCodeAt(0) > 255 ? 14 : 8.2
+    const hasLead = Boolean(link.icon) || (link.style && link.style !== 'basic')
+    const chipW = textW + (hasLead ? 50 : 30) + 8
+    if (rowWidth > 0 && rowWidth + chipW > colWidth) {
+      rows += 1
+      rowWidth = chipW
+    } else {
+      rowWidth += chipW
+    }
+  }
+  return 94 + rows * 44
+}
+
 function CustomChip({ link, onDelete, editMode }) {
   const styleKey = link.style || 'basic'
   const styleClass = `chip-${styleKey}`
@@ -166,25 +213,28 @@ function CategoryBlock({
       aria-label={cat.name}
       style={isSorting ? { borderStyle: 'dashed', borderColor: 'var(--accent-border)' } : undefined}
     >
-      <div className="flex items-center gap-2 mb-3.5">
-        {isSorting && (
-          <span className="text-base leading-none select-none flex-shrink-0" style={{ color: 'var(--text-muted)' }} aria-hidden="true">
-            ⠿
-          </span>
-        )}
-        <h2 className="text-[1rem] font-semibold m-0 tracking-tight" style={{ color: 'var(--text-primary)' }}>
-          {cat.name}
-        </h2>
-        <span className="tabular-nums text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>
-          {links.length}
-        </span>
-        {isSorting && (
+      <div className="flex items-center justify-between gap-2 mb-3.5">
+        <div className="flex items-center gap-2 min-w-0">
+          {isSorting && (
+            <span className="text-base leading-none select-none flex-shrink-0" style={{ color: 'var(--text-muted)' }} aria-hidden="true">
+              ⠿
+            </span>
+          )}
+          <h2 className="text-[1rem] font-semibold m-0 tracking-tight truncate" style={{ color: 'var(--text-primary)' }}>
+            {cat.name}
+          </h2>
+        </div>
+        {isSorting ? (
           <SortButtons
             isFirst={isFirst}
             isLast={isLast}
             onMoveUp={onMoveUp}
             onMoveDown={onMoveDown}
           />
+        ) : (
+          <span className="tabular-nums text-[0.8125rem] flex-shrink-0" style={{ color: 'var(--text-muted)' }}>
+            {links.length}
+          </span>
         )}
       </div>
 
@@ -238,36 +288,133 @@ export default function LinksSection({
   }, [visibleCats, setCatOrder])
 
   const showCustomSection = activeTab === 'all'
-  const effectiveColumns = isSorting ? 1 : columnCount
+  const requestedColumns = isSorting ? 1 : columnCount
+  const effectiveColumns = useResponsiveColumns(requestedColumns)
+
+  // Height-balanced flex-column masonry: natural left-to-right top row, balanced column bottoms,
+  // and avoids Chromium multi-column + backdrop-filter paint glitches on mobile.
+  const columns = useMemo(() => {
+    const colBuckets = Array.from({ length: effectiveColumns }, () => [])
+    const colHeights = Array.from({ length: effectiveColumns }, () => 0)
+
+    if (showCustomSection) {
+      const h = estimateBlockHeight(customLinks, effectiveColumns)
+      colBuckets[0].push({ type: 'custom', estH: h })
+      colHeights[0] += h
+    }
+
+    visibleCats.forEach((cat, idx) => {
+      const h = estimateBlockHeight(cat.links, effectiveColumns)
+      let targetCol = 0
+      if (effectiveColumns > 1) {
+        let minH = colHeights[0]
+        for (let c = 1; c < effectiveColumns; c++) {
+          if (colHeights[c] < minH) {
+            minH = colHeights[c]
+            targetCol = c
+          }
+        }
+      }
+      colBuckets[targetCol].push({ type: 'category', cat, idx, estH: h })
+      colHeights[targetCol] += h
+    })
+
+    // Tail-balance refinement: keep the top row of every column fixed, and refine lower-row
+    // placement to minimize bottom overhang across columns.
+    if (effectiveColumns > 1) {
+      let improved = true
+      let guard = 0
+      while (improved && guard++ < 12) {
+        improved = false
+        let tall = 0
+        let short = 0
+        for (let c = 1; c < effectiveColumns; c++) {
+          if (colHeights[c] > colHeights[tall]) tall = c
+          if (colHeights[c] < colHeights[short]) short = c
+        }
+        const curSpread = colHeights[tall] - colHeights[short]
+        if (curSpread <= 28) break
+
+        // Try moving one non-top block from tallest to shortest column
+        for (let pos = colBuckets[tall].length - 1; pos >= 1; pos--) {
+          const item = colBuckets[tall][pos]
+          const next = [...colHeights]
+          next[tall] -= item.estH
+          next[short] += item.estH
+          const spread = Math.max(...next) - Math.min(...next)
+          if (spread < curSpread - 8) {
+            colBuckets[tall].splice(pos, 1)
+            colBuckets[short].push(item)
+            colHeights[tall] = next[tall]
+            colHeights[short] = next[short]
+            improved = true
+            break
+          }
+        }
+        if (improved) continue
+
+        // Try swapping one non-top block between tallest and shortest columns
+        let bestSwap = null
+        let bestSpread = curSpread - 8
+        for (let p1 = 1; p1 < colBuckets[tall].length; p1++) {
+          for (let p2 = 1; p2 < colBuckets[short].length; p2++) {
+            const h1 = colBuckets[tall][p1].estH
+            const h2 = colBuckets[short][p2].estH
+            const next = [...colHeights]
+            next[tall] = next[tall] - h1 + h2
+            next[short] = next[short] - h2 + h1
+            const spread = Math.max(...next) - Math.min(...next)
+            if (spread < bestSpread) {
+              bestSpread = spread
+              bestSwap = { p1, p2, h1, h2 }
+            }
+          }
+        }
+        if (bestSwap) {
+          const { p1, p2, h1, h2 } = bestSwap
+          const tmp = colBuckets[tall][p1]
+          colBuckets[tall][p1] = colBuckets[short][p2]
+          colBuckets[short][p2] = tmp
+          colHeights[tall] = colHeights[tall] - h1 + h2
+          colHeights[short] = colHeights[short] - h2 + h1
+          improved = true
+        }
+      }
+    }
+
+    return colBuckets
+  }, [effectiveColumns, showCustomSection, customLinks, visibleCats])
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6">
-      <div
-        key={activeTab}
-        className="columns-layout stagger-grid"
-        style={{ columns: effectiveColumns, '--cols': effectiveColumns }}
-      >
-        {showCustomSection && (
-          <CategoryBlock
-            isCustom
-            customLinks={customLinks}
-            onDeleteCustomLink={onDeleteCustomLink}
-            onOpenAddModal={onOpenAddModal}
-            isSorting={isSorting}
-            linkSort={linkSort}
-          />
-        )}
-        {visibleCats.map((cat, idx) => (
-          <CategoryBlock
-            key={cat.id}
-            cat={cat}
-            isSorting={isSorting}
-            isFirst={idx === 0}
-            isLast={idx === visibleCats.length - 1}
-            onMoveUp={() => handleMove(cat.id, -1)}
-            onMoveDown={() => handleMove(cat.id, 1)}
-            linkSort={linkSort}
-          />
+      <div key={`${activeTab}-${effectiveColumns}`} className="masonry-columns">
+        {columns.map((bucket, colIdx) => (
+          <div key={colIdx} className="masonry-column">
+            {bucket.map(entry =>
+              entry.type === 'custom' ? (
+                <CategoryBlock
+                  key="__custom__"
+                  isCustom
+                  customLinks={customLinks}
+                  onDeleteCustomLink={onDeleteCustomLink}
+                  onOpenAddModal={onOpenAddModal}
+                  isSorting={isSorting}
+                  linkSort={linkSort}
+                />
+              ) : (
+                <CategoryBlock
+                  key={entry.cat.id}
+                  cat={entry.cat}
+                  isSorting={isSorting}
+                  isFirst={entry.idx === 0}
+                  isLast={entry.idx === visibleCats.length - 1}
+                  onMoveUp={() => handleMove(entry.cat.id, -1)}
+                  onMoveDown={() => handleMove(entry.cat.id, 1)}
+                  linkSort={linkSort}
+                />
+              )
+            )}
+          </div>
         ))}
       </div>
     </div>

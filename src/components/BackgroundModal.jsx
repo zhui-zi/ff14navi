@@ -146,9 +146,9 @@ export default function BackgroundModal({
       <div className="p-5 sm:p-6">
         {/* Header */}
         <div className="flex items-center justify-between gap-3 mb-4">
-          <h1 id={titleId} className="text-[1.125rem] font-bold m-0" style={{ color: 'var(--text-primary)' }}>
+          <h2 id={titleId} className="text-[1.125rem] font-bold m-0" style={{ color: 'var(--text-primary)' }}>
             背景与壁纸
-          </h1>
+          </h2>
           <button
             type="button"
             autoFocus
@@ -415,7 +415,7 @@ export default function BackgroundModal({
                   value={urlInput}
                   onChange={e => { setUrlInput(e.target.value); setErrorMsg('') }}
                   placeholder="https://example.com/wallpaper.jpg"
-                  className="glass-inset flex-1 min-w-0 px-3.5 py-2 rounded-xl text-[0.8125rem] outline-none focus:border-[var(--accent-border)]"
+                  className="glass-inset glass-input flex-1 min-w-0 px-3.5 py-2 rounded-xl text-[0.8125rem]"
                   style={{ color: 'var(--text-primary)' }}
                 />
                 <button

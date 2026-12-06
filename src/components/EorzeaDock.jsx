@@ -34,12 +34,18 @@ export default function EorzeaDock() {
 
   const patchVersion = cnEvents?.patch?.version
 
+  const scrollToTop = () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
+  }
+
   return (
     <aside
       aria-label="艾欧泽亚实时状态与返回顶部"
       className="eorzea-dock"
       data-visible={visible}
       aria-hidden={!visible}
+      inert={visible ? undefined : ''}
     >
       <span
         className="w-2.5 h-2.5 rounded-full flex-shrink-0"
@@ -66,7 +72,7 @@ export default function EorzeaDock() {
       <button
         type="button"
         tabIndex={visible ? 0 : -1}
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        onClick={scrollToTop}
         className="inline-flex items-center justify-center w-6 h-6 rounded-full hover:bg-[var(--glass-control)]"
         style={{ color: 'var(--text-primary)', transition: 'background-color 0.15s var(--ease-out)' }}
         title="返回顶部"
