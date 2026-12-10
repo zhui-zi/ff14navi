@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T01:10:00+08:00",
+  "updatedAt": "2026-12-10T16:19:00+08:00",
   "patch": {
     "version": "7.59",
     "title": "天际的行路",
@@ -71,19 +71,19 @@
       "url": "https://ff14.huijiwiki.com/wiki/%E7%89%88%E6%9C%AC:8.0"
     },
     {
-      "id": "ff16-collab",
+      "id": "starlight-2026",
       "accent": "#EF5350",
-      "badge": "联动活动",
-      "title": "纵使前路狱火焰毒",
-      "subtitle": "FF16 联动复刻",
+      "badge": "季节活动",
+      "title": "星芒节",
+      "subtitle": "星芒节与承载友情的雪橇",
       "dates": [
-        "活动时间：2026年11月18日 16:00 – 12月9日 22:59",
-        "参与条件：战斗/魔法职业50级且完成2.0主线",
-        "奖励：美堤亚套装、托加尔坐骑/宠物、幻卡与乐谱"
+        "活动时间：2026年12月17日 16:00 – 12月31日 22:59",
+        "参与条件：任意职业15级，格里达尼亚旧街接取",
+        "奖励：星芒雪橇铃铛坐骑、星芒雪车庭具与海报家具"
       ],
-      "startAt": "2026-11-18T16:00:00+08:00",
-      "endAt": "2026-12-09T23:00:00+08:00",
-      "url": "https://ff14.huijiwiki.com/wiki/%E7%BA%B5%E4%BD%BF%E5%89%8D%E8%B7%AF%E7%8B%B1%E7%81%AB%E7%84%B0%E6%AF%92"
+      "startAt": "2026-12-17T16:00:00+08:00",
+      "endAt": "2026-12-31T23:00:00+08:00",
+      "url": "https://actff1.web.sdo.com/project/20261208Starlight_Celebration/dwzvq176l1ta/index.html"
     },
     {
       "id": "mogmog",
