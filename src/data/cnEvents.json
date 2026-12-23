@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T16:19:00+08:00",
+  "updatedAt": "2026-12-23T18:55:00+08:00",
   "patch": {
     "version": "7.59",
     "title": "天际的行路",
@@ -137,6 +137,21 @@
       "startAt": "2026-11-04T00:00:00+08:00",
       "endAt": "2027-01-01T00:00:00+08:00",
       "url": "https://ff.web.sdo.com/web8/index.html#/newstab/newscont/394997"
+    },
+    {
+      "id": "benchmark-screenshot",
+      "accent": "#4DB6AC",
+      "badge": "国服运营活动",
+      "title": "《银海之天舟》性能测试软件截图活动",
+      "subtitle": "晒跑分或捏人截图抽虚拟道具",
+      "dates": [
+        "活动时间：2026年12月18日 – 2027年1月11日 22:59",
+        "参与方式：微博/小红书/B站晒跑分或捏人截图并企微报名",
+        "活动奖励：抽2,500名任选猫小胖耳坠、宠物或白金卡等"
+      ],
+      "startAt": "2026-12-18T00:00:00+08:00",
+      "endAt": "2027-01-11T23:00:00+08:00",
+      "url": "https://ff.web.sdo.com/web8/index.html#/newstab/newscont/396749"
     },
     {
       "id": "evercold-skip",
