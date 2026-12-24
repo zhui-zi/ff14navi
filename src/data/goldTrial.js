@@ -1,9 +1,9 @@
 export default {
-  issue: '94',
+  issue: '95',
   territory: '魔导神门巴别塔',
-  challengeStart: '2026-12-18T05:00:00.000Z',
-  challengeEnd: '2026-12-20T15:59:59.000Z',
-  registrationStart: '2026-12-18T05:00:00.000Z',
-  registrationEnd: '2026-12-24T05:00:00.000Z',
-  drawTime: '2026-12-24T05:00:00.000Z',
+  challengeStart: '2026-12-25T05:00:00.000Z',
+  challengeEnd: '2026-12-27T15:59:59.000Z',
+  registrationStart: '2026-12-25T05:00:00.000Z',
+  registrationEnd: '2026-12-31T05:00:00.000Z',
+  drawTime: '2026-12-31T05:00:00.000Z',
 }
