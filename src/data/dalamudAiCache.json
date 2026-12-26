@@ -3542,14 +3542,14 @@
       "updatedAt": "2026-12-26T01:59:51.926Z"
     },
     "yimo0908-dalamudplugin:SpecialWeaponProgressOverview": {
-      "hash": "9a9be584b65ee770",
+      "hash": "cc16b61a758ef89b",
       "category": "utility",
       "punchlineZh": "一个用来检测和快速查询肝武进度的小工具。",
-      "descriptionZh": "一个用来检测和快速查询肝武进度的小工具。\n角色背包直接读取，雇员背包与投影台读取游戏自带道具检索缓存，无需 Allagan Tools。",
+      "descriptionZh": "一个用来检测和快速查询肝武进度的小工具。\n角色背包直接读取，雇员背包与投影台读取游戏自带道具检索缓存；主界面紧凑布局，总览双列展示，详情表按需滚动并冻结表头与职业列。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-26T01:59:51.926Z"
+      "updatedAt": "2026-12-26T12:59:08.152Z"
     },
     "yimo0908-dalamudplugin:BlindBoxPlugin": {
       "hash": "d2c89f0e45a92bd1",
@@ -4262,14 +4262,14 @@
       "updatedAt": "2026-12-26T09:35:15.539Z"
     },
     "xiashe233-starbridge:StarBridge": {
-      "hash": "f01c03649de7de83",
+      "hash": "405a097e14a2a22d",
       "category": "glamour",
-      "punchlineZh": "试穿截图做封面，在游戏里安装、汉化和管理 Penumbra 模组。",
-      "descriptionZh": "1.0 正式版。输入 /star 打开星匣，/star help 查看图文教程，/star sync 补登记。需要 Penumbra，请完整保留 StarCore 和 Icons.png，只启用一个星匣版本。首次使用可下载独立离线模型、选择 API 或仅安装。请先自行备份重要文件。",
+      "punchlineZh": "Glamourer 试穿、衣柜筛选、体检修复，在游戏里安装、汉化和管理 Penumbra 模组。",
+      "descriptionZh": "1.1 正式版。输入 /star 打开星匣，/star help 查看图文教程，/star sync 补登记。需要 Penumbra，请完整保留 StarCore 和 Icons.png，只启用一个星匣版本。首次使用可下载独立离线模型、选择 API 或仅安装。请先自行备份重要文件。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-26T02:51:15.590Z"
+      "updatedAt": "2026-12-26T12:59:08.152Z"
     },
     "kindsheepovo-dalamudplugins:AutoRetainer": {
       "hash": "e6b9f35c18515c47",
