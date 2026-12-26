@@ -188,11 +188,60 @@ export default function Header({
   onOpenAppearance,
 }) {
   const [scrolled, setScrolled] = useState(false)
+  const [pill, setPill] = useState({ left: 0, width: 0, ready: false, animate: false })
+  const navRef = useRef(null)
+  const homeTabRef = useRef(null)
+  const pluginsTabRef = useRef(null)
+  const hasMeasuredPillRef = useRef(false)
+  const routeRef = useRef(route)
+  routeRef.current = route
   const et = useEorzeaTime()
 
   useLayoutEffect(() => {
     setScrolled(window.scrollY > 12)
   }, [route])
+
+  // Position the sliding glass pill behind the active route tab
+  useLayoutEffect(() => {
+    if (!showThirdParty) {
+      hasMeasuredPillRef.current = false
+      return undefined
+    }
+    const target = route === 'plugins' ? pluginsTabRef.current : homeTabRef.current
+    if (!target) return undefined
+    setPill({
+      left: target.offsetLeft,
+      width: target.offsetWidth,
+      ready: true,
+      animate: hasMeasuredPillRef.current,
+    })
+    hasMeasuredPillRef.current = true
+    return undefined
+  }, [route, showThirdParty])
+
+  // Keep pill aligned if header responsive padding/width changes
+  useEffect(() => {
+    if (!showThirdParty) return undefined
+    const navEl = navRef.current
+    if (!navEl || typeof ResizeObserver === 'undefined') return undefined
+    let first = true
+    const ro = new ResizeObserver(() => {
+      if (first) {
+        first = false
+        return
+      }
+      const target = routeRef.current === 'plugins' ? pluginsTabRef.current : homeTabRef.current
+      if (!target) return
+      setPill({
+        left: target.offsetLeft,
+        width: target.offsetWidth,
+        ready: true,
+        animate: false,
+      })
+    })
+    ro.observe(navEl)
+    return () => ro.disconnect()
+  }, [showThirdParty])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -256,30 +305,40 @@ export default function Header({
           </a>
 
           {showThirdParty && (
-            <nav aria-label="主站点导航" className="segmented-group nav-route-switcher flex-shrink-0">
+            <nav ref={navRef} aria-label="主站点导航" className="segmented-group nav-route-switcher relative flex-shrink-0">
+              <span
+                className="nav-route-pill"
+                data-animate={pill.animate ? 'true' : 'false'}
+                aria-hidden="true"
+                style={{
+                  width: pill.width,
+                  transform: `translate3d(${pill.left}px, 0, 0)`,
+                  opacity: pill.ready ? 1 : 0,
+                }}
+              />
               <a
+                ref={homeTabRef}
                 href="/"
                 onClick={handleNavClick('home')}
                 data-active={route === 'home'}
                 aria-current={route === 'home' ? 'page' : undefined}
-                className="segmented-item nav-route-item relative px-2.5 sm:px-3 h-7 inline-flex items-center text-[0.8125rem] whitespace-nowrap"
+                className="segmented-item nav-route-item relative z-10 px-2.5 sm:px-3 h-7 inline-flex items-center text-[0.8125rem] whitespace-nowrap"
                 style={{ textDecoration: 'none' }}
               >
-                {route === 'home' && <span className="nav-route-pill" aria-hidden="true" />}
-                <span className="relative z-10">导航</span>
+                导航
               </a>
               <a
+                ref={pluginsTabRef}
                 href="/plugins"
                 onClick={handleNavClick('plugins')}
                 onPointerEnter={onPrefetchPlugins}
                 onFocus={onPrefetchPlugins}
                 data-active={route === 'plugins'}
                 aria-current={route === 'plugins' ? 'page' : undefined}
-                className="segmented-item nav-route-item relative px-2.5 sm:px-3 h-7 inline-flex items-center text-[0.8125rem] whitespace-nowrap"
+                className="segmented-item nav-route-item relative z-10 px-2.5 sm:px-3 h-7 inline-flex items-center text-[0.8125rem] whitespace-nowrap"
                 style={{ textDecoration: 'none' }}
               >
-                {route === 'plugins' && <span className="nav-route-pill" aria-hidden="true" />}
-                <span className="relative z-10">插件库</span>
+                插件库
               </a>
             </nav>
           )}

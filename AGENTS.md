@@ -12,7 +12,7 @@ Routes (client-side History API SPA routing; Cloudflare Pages falls back to `ind
 
 ## Key Directories & Files
 
-- `src/App.jsx` — Root layout, directional SPA route transitions (`/` vs `/plugins` via View Transitions API + `content-visibility: hidden` view caching with `inert` and CSS fallback; keep global view shortcuts like `/` gated by `active`), shared Obsidian Liquid Glass theme/palette/background state, and third-party plugin/tool visibility gating (`useThirdPartyVisibility`).
+- `src/App.jsx` — Root layout, directional foreground-only SPA route transitions (`/` vs `/plugins` over stationary `.ambient-stage` backdrop + `content-visibility: hidden` view caching with `inert`; keep global view shortcuts like `/` gated by `active`), shared Obsidian Liquid Glass theme/palette/background state, and third-party plugin/tool visibility gating (`useThirdPartyVisibility`).
 - `src/index.css` — Obsidian Liquid Glass design system (dark default + light mode + `palette-gold` / `palette-crystal`), native `<dialog>` top-layer animations, accessible `<input type="checkbox" switch>` styling, card containment, copy button status styling.
 - `src/components/`
   - `Header.jsx` — Sticky glass header with brand, conditional `导航` / `插件库` route switcher (shown when third-party visibility is enabled), live ET clock, unified `设置` preferences modal trigger, and feedback menu.

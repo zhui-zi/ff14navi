@@ -1,5 +1,4 @@
 import { useState, useCallback, useEffect, useMemo, useRef, lazy, Suspense } from 'react'
-import { flushSync } from 'react-dom'
 import { useTheme } from './hooks/useTheme'
 import { useBackground } from './hooks/useBackground'
 import { useThirdPartyVisibility } from './hooks/useThirdPartyVisibility'
@@ -76,7 +75,7 @@ export default function App() {
   const [visitedHome, setVisitedHome]         = useState(() => resolveRoute(window.location.pathname) === 'home')
   const [visitedPlugins, setVisitedPlugins]   = useState(() => resolveRoute(window.location.pathname) === 'plugins')
   const [hasSwitchedRoute, setHasSwitchedRoute] = useState(false)
-  const [fallbackAnim, setFallbackAnim]       = useState(null)
+  const [routeTransition, setRouteTransition] = useState(null)
   const [activeTab, setActiveTab]             = useState('all')
   const [customLinks, setCustomLinks]         = useState(loadCustomLinks)
   const [showModal, setShowModal]             = useState(false)
@@ -89,12 +88,16 @@ export default function App() {
   const showThirdPartyRef = useRef(showThirdParty)
   showThirdPartyRef.current = showThirdParty
   const navSeqRef = useRef(0)
-  const activeTransitionRef = useRef(null)
+  const transitionTimerRef = useRef(null)
 
   // Drop cached PluginsPage subtree if third-party visibility is disabled
   useEffect(() => {
     if (!showThirdParty) setVisitedPlugins(false)
   }, [showThirdParty])
+
+  useEffect(() => () => {
+    if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current)
+  }, [])
 
   const preloadPlugins = useCallback(() => {
     loadPluginsPage()
@@ -116,72 +119,56 @@ export default function App() {
   const transitionToRoute = useCallback(async (nextRoute, pushHistory = true) => {
     if (nextRoute === routeRef.current) return
     const navSeq = ++navSeqRef.current
+    const fromRoute = routeRef.current
     const direction = nextRoute === 'plugins' ? 'forward' : 'backward'
 
-    // Ensure lazy chunk & catalog data are ready before starting the view transition snapshot
+    // Ensure lazy chunk & catalog data are ready before starting the directional transition
     if (nextRoute === 'plugins' && showThirdPartyRef.current) {
       await Promise.all([loadPluginsPage(), preloadDalamudPlugins()])
       if (navSeq !== navSeqRef.current || nextRoute === routeRef.current) return
     }
 
-    const resetScrollInstant = () => {
-      try {
-        window.scrollTo({ top: 0, behavior: 'instant' })
-      } catch {
-        document.documentElement.scrollTop = 0
-        document.body.scrollTop = 0
+    const leaveScroll = window.scrollY || 0
+
+    if (pushHistory) {
+      const targetPath = nextRoute === 'plugins' ? '/plugins' : '/'
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState(null, '', targetPath)
       }
     }
 
-    const commit = (useFallbackAnim = false) => {
-      if (pushHistory) {
-        const targetPath = nextRoute === 'plugins' ? '/plugins' : '/'
-        if (window.location.pathname !== targetPath) {
-          window.history.pushState(null, '', targetPath)
-        }
-      }
-      resetScrollInstant()
-      if (nextRoute === 'home') setVisitedHome(true)
-      if (nextRoute === 'plugins' && showThirdPartyRef.current) setVisitedPlugins(true)
-      setHasSwitchedRoute(true)
-      setFallbackAnim(useFallbackAnim ? direction : null)
-      setRoute(nextRoute)
+    try {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    } catch {
+      document.documentElement.scrollTop = 0
+      document.body.scrollTop = 0
+    }
+
+    if (nextRoute === 'home') setVisitedHome(true)
+    if (nextRoute === 'plugins' && showThirdPartyRef.current) setVisitedPlugins(true)
+    setHasSwitchedRoute(true)
+    setRoute(nextRoute)
+
+    if (transitionTimerRef.current) {
+      clearTimeout(transitionTimerRef.current)
+      transitionTimerRef.current = null
     }
 
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-
-    if (document.startViewTransition && !prefersReduced) {
-      document.documentElement.dataset.navDirection = direction
-      let transition
-      try {
-        transition = document.startViewTransition({
-          update: () => flushSync(() => commit(false)),
-          types: [direction],
-        })
-      } catch {
-        // Fallback for browsers with startViewTransition(callback) but without options/types object
-        transition = document.startViewTransition(() => flushSync(() => commit(false)))
-      }
-      activeTransitionRef.current = transition
-      transition.ready.catch(() => {
-        // If the browser skips the view transition, fall back to a directional CSS entrance
-        if (activeTransitionRef.current === transition) {
-          setFallbackAnim(direction)
-        }
-      })
-      transition.finished.finally(() => {
-        if (activeTransitionRef.current === transition) {
-          activeTransitionRef.current = null
-          delete document.documentElement.dataset.navDirection
-        }
-        mainRef.current?.focus({ preventScroll: true })
-      })
-    } else {
-      commit(!prefersReduced)
+    if (prefersReduced) {
+      setRouteTransition(null)
       requestAnimationFrame(() => {
         mainRef.current?.focus({ preventScroll: true })
       })
+      return
     }
+
+    setRouteTransition({ from: fromRoute, to: nextRoute, direction, leaveScroll, seq: navSeq })
+    transitionTimerRef.current = setTimeout(() => {
+      transitionTimerRef.current = null
+      setRouteTransition(prev => (prev?.seq === navSeq ? null : prev))
+      mainRef.current?.focus({ preventScroll: true })
+    }, 430)
   }, [])
 
   useEffect(() => {
@@ -259,6 +246,21 @@ export default function App() {
     navigate('home')
   }, [hasDecided, setShowThirdParty, navigate])
 
+  const getViewState = (viewName) => {
+    if (routeTransition) {
+      if (routeTransition.to === viewName) {
+        return routeTransition.direction === 'forward' ? 'entering-right' : 'entering-left'
+      }
+      if (routeTransition.from === viewName) {
+        return routeTransition.direction === 'forward' ? 'leaving-left' : 'leaving-right'
+      }
+    }
+    return route === viewName ? 'active' : 'inactive'
+  }
+
+  const homeViewState = getViewState('home')
+  const pluginsViewState = getViewState('plugins')
+
   return (
     <div id="top" className="relative min-h-[100dvh] flex flex-col">
       <BackgroundLayer
@@ -285,14 +287,18 @@ export default function App() {
           ref={mainRef}
           tabIndex={-1}
           data-skip-enter={hasSwitchedRoute ? 'true' : undefined}
+          data-transitioning={routeTransition ? 'true' : undefined}
           className="route-stage relative z-0 flex-1 pb-12 outline-none"
         >
           {visitedHome && (
             <div
               className="spa-view"
-              data-active={route === 'home'}
-              data-fallback-anim={route === 'home' && fallbackAnim ? fallbackAnim : undefined}
-              onAnimationEnd={route === 'home' && fallbackAnim ? () => setFallbackAnim(null) : undefined}
+              data-state={homeViewState}
+              style={
+                homeViewState.startsWith('leaving-')
+                  ? { '--leave-scroll': `${routeTransition.leaveScroll}px` }
+                  : undefined
+              }
               aria-hidden={route !== 'home' || undefined}
               inert={route !== 'home' ? '' : undefined}
             >
@@ -326,12 +332,15 @@ export default function App() {
             </div>
           )}
 
-          {(route === 'plugins' || (showThirdParty && visitedPlugins)) && (
+          {(route === 'plugins' || (showThirdParty && visitedPlugins) || routeTransition?.from === 'plugins') && (
             <div
               className="spa-view"
-              data-active={route === 'plugins'}
-              data-fallback-anim={route === 'plugins' && fallbackAnim ? fallbackAnim : undefined}
-              onAnimationEnd={route === 'plugins' && fallbackAnim ? () => setFallbackAnim(null) : undefined}
+              data-state={pluginsViewState}
+              style={
+                pluginsViewState.startsWith('leaving-')
+                  ? { '--leave-scroll': `${routeTransition.leaveScroll}px` }
+                  : undefined
+              }
               aria-hidden={route !== 'plugins' || undefined}
               inert={route !== 'plugins' ? '' : undefined}
             >
