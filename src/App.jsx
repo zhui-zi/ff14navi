@@ -4,7 +4,7 @@ import { useTheme } from './hooks/useTheme'
 import { useBackground } from './hooks/useBackground'
 import { preloadDalamudPlugins } from './hooks/useDalamudPlugins'
 import BackgroundLayer from './components/BackgroundLayer'
-import BackgroundModal from './components/BackgroundModal'
+import AppearanceModal from './components/AppearanceModal'
 import Header from './components/Header'
 import SearchBar from './components/SearchBar'
 import DashboardSection from './components/DashboardSection'
@@ -66,16 +66,16 @@ function loadCatOrder() {
 }
 
 export default function App() {
-  const { pref, effective, cycle, palette, setPalette } = useTheme()
+  const theme = useTheme()
   const bg = useBackground()
-  const [route, setRoute]             = useState(() => resolveRoute(window.location.pathname))
-  const [routeDir, setRouteDir]       = useState(null)
-  const [activeTab, setActiveTab]     = useState('all')
-  const [customLinks, setCustomLinks] = useState(loadCustomLinks)
-  const [showModal, setShowModal]     = useState(false)
-  const [showBgModal, setShowBgModal] = useState(false)
-  const [columnCount, setColumnCount] = useState(loadColumns)
-  const [catOrder, setCatOrder]       = useState(loadCatOrder)
+  const [route, setRoute]                     = useState(() => resolveRoute(window.location.pathname))
+  const [routeDir, setRouteDir]               = useState(null)
+  const [activeTab, setActiveTab]             = useState('all')
+  const [customLinks, setCustomLinks]         = useState(loadCustomLinks)
+  const [showModal, setShowModal]             = useState(false)
+  const [showAppearanceModal, setShowAppearanceModal] = useState(false)
+  const [columnCount, setColumnCount]         = useState(loadColumns)
+  const [catOrder, setCatOrder]               = useState(loadCatOrder)
   const mainRef = useRef(null)
   const routeRef = useRef(route)
   routeRef.current = route
@@ -211,7 +211,7 @@ export default function App() {
         imageUrl={bg.activeImageUrl}
         blur={bg.settings.blur}
         dim={bg.settings.dim}
-        effectiveTheme={effective}
+        effectiveTheme={theme.effective}
       />
 
       <div className="relative z-10 flex-1 flex flex-col">
@@ -219,13 +219,11 @@ export default function App() {
           route={route}
           onNavigate={navigate}
           onPrefetchPlugins={preloadPlugins}
-          themePref={pref}
-          themeEffective={effective}
-          onCycleTheme={cycle}
-          palette={palette}
-          onSetPalette={setPalette}
+          themePref={theme.pref}
+          themeEffective={theme.effective}
+          palette={theme.palette}
           bgMode={bg.settings.mode}
-          onOpenBgModal={() => setShowBgModal(true)}
+          onOpenAppearance={() => setShowAppearanceModal(true)}
         />
 
         <main
@@ -327,9 +325,10 @@ export default function App() {
         onClose={() => setShowModal(false)}
       />
 
-      <BackgroundModal
-        open={showBgModal}
-        onClose={() => setShowBgModal(false)}
+      <AppearanceModal
+        open={showAppearanceModal}
+        onClose={() => setShowAppearanceModal(false)}
+        theme={theme}
         bg={bg}
       />
 

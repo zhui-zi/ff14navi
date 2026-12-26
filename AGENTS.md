@@ -15,7 +15,8 @@ Routes (client-side History API SPA routing; Cloudflare Pages falls back to `ind
 - `src/App.jsx` — Root layout, route switching (`/` vs `/plugins`), shared Obsidian Liquid Glass theme/palette/background state.
 - `src/index.css` — Obsidian Liquid Glass design system (dark default + light mode + `palette-gold` / `palette-crystal`), native `<dialog>` top-layer animations, card containment, copy button status styling.
 - `src/components/`
-  - `Header.jsx` — Sticky glass header with brand, `导航` / `插件库` route switcher, live ET clock, background/palette/theme controls.
+  - `Header.jsx` — Sticky glass header with brand, `导航` / `插件库` route switcher, live ET clock, unified `外观` appearance settings trigger, and feedback menu.
+  - `AppearanceModal.jsx` — Unified appearance settings `<dialog>` consolidating light/dark/system mode, accent palette (`purple` / `gold` / `crystal`), and background/wallpaper configuration.
   - `PluginsPage.jsx`, `PluginDetailModal.jsx`, `RepoSourcesModal.jsx`, `GlassFilterMenu.jsx`, `CopyButton.jsx` — Dalamud plugin catalog UI.
 - `src/data/`
   - `links.js` — Homepage navigation categories and links.

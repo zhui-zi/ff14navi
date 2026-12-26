@@ -1,14 +1,21 @@
 import { useState, useRef, useEffect } from 'react'
+import { THEME_PALETTES } from '../hooks/useTheme'
 import { useEorzeaTime } from './EorzeaDock'
 
 const GITHUB_URL = 'https://github.com/zhui-zi/ff14navi/issues'
 const EMAIL = 'zhuizi@hotmail.com'
 
-const SWATCHES = [
-  { key: 'purple',  color: '#B79CFF', label: '幻夜紫' },
-  { key: 'gold',    color: '#F4C161', label: '耀金' },
-  { key: 'crystal', color: '#7BE7FF', label: '水晶蓝' },
-]
+const THEME_LABELS = {
+  auto: '跟随系统',
+  light: '浅色模式',
+  dark: '深色模式',
+}
+
+const BG_LABELS = {
+  default: '默认流光',
+  bing: 'Bing 每日壁纸',
+  custom: '自定义背景',
+}
 
 function useDismiss(ref, open, onClose) {
   useEffect(() => {
@@ -51,111 +58,59 @@ function DropdownMenu({ open, children }) {
   )
 }
 
-function PaletteSwitcher({ palette, setPalette }) {
-  const [open, setOpen] = useState(false)
-  const ref = useRef(null)
-  const current = SWATCHES.find(s => s.key === palette) ?? SWATCHES[0]
-
-  useDismiss(ref, open, () => setOpen(false))
-
-  return (
-    <div ref={ref} className="relative">
-      <button
-        type="button"
-        className="glass-icon-btn"
-        onClick={() => setOpen(v => !v)}
-        title={`主题色：${current.label}`}
-        aria-label={`切换主题色，当前为${current.label}`}
-        aria-expanded={open}
-      >
-        <span
-          style={{
-            width: 11,
-            height: 11,
-            borderRadius: '9999px',
-            background: current.color,
-            boxShadow: `0 0 10px ${current.color}99`,
-          }}
-        />
-      </button>
-
-      <DropdownMenu open={open}>
-        <div className="px-2 py-1 text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-          主题色
-        </div>
-        <div className="flex flex-col gap-0.5 mt-1">
-          {SWATCHES.map(s => {
-            const active = palette === s.key
-            return (
-              <button
-                key={s.key}
-                type="button"
-                onClick={() => { setPalette(s.key); setOpen(false) }}
-                className="flex items-center gap-2.5 w-full px-2.5 py-1.5 rounded-xl text-left text-[0.8125rem] font-medium"
-                style={{
-                  background: active ? 'var(--glass-control-active)' : 'transparent',
-                  color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                  transition: 'background-color 0.15s var(--ease-out), color 0.15s var(--ease-out)',
-                }}
-              >
-                <span
-                  className="flex-shrink-0 rounded-full"
-                  style={{
-                    width: 10,
-                    height: 10,
-                    background: s.color,
-                    boxShadow: active ? `0 0 8px ${s.color}` : 'none',
-                  }}
-                />
-                <span className="flex-1">{s.label}</span>
-                {active && (
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                )}
-              </button>
-            )
-          })}
-        </div>
-      </DropdownMenu>
-    </div>
-  )
-}
-
-function ThemeToggle({ pref, cycle }) {
-  const META = {
-    auto:  { label: '跟随系统', short: '自动' },
-    light: { label: '浅色模式', short: '浅色' },
-    dark:  { label: '深色模式', short: '深色' },
-  }
-  const current = META[pref] ?? META.auto
+function AppearanceButton({ themePref, themeEffective, palette, bgMode, onClick }) {
+  const currentSwatch = THEME_PALETTES.find(s => s.key === palette) ?? THEME_PALETTES[0]
+  const dotColor = themeEffective === 'light' ? currentSwatch.lightColor : currentSwatch.color
+  const themeLabel = THEME_LABELS[themePref] ?? THEME_LABELS.auto
+  const bgLabel = BG_LABELS[bgMode] ?? BG_LABELS.default
 
   return (
     <button
       type="button"
-      onClick={cycle}
-      className="glass-pill w-9 h-9 sm:w-auto sm:px-3 rounded-full inline-flex items-center justify-center gap-1.5 text-[0.8125rem] font-medium select-none"
-      title={`${current.label}（点击切换）`}
-      aria-label={`${current.label}，点击切换`}
+      onClick={onClick}
+      className="glass-pill relative w-9 h-9 sm:w-auto sm:px-3 rounded-full inline-flex items-center justify-center gap-2 text-[0.8125rem] font-medium select-none"
+      title={`外观设置：${themeLabel} · ${currentSwatch.label} · ${bgLabel}`}
+      aria-label={`外观设置，当前为${themeLabel}、${currentSwatch.label}、${bgLabel}`}
     >
-      <span key={pref} className="icon-spring-in">
-        {pref === 'light' ? (
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-          </svg>
-        ) : pref === 'dark' ? (
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-          </svg>
-        ) : (
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="2" y="3" width="20" height="14" rx="2" />
-            <path d="M8 21h8M12 17v4" />
-          </svg>
-        )}
-      </span>
-      <span className="hidden sm:inline">{current.short}</span>
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className="flex-shrink-0"
+      >
+        <circle cx="13.5" cy="6.5" r="0.75" fill="currentColor" stroke="none" />
+        <circle cx="17.5" cy="10.5" r="0.75" fill="currentColor" stroke="none" />
+        <circle cx="8.5" cy="7.5" r="0.75" fill="currentColor" stroke="none" />
+        <circle cx="6.5" cy="12.5" r="0.75" fill="currentColor" stroke="none" />
+        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2Z" />
+      </svg>
+      <span className="hidden sm:inline">外观</span>
+      <span
+        className="hidden sm:inline-block rounded-full flex-shrink-0"
+        style={{
+          width: 8,
+          height: 8,
+          background: dotColor,
+          boxShadow: `0 0 8px ${dotColor}99`,
+        }}
+        aria-hidden="true"
+      />
+      <span
+        className="sm:hidden absolute right-1.5 bottom-1.5 rounded-full"
+        style={{
+          width: 7,
+          height: 7,
+          background: dotColor,
+          boxShadow: '0 0 0 1.5px var(--glass-panel-solid)',
+        }}
+        aria-hidden="true"
+      />
     </button>
   )
 }
@@ -222,11 +177,10 @@ export default function Header({
   onNavigate,
   onPrefetchPlugins,
   themePref = 'auto',
-  onCycleTheme,
+  themeEffective = 'dark',
   palette = 'purple',
-  onSetPalette,
   bgMode = 'default',
-  onOpenBgModal,
+  onOpenAppearance,
 }) {
   const [scrolled, setScrolled] = useState(false)
   const et = useEorzeaTime()
@@ -318,7 +272,7 @@ export default function Header({
           </nav>
         </div>
 
-        {/* Right: Live ET pill + Frosted Glass Utility Controls */}
+        {/* Right: Live ET pill + Unified Appearance & Feedback Controls */}
         <div className="flex items-center gap-2 flex-shrink-0">
           <div
             className="glass-inset h-9 px-3 rounded-full hidden sm:inline-flex items-center gap-2 select-none"
@@ -341,24 +295,15 @@ export default function Header({
             style={{ background: 'var(--glass-border-strong)' }}
             aria-hidden="true"
           />
-          {onOpenBgModal && (
-            <button
-              type="button"
-              onClick={onOpenBgModal}
-              className="glass-icon-btn"
-              title="背景与壁纸设置"
-              aria-label="背景与壁纸设置"
-              style={bgMode !== 'default' ? { borderColor: 'var(--accent-border)', color: 'var(--accent-strong)' } : undefined}
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="3" />
-                <circle cx="9" cy="9" r="1.5" />
-                <path d="m21 15-5-5L5 21" />
-              </svg>
-            </button>
+          {onOpenAppearance && (
+            <AppearanceButton
+              themePref={themePref}
+              themeEffective={themeEffective}
+              palette={palette}
+              bgMode={bgMode}
+              onClick={onOpenAppearance}
+            />
           )}
-          {onSetPalette && <PaletteSwitcher palette={palette} setPalette={onSetPalette} />}
-          <ThemeToggle pref={themePref} cycle={onCycleTheme} />
           <FeedbackButton />
         </div>
       </div>

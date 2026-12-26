@@ -1977,6 +1977,12 @@ html:active-view-transition-type(backward)::view-transition-new(page-content) {
   color: var(--text-primary);
 }
 
+dialog.glass-dialog.appearance-dialog {
+  width: min(calc(100% - 1.5rem), 32rem);
+  max-height: min(88dvh, 48rem);
+  overflow-y: auto;
+}
+
 dialog.glass-dialog.plugin-detail-dialog {
   width: min(calc(100% - 2rem), 40rem);
   max-height: min(88dvh, 52rem);

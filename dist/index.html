@@ -2,14 +2,20 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
     <script>
       (function(){
-        var p=localStorage.getItem('ff14navi-theme');
-        var dark=p==='dark'||(p!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.classList.add(dark?'dark':'light');
-        var pal=localStorage.getItem('ff14navi-palette');
-        if(pal==='gold')document.documentElement.classList.add('palette-gold');
-        if(pal==='crystal')document.documentElement.classList.add('palette-crystal');
+        try{
+          var p=localStorage.getItem('ff14navi-theme');
+          var scheme=p==='light'||p==='dark'?p:'light dark';
+          var m=document.querySelector('meta[name="color-scheme"]');
+          if(m)m.content=scheme;
+          var dark=p==='dark'||(p!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.add(dark?'dark':'light');
+          var pal=localStorage.getItem('ff14navi-palette');
+          if(pal==='gold')document.documentElement.classList.add('palette-gold');
+          if(pal==='crystal')document.documentElement.classList.add('palette-crystal');
+        }catch(e){}
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -19,8 +25,8 @@
     <link rel="preconnect" href="https://fonts.loli.net" />
     <link rel="preconnect" href="https://gstatic.loli.net" crossorigin />
     <link href="https://fonts.loli.net/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/assets/index-CwLh3fxb.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Cm2vX3Pm.css">
+    <script type="module" crossorigin src="/assets/index-0EA5wtOG.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BgUfhJfp.css">
   </head>
   <body>
     <div id="root"></div>
