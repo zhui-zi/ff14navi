@@ -5,10 +5,11 @@
 //   url    — 目标地址（必填）
 //   style  — 芯片颜色 key，对应 CSS chip-* 类：
 //            basic/blue/green/red/pink/orange/teal/violet/yellow/brown/wheat/grey/olive/navy/purple
-//   icon   — 图标 key（可选）：
-//            品牌 SVG：qq / youtube / twitter / reddit
-//            Emoji：见 LinkChip.jsx 的 EMOJI 映射表
-//            省略则渲染纯文字芯片
+//   icon       — 图标 key（可选）：
+//                品牌 SVG：qq / youtube / twitter / reddit
+//                Emoji：见 LinkChip.jsx 的 EMOJI 映射表
+//                省略则渲染纯文字芯片
+//   thirdParty — 是否属于第三方插件/科技/Mod 相关链接（可选，默认 false；开启开关后才显示）
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const tabs = [
@@ -78,7 +79,7 @@ export const categories = [
     name: '玩家交流',
     links: [
       { name: 'NGA艾欧泽亚',              style: 'basic',  url: 'https://bbs.nga.cn/thread.php?fid=-362960' },
-      { name: 'NGA幻想科技',              style: 'basic',  url: 'https://bbs.nga.cn/thread.php?stid=20425950' },
+      { name: 'NGA幻想科技',              style: 'basic',  url: 'https://bbs.nga.cn/thread.php?stid=20425950', thirdParty: true },
       { name: '百度FF14贴吧',             style: 'basic',  url: 'https://tieba.baidu.com/f?kw=ff14&ie=utf-8&tp=0' },
       { name: '石之家',                   style: 'yellow', url: 'https://ff14risingstones.web.sdo.com/pc/index.html#/post' },
       { name: 'Reddit/FFXIV',   icon: 'reddit', style: 'orange', url: 'https://www.reddit.com/r/ffxiv/' },
@@ -111,10 +112,10 @@ export const categories = [
       { name: '豆芽站-副本文字攻略',  style: 'green',  url: 'https://ff14.org/duty/' },
       { name: 'CN FFLogs',           style: 'basic',  url: 'https://cn.fflogs.com/' },
       { name: '警察网',              style: 'basic',  url: 'https://xivanalysis.com/' },
-      { name: 'TigerACT',            icon: 'bolt',   style: 'teal',   url: 'https://github.com/zhui-zi/TigerACT' },
-      { name: '呆萌ACT',             style: 'basic',  url: 'https://act.diemoe.net/' },
-      { name: '咖啡ACT',             style: 'basic',  url: 'https://www.ffcafe.cn/act/' },
-      { name: 'ACT日志解析',         style: 'orange', url: 'https://parser.ffxiv.cyou/' },
+      { name: 'TigerACT',            icon: 'bolt',   style: 'teal',   url: 'https://github.com/zhui-zi/TigerACT', thirdParty: true },
+      { name: '呆萌ACT',             style: 'basic',  url: 'https://act.diemoe.net/', thirdParty: true },
+      { name: '咖啡ACT',             style: 'basic',  url: 'https://www.ffcafe.cn/act/', thirdParty: true },
+      { name: 'ACT日志解析',         style: 'orange', url: 'https://parser.ffxiv.cyou/', thirdParty: true },
       { name: '导随记录',            style: 'basic',  url: 'https://dlog.luyulight.cn/' },
       { name: '招募查询',            style: 'basic',  url: 'https://xivpf.ff14.xin/' },
       { name: 'NGA幻想书库',         style: 'wheat',  url: 'https://bbs.nga.cn/thread.php?fid=698' },
@@ -126,9 +127,9 @@ export const categories = [
     name: '战斗综合',
     links: [
       { name: 'Faloop!国际服狩猎工具',    style: 'basic',  url: 'https://faloop.app/' },
-      { name: 'OtterBot狩猎时钟',  icon: 'clock', style: 'green', url: 'https://xn--v9x.net/hunt/sonar/' },
+      { name: 'OtterBot狩猎时钟',  icon: 'clock', style: 'green', url: 'https://xn--v9x.net/hunt/sonar/', thirdParty: true },
       { name: '常见野外大型怪物&Fate解明', style: 'blue',   url: 'https://ffxiv.annangela.cn/introduction.html' },
-      { name: 'ACT狩猎平台银山雀儿', icon: 'bird', style: 'teal',  url: 'https://bbs.nga.cn/read.php?tid=31936161' },
+      { name: 'ACT狩猎平台银山雀儿', icon: 'bird', style: 'teal',  url: 'https://bbs.nga.cn/read.php?tid=31936161', thirdParty: true },
       { name: 'PVP入门指南',              style: 'basic',  url: 'https://bbs.nga.cn/read.php?tid=15134226' },
       { name: '青魔法师技能学习攻略',     style: 'basic',  url: 'https://thewakingsands.github.io/blue-mage/' },
       { name: '死灵术士心得攻略',         style: 'basic',  url: 'https://bbs.nga.cn/read.php?tid=22630278' },
@@ -216,10 +217,10 @@ export const categories = [
       { name: '艾欧泽亚地理频道',     icon: 'mountain', style: 'basic', url: 'https://weibo.com/ffxivnge' },
       { name: '外观装备检索 FFXIV Collection', style: 'basic', url: 'https://www.ffxivcollection.com/' },
       { name: '兵装图鉴',             style: 'basic', url: 'https://bbs.nga.cn/read.php?tid=20459393' },
-      { name: 'TexTools',             style: 'basic', url: 'https://www.ffxiv-textools.net/' },
-      { name: '摄影工具 Anamnesis',   style: 'blue',  url: 'https://github.com/imchillin/Anamnesis' },
-      { name: 'XIV Mod Archive',      icon: 'mod',    style: 'basic', url: 'https://www.xivmodarchive.com/' },
-      { name: 'Heliosphere',                          style: 'basic', url: 'https://heliosphere.app/' },
+      { name: 'TexTools',             style: 'basic', url: 'https://www.ffxiv-textools.net/', thirdParty: true },
+      { name: '摄影工具 Anamnesis',   style: 'blue',  url: 'https://github.com/imchillin/Anamnesis', thirdParty: true },
+      { name: 'XIV Mod Archive',      icon: 'mod',    style: 'basic', url: 'https://www.xivmodarchive.com/', thirdParty: true },
+      { name: 'Heliosphere',                          style: 'basic', url: 'https://heliosphere.app/', thirdParty: true },
     ],
   },
   {
@@ -233,13 +234,23 @@ export const categories = [
       { name: '探索笔记时钟',         style: 'basic', url: 'https://annangela.github.io/FFXIVSightseeingGuide/#/' },
       { name: '光之演奏家',           style: 'basic', url: 'https://fffff.games/' },
       { name: '网页战术板',           style: 'basic', url: 'https://plan.xivstrat.cn/' },
-      { name: 'XIVLauncher',          icon: 'star',   style: 'blue',  url: 'https://ottercorp.github.io/' },
-      { name: '獭窝',                 icon: 'otter',  style: 'brown', url: 'http://xn--v9x.net/' },
-      { name: '零的库链',             style: 'navy',  url: 'https://wiki.ask0.cc/' },
-      { name: 'PostNamazu',           style: 'basic', url: 'https://github.com/Natsukage/PostNamazu' },
-      { name: '獭爹の工具箱',         icon: 'otter',  style: 'basic', url: 'https://file.bluefissure.com/FFXIV/' },
-      { name: '塔塔露国际服翻译插件', style: 'basic', url: 'https://bbs.nga.cn/read.php?tid=30399830&rand=953' },
-      { name: '宝宝椅',               style: 'basic', url: 'https://www.123865.com/s/1xRXjv-n9qBH' },
+      { name: 'XIVLauncher',          icon: 'star',   style: 'blue',  url: 'https://ottercorp.github.io/', thirdParty: true },
+      { name: '獭窝',                 icon: 'otter',  style: 'brown', url: 'http://xn--v9x.net/', thirdParty: true },
+      { name: '零的库链',             style: 'navy',  url: 'https://wiki.ask0.cc/', thirdParty: true },
+      { name: 'PostNamazu',           style: 'basic', url: 'https://github.com/Natsukage/PostNamazu', thirdParty: true },
+      { name: '獭爹の工具箱',         icon: 'otter',  style: 'basic', url: 'https://file.bluefissure.com/FFXIV/', thirdParty: true },
+      { name: '塔塔露国际服翻译插件', style: 'basic', url: 'https://bbs.nga.cn/read.php?tid=30399830&rand=953', thirdParty: true },
+      { name: '宝宝椅',               style: 'basic', url: 'https://www.123865.com/s/1xRXjv-n9qBH', thirdParty: true },
     ],
   },
 ]
+
+export function getVisibleCategories(showThirdParty) {
+  if (showThirdParty) return categories
+  return categories
+    .map(cat => ({
+      ...cat,
+      links: cat.links.filter(link => !link.thirdParty),
+    }))
+    .filter(cat => cat.links.length > 0)
+}

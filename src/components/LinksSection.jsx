@@ -1,5 +1,5 @@
 import { useMemo, useState, useCallback, useEffect } from 'react'
-import { categories } from '../data/links'
+import { getVisibleCategories } from '../data/links'
 import LinkChip from './LinkChip'
 
 function useResponsiveColumns(requested) {
@@ -257,11 +257,13 @@ export default function LinksSection({
   setCatOrder,
   isSorting,
   linkSort,
+  showThirdParty = false,
 }) {
   const visibleCats = useMemo(() => {
+    const baseCats = getVisibleCategories(showThirdParty)
     const cats = activeTab !== 'all'
-      ? categories.filter(c => c.tab === activeTab)
-      : categories
+      ? baseCats.filter(c => c.tab === activeTab)
+      : baseCats
     return [...cats].sort((a, b) => {
       const ai = catOrder.indexOf(a.id)
       const bi = catOrder.indexOf(b.id)
@@ -270,7 +272,7 @@ export default function LinksSection({
       if (bi === -1) return -1
       return ai - bi
     })
-  }, [activeTab, catOrder])
+  }, [activeTab, catOrder, showThirdParty])
 
   const handleMove = useCallback((catId, dir) => {
     const idx = visibleCats.findIndex(c => c.id === catId)

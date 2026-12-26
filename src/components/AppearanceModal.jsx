@@ -48,6 +48,8 @@ export default function AppearanceModal({
   onClose,
   theme,
   bg,
+  showThirdParty = false,
+  onSetShowThirdParty,
 }) {
   const { pref, effective, sysDark, setPref, palette, setPalette } = theme
   const {
@@ -76,6 +78,15 @@ export default function AppearanceModal({
   const blurId = useId()
   const dimId = useId()
   const urlId = useId()
+  const thirdPartySwitchId = useId()
+  const thirdPartyDescId = useId()
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && !('switch' in HTMLInputElement.prototype)) {
+      import('input-switch-polyfill/input-switch-polyfill.css')
+      import('input-switch-polyfill')
+    }
+  }, [])
 
   const requestClose = useCallback(() => {
     const dialog = dialogRef.current
@@ -186,14 +197,14 @@ export default function AppearanceModal({
         {/* Header */}
         <div className="flex items-center justify-between gap-3 mb-4">
           <h2 id={titleId} className="text-[1.125rem] font-bold m-0" style={{ color: 'var(--text-primary)' }}>
-            外观设置
+            偏好设置
           </h2>
           <button
             type="button"
             autoFocus
             onClick={requestClose}
             className="glass-icon-btn w-8 h-8"
-            aria-label="关闭外观设置"
+            aria-label="关闭偏好设置"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
               <path d="M18 6 6 18M6 6l12 12" />
@@ -285,7 +296,48 @@ export default function AppearanceModal({
           </div>
         </div>
 
-        {/* Section 3: Background & Wallpaper */}
+        {/* Section 3: Feature Visibility */}
+        {typeof onSetShowThirdParty === 'function' && (
+          <div className="mb-4 pt-4" style={{ borderTop: '1px solid var(--glass-border)' }}>
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <span className="text-[0.8125rem] font-semibold" style={{ color: 'var(--text-primary)' }}>
+                功能显示
+              </span>
+              <span className="text-[0.75rem]" style={{ color: 'var(--text-muted)' }}>
+                {showThirdParty ? '已开启' : '默认隐藏'}
+              </span>
+            </div>
+            <div className="glass-inset rounded-2xl px-3.5 py-3 flex items-center justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <label
+                  htmlFor={thirdPartySwitchId}
+                  className="block text-[0.875rem] font-medium cursor-pointer select-none"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  显示第三方插件与工具
+                </label>
+                <p
+                  id={thirdPartyDescId}
+                  className="text-[0.75rem] mt-0.5 mb-0 leading-relaxed"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  包含 Dalamud 插件库入口，以及卫月、ACT、Mod 等相关导航网址
+                </p>
+              </div>
+              <input
+                id={thirdPartySwitchId}
+                type="checkbox"
+                checked={showThirdParty}
+                aria-describedby={thirdPartyDescId}
+                onChange={e => onSetShowThirdParty(e.target.checked)}
+                {...{ switch: '' }}
+                className="glass-switch"
+              />
+            </div>
+          </div>
+        )}
+
+        {/* Section 4: Background & Wallpaper */}
         <div className="pt-4" style={{ borderTop: '1px solid var(--glass-border)' }}>
           <div className="flex items-center justify-between gap-2 mb-2">
             <span className="text-[0.8125rem] font-semibold" style={{ color: 'var(--text-primary)' }}>

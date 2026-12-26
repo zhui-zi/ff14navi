@@ -12,14 +12,18 @@ Routes (client-side History API SPA routing; Cloudflare Pages falls back to `ind
 
 ## Key Directories & Files
 
-- `src/App.jsx` — Root layout, route switching (`/` vs `/plugins`), shared Obsidian Liquid Glass theme/palette/background state.
-- `src/index.css` — Obsidian Liquid Glass design system (dark default + light mode + `palette-gold` / `palette-crystal`), native `<dialog>` top-layer animations, card containment, copy button status styling.
+- `src/App.jsx` — Root layout, route switching (`/` vs `/plugins`), shared Obsidian Liquid Glass theme/palette/background state, and third-party plugin/tool visibility gating (`useThirdPartyVisibility`).
+- `src/index.css` — Obsidian Liquid Glass design system (dark default + light mode + `palette-gold` / `palette-crystal`), native `<dialog>` top-layer animations, accessible `<input type="checkbox" switch>` styling, card containment, copy button status styling.
 - `src/components/`
-  - `Header.jsx` — Sticky glass header with brand, `导航` / `插件库` route switcher, live ET clock, unified `外观` appearance settings trigger, and feedback menu.
-  - `AppearanceModal.jsx` — Unified appearance settings `<dialog>` consolidating light/dark/system mode, accent palette (`purple` / `gold` / `crystal`), and background/wallpaper configuration.
+  - `Header.jsx` — Sticky glass header with brand, conditional `导航` / `插件库` route switcher (shown when third-party visibility is enabled), live ET clock, unified `设置` preferences modal trigger, and feedback menu.
+  - `AppearanceModal.jsx` — Unified preferences `<dialog>` consolidating light/dark/system mode, accent palette (`purple` / `gold` / `crystal`), third-party plugin/tool visibility switch, and background/wallpaper configuration.
+  - `ThirdPartyPromptModal.jsx` — First-visit `<dialog>` prompting the user to keep third-party plugins/tools hidden (default) or enable them.
+  - `PluginsGate.jsx` — Gate view displayed on `/plugins` when third-party visibility is disabled, allowing one-click enablement or returning to `/`.
   - `PluginsPage.jsx`, `PluginDetailModal.jsx`, `RepoSourcesModal.jsx`, `GlassFilterMenu.jsx`, `CopyButton.jsx` — Dalamud plugin catalog UI.
+- `src/hooks/`
+  - `useThirdPartyVisibility.js` — Persists `ff14navi-show-third-party` in `localStorage` (default hidden, tracks first-visit decision, syncs across tabs).
 - `src/data/`
-  - `links.js` — Homepage navigation categories and links.
+  - `links.js` — Homepage navigation categories and links (`thirdParty: true` flags third-party plugin/ACT/Dalamud/Mod links filtered by `getVisibleCategories`).
   - `cnEvents.json` — CN patch notes and active events (validated by `scripts/validate-cn-events.mjs`).
   - `goldTrial.js` — Golden Trial schedule (updated by `.github/workflows/update-gold-trial.yml`).
   - `dalamudRepos.json` — Configurable list of Dalamud third-party repository JSON URLs.

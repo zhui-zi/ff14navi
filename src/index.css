@@ -1983,6 +1983,34 @@ dialog.glass-dialog.appearance-dialog {
   overflow-y: auto;
 }
 
+dialog.glass-dialog.prompt-dialog {
+  width: min(calc(100% - 1.5rem), 28rem);
+}
+
+/* Accessible native HTML switch control (+ input-switch-polyfill harmony) */
+input[type="checkbox"][switch].glass-switch {
+  accent-color: var(--accent);
+  font-size: 1.375rem;
+  margin: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+input[type="checkbox"][switch].glass-switch:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+@media (forced-colors: none) {
+  input[type="checkbox"][switch].glass-switch.switch {
+    top: 0;
+    --switch-accent: var(--accent) !important;
+    --switch-background: rgba(255, 255, 255, 0.24);
+    --switch-thumb: #ffffff;
+  }
+  :root.light input[type="checkbox"][switch].glass-switch.switch {
+    --switch-background: rgba(15, 23, 42, 0.24);
+  }
+}
+
 dialog.glass-dialog.plugin-detail-dialog {
   width: min(calc(100% - 2rem), 40rem);
   max-height: min(88dvh, 52rem);

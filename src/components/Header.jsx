@@ -58,7 +58,7 @@ function DropdownMenu({ open, children }) {
   )
 }
 
-function AppearanceButton({ themePref, themeEffective, palette, bgMode, onClick }) {
+function SettingsButton({ themePref, themeEffective, palette, bgMode, onClick }) {
   const currentSwatch = THEME_PALETTES.find(s => s.key === palette) ?? THEME_PALETTES[0]
   const dotColor = themeEffective === 'light' ? currentSwatch.lightColor : currentSwatch.color
   const themeLabel = THEME_LABELS[themePref] ?? THEME_LABELS.auto
@@ -69,8 +69,8 @@ function AppearanceButton({ themePref, themeEffective, palette, bgMode, onClick 
       type="button"
       onClick={onClick}
       className="glass-pill relative w-9 h-9 sm:w-auto sm:px-3 rounded-full inline-flex items-center justify-center gap-2 text-[0.8125rem] font-medium select-none"
-      title={`外观设置：${themeLabel} · ${currentSwatch.label} · ${bgLabel}`}
-      aria-label={`外观设置，当前为${themeLabel}、${currentSwatch.label}、${bgLabel}`}
+      title={`偏好设置：${themeLabel} · ${currentSwatch.label} · ${bgLabel}`}
+      aria-label={`偏好设置，当前为${themeLabel}、${currentSwatch.label}、${bgLabel}`}
     >
       <svg
         width="15"
@@ -84,13 +84,17 @@ function AppearanceButton({ themePref, themeEffective, palette, bgMode, onClick 
         aria-hidden="true"
         className="flex-shrink-0"
       >
-        <circle cx="13.5" cy="6.5" r="0.75" fill="currentColor" stroke="none" />
-        <circle cx="17.5" cy="10.5" r="0.75" fill="currentColor" stroke="none" />
-        <circle cx="8.5" cy="7.5" r="0.75" fill="currentColor" stroke="none" />
-        <circle cx="6.5" cy="12.5" r="0.75" fill="currentColor" stroke="none" />
-        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2Z" />
+        <line x1="21" y1="4" x2="14" y2="4" />
+        <line x1="10" y1="4" x2="3" y2="4" />
+        <line x1="21" y1="12" x2="12" y2="12" />
+        <line x1="8" y1="12" x2="3" y2="12" />
+        <line x1="21" y1="20" x2="16" y2="20" />
+        <line x1="12" y1="20" x2="3" y2="20" />
+        <line x1="14" y1="2" x2="14" y2="6" />
+        <line x1="8" y1="10" x2="8" y2="14" />
+        <line x1="16" y1="18" x2="16" y2="22" />
       </svg>
-      <span className="hidden sm:inline">外观</span>
+      <span className="hidden sm:inline">设置</span>
       <span
         className="hidden sm:inline-block rounded-full flex-shrink-0"
         style={{
@@ -176,6 +180,7 @@ export default function Header({
   route = 'home',
   onNavigate,
   onPrefetchPlugins,
+  showThirdParty = false,
   themePref = 'auto',
   themeEffective = 'dark',
   palette = 'purple',
@@ -246,30 +251,32 @@ export default function Header({
             </div>
           </a>
 
-          <nav aria-label="主站点导航" className="segmented-group flex-shrink-0">
-            <a
-              href="/"
-              onClick={handleNavClick('home')}
-              data-active={route === 'home'}
-              aria-current={route === 'home' ? 'page' : undefined}
-              className="segmented-item px-2.5 sm:px-3 h-7 inline-flex items-center text-[0.8125rem] whitespace-nowrap"
-              style={{ textDecoration: 'none' }}
-            >
-              导航
-            </a>
-            <a
-              href="/plugins"
-              onClick={handleNavClick('plugins')}
-              onPointerEnter={onPrefetchPlugins}
-              onFocus={onPrefetchPlugins}
-              data-active={route === 'plugins'}
-              aria-current={route === 'plugins' ? 'page' : undefined}
-              className="segmented-item px-2.5 sm:px-3 h-7 inline-flex items-center text-[0.8125rem] whitespace-nowrap"
-              style={{ textDecoration: 'none' }}
-            >
-              插件库
-            </a>
-          </nav>
+          {showThirdParty && (
+            <nav aria-label="主站点导航" className="segmented-group flex-shrink-0">
+              <a
+                href="/"
+                onClick={handleNavClick('home')}
+                data-active={route === 'home'}
+                aria-current={route === 'home' ? 'page' : undefined}
+                className="segmented-item px-2.5 sm:px-3 h-7 inline-flex items-center text-[0.8125rem] whitespace-nowrap"
+                style={{ textDecoration: 'none' }}
+              >
+                导航
+              </a>
+              <a
+                href="/plugins"
+                onClick={handleNavClick('plugins')}
+                onPointerEnter={onPrefetchPlugins}
+                onFocus={onPrefetchPlugins}
+                data-active={route === 'plugins'}
+                aria-current={route === 'plugins' ? 'page' : undefined}
+                className="segmented-item px-2.5 sm:px-3 h-7 inline-flex items-center text-[0.8125rem] whitespace-nowrap"
+                style={{ textDecoration: 'none' }}
+              >
+                插件库
+              </a>
+            </nav>
+          )}
         </div>
 
         {/* Right: Live ET pill + Unified Appearance & Feedback Controls */}
@@ -296,7 +303,7 @@ export default function Header({
             aria-hidden="true"
           />
           {onOpenAppearance && (
-            <AppearanceButton
+            <SettingsButton
               themePref={themePref}
               themeEffective={themeEffective}
               palette={palette}

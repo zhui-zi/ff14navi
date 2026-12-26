@@ -5,6 +5,7 @@ FFXIV CN tool navigation hub and Dalamud third-party plugin showcase hosted at [
 ## Features
 
 - **FFXIV Navigation Hub (`/`)**: Quick multi-engine search, CN patch & activity dashboard, Frontline rotation schedule, Eorzea Time HUD, Daily Fortune, and customizable link grid with Obsidian Liquid Glass themes (Dark/Light, 3 accent palettes, custom wallpapers).
+- **Optional Third-Party Plugin & Tool Visibility**: Hidden by default; first-visit visitors are prompted to choose whether to show third-party plugin/tool links (Dalamud/XIVLauncher, ACT, Mod sites) and the `/plugins` navigation entry, with a persistent toggle available anytime in the header **设置** dialog.
 - **Dalamud Third-Party Plugin Showcase (`/plugins`)**:
   - Aggregates multiple third-party Dalamud repository JSON feeds configured in `src/data/dalamudRepos.json`.
   - Full-text search (name, internal name, author, Chinese/English descriptions, tags, repository), category tabs, repository & Dalamud API level filters, sorting, and Chinese/original language toggle.

@@ -2,9 +2,12 @@ import { useState, useCallback, useEffect, useMemo, useRef, lazy, Suspense } fro
 import { flushSync } from 'react-dom'
 import { useTheme } from './hooks/useTheme'
 import { useBackground } from './hooks/useBackground'
+import { useThirdPartyVisibility } from './hooks/useThirdPartyVisibility'
 import { preloadDalamudPlugins } from './hooks/useDalamudPlugins'
 import BackgroundLayer from './components/BackgroundLayer'
 import AppearanceModal from './components/AppearanceModal'
+import ThirdPartyPromptModal from './components/ThirdPartyPromptModal'
+import PluginsGate from './components/PluginsGate'
 import Header from './components/Header'
 import SearchBar from './components/SearchBar'
 import DashboardSection from './components/DashboardSection'
@@ -12,7 +15,7 @@ import TabNav from './components/TabNav'
 import LinksSection from './components/LinksSection'
 import AddLinkModal from './components/AddLinkModal'
 import EorzeaDock from './components/EorzeaDock'
-import { tabs, categories } from './data/links'
+import { tabs, categories, getVisibleCategories } from './data/links'
 
 const loadPluginsPage = () => import('./components/PluginsPage')
 const PluginsPage = lazy(loadPluginsPage)
@@ -68,6 +71,7 @@ function loadCatOrder() {
 export default function App() {
   const theme = useTheme()
   const bg = useBackground()
+  const { showThirdParty, hasDecided, setShowThirdParty } = useThirdPartyVisibility()
   const [route, setRoute]                     = useState(() => resolveRoute(window.location.pathname))
   const [routeDir, setRouteDir]               = useState(null)
   const [activeTab, setActiveTab]             = useState('all')
@@ -79,15 +83,17 @@ export default function App() {
   const mainRef = useRef(null)
   const routeRef = useRef(route)
   routeRef.current = route
+  const showThirdPartyRef = useRef(showThirdParty)
+  showThirdPartyRef.current = showThirdParty
 
   const preloadPlugins = useCallback(() => {
     loadPluginsPage()
     preloadDalamudPlugins()
   }, [])
 
-  // Preload /plugins chunk and data during idle time so route transitions never flash a loader
+  // Preload /plugins chunk and data during idle time only when third-party plugins are enabled
   useEffect(() => {
-    if (route === 'plugins') return undefined
+    if (!showThirdParty || route === 'plugins') return undefined
     const id = window.requestIdleCallback
       ? window.requestIdleCallback(preloadPlugins, { timeout: 2000 })
       : setTimeout(preloadPlugins, 900)
@@ -95,14 +101,14 @@ export default function App() {
       if (window.cancelIdleCallback) window.cancelIdleCallback(id)
       else clearTimeout(id)
     }
-  }, [route, preloadPlugins])
+  }, [showThirdParty, route, preloadPlugins])
 
   const transitionToRoute = useCallback(async (nextRoute, pushHistory = true) => {
     if (nextRoute === routeRef.current) return
     const direction = nextRoute === 'plugins' ? 'forward' : 'backward'
 
     // Ensure lazy chunk & catalog data are ready before starting the view transition snapshot
-    if (nextRoute === 'plugins') {
+    if (nextRoute === 'plugins' && showThirdPartyRef.current) {
       await Promise.all([loadPluginsPage(), preloadDalamudPlugins()])
     }
 
@@ -153,10 +159,10 @@ export default function App() {
 
   useEffect(() => {
     document.title =
-      route === 'plugins'
+      route === 'plugins' && showThirdParty
         ? 'Dalamud 第三方插件库 · 背水咖啡厅 The Last Stand'
         : '背水咖啡厅 The Last Stand · FF14 工具导航站'
-  }, [route])
+  }, [route, showThirdParty])
 
   const navigate = useCallback(
     (nextRoute) => {
@@ -200,10 +206,21 @@ export default function App() {
   }, [])
 
   const visibleLinkCount = useMemo(() => {
-    const cats = activeTab !== 'all' ? categories.filter(c => c.tab === activeTab) : categories
+    const visibleCats = getVisibleCategories(showThirdParty)
+    const cats = activeTab !== 'all' ? visibleCats.filter(c => c.tab === activeTab) : visibleCats
     const base = cats.reduce((sum, c) => sum + c.links.length, 0)
     return activeTab === 'all' ? base + customLinks.length : base
-  }, [activeTab, customLinks.length])
+  }, [activeTab, customLinks.length, showThirdParty])
+
+  const handleEnableFromGate = useCallback(() => {
+    preloadPlugins()
+    setShowThirdParty(true)
+  }, [preloadPlugins, setShowThirdParty])
+
+  const handleLeaveGateToHome = useCallback(() => {
+    if (!hasDecided) setShowThirdParty(false)
+    navigate('home')
+  }, [hasDecided, setShowThirdParty, navigate])
 
   return (
     <div id="top" className="relative min-h-[100dvh] flex flex-col">
@@ -219,6 +236,7 @@ export default function App() {
           route={route}
           onNavigate={navigate}
           onPrefetchPlugins={preloadPlugins}
+          showThirdParty={showThirdParty}
           themePref={theme.pref}
           themeEffective={theme.effective}
           palette={theme.palette}
@@ -234,21 +252,28 @@ export default function App() {
           className="route-stage relative z-0 flex-1 pb-12 outline-none"
         >
           {route === 'plugins' ? (
-            <Suspense
-              fallback={
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
-                  <div className="skeleton h-8 w-64 rounded-xl mb-4" />
-                  <div className="skeleton h-12 w-full rounded-full mb-5" />
-                  <div className="plugin-grid">
-                    {Array.from({ length: 6 }).map((_, i) => (
-                      <div key={i} className="glass-surface rounded-2xl p-4 h-44 skeleton" />
-                    ))}
+            showThirdParty ? (
+              <Suspense
+                fallback={
+                  <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
+                    <div className="skeleton h-8 w-64 rounded-xl mb-4" />
+                    <div className="skeleton h-12 w-full rounded-full mb-5" />
+                    <div className="plugin-grid">
+                      {Array.from({ length: 6 }).map((_, i) => (
+                        <div key={i} className="glass-surface rounded-2xl p-4 h-44 skeleton" />
+                      ))}
+                    </div>
                   </div>
-                </div>
-              }
-            >
-              <PluginsPage />
-            </Suspense>
+                }
+              >
+                <PluginsPage />
+              </Suspense>
+            ) : (
+              <PluginsGate
+                onEnable={handleEnableFromGate}
+                onGoHome={handleLeaveGateToHome}
+              />
+            )
           ) : (
             <>
               <SearchBar />
@@ -276,6 +301,7 @@ export default function App() {
                 setCatOrder={setCatOrder}
                 isSorting={isSorting}
                 linkSort={linkSort}
+                showThirdParty={showThirdParty}
               />
             </>
           )}
@@ -330,6 +356,13 @@ export default function App() {
         onClose={() => setShowAppearanceModal(false)}
         theme={theme}
         bg={bg}
+        showThirdParty={showThirdParty}
+        onSetShowThirdParty={setShowThirdParty}
+      />
+
+      <ThirdPartyPromptModal
+        open={!hasDecided && route === 'home'}
+        onChoose={setShowThirdParty}
       />
 
       <EorzeaDock />
