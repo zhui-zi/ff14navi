@@ -1755,7 +1755,7 @@ dialog.glass-dialog[open]:where(:not([data-closing]))::backdrop {
   transform: scale(1.08);
 }
 
-/* Floating Bottom Status Pill (Signature Reference HUD Dock, appears on scroll) */
+/* Floating Back-to-Top Button (appears on scroll) */
 .eorzea-dock {
   position: fixed;
   right: 1.25rem;
@@ -1763,19 +1763,36 @@ dialog.glass-dialog[open]:where(:not([data-closing]))::backdrop {
   z-index: 35;
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.45rem 0.85rem;
+  justify-content: center;
+  width: 2.625rem;
+  height: 2.625rem;
+  padding: 0;
   border-radius: 9999px;
+  color: var(--text-primary);
   background: var(--glass-panel-solid);
   border: 1px solid var(--glass-border-strong);
   box-shadow: var(--glass-highlight), 0 14px 36px -10px rgba(0, 0, 0, 0.62);
   backdrop-filter: blur(24px) saturate(165%);
   -webkit-backdrop-filter: blur(24px) saturate(165%);
-  max-width: calc(100vw - 1.5rem);
-  white-space: nowrap;
+  cursor: pointer;
   transition:
     opacity 0.36s var(--ease-drawer),
-    transform 0.56s var(--ease-spring);
+    transform 0.56s var(--ease-spring),
+    background-color 0.16s var(--ease-out),
+    border-color 0.16s var(--ease-out);
+}
+.eorzea-dock:hover {
+  background: color-mix(in oklab, var(--glass-control-hover) 55%, var(--glass-panel-solid));
+  border-color: var(--accent-border);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eorzea-dock[data-visible="true"]:hover {
+    transform: translateY(-2px);
+  }
+  .eorzea-dock[data-visible="true"]:active {
+    transform: scale(0.94);
+    transition-duration: 0.1s;
+  }
 }
 .eorzea-dock[data-visible="false"] {
   opacity: 0;
