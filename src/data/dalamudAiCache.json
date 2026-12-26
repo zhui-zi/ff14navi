@@ -3972,14 +3972,14 @@
       "updatedAt": "2026-12-26T02:00:01.343Z"
     },
     "firstmelody-dalamudplugins:SodiumXIV": {
-      "hash": "5215a41b99191fe6",
+      "hash": "3a36814fc7bca21c",
       "category": "utility",
-      "punchlineZh": "DLSS 与 XeSS 超分、FSR FG、XeFG、DLSS FG 与 CUDA XeFG 插帧、无边框 Flip。",
+      "punchlineZh": "DLSS、XeSS、FSR 超分，多引擎补帧、无边框 Flip 与 Lightwarden 光照。",
       "descriptionZh": "输入 /sodium 设置超分、补帧与无边框 Flip。支持前后台独立限帧、服务器信息栏帧率与 GPU 占用、性能浮窗及 DLSS 更新与恢复。第三方运行库需单独下载。",
-      "translated": false,
+      "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-26T02:00:01.343Z"
+      "updatedAt": "2026-12-26T21:47:47.841Z"
     },
     "firstmelody-dalamudplugins:vnavmesh": {
       "hash": "ed3db89b6a71d338",
@@ -4132,14 +4132,14 @@
       "updatedAt": "2026-12-26T02:51:11.632Z"
     },
     "xiaozitat-bettermusiccontrol:BetterMusicControl": {
-      "hash": "cd8285252ed69e53",
+      "hash": "2cb97e02b996eafd",
       "category": "utility",
       "punchlineZh": "游戏内迷你音乐播放器与实时桌面歌词",
-      "descriptionZh": "在游戏内显示一个高颜值迷你音乐播放器，通过 Windows SMTC 与原生适配层控制网易云音乐、QQ 音乐、酷狗音乐及 Spotify 等播放器。支持实时歌词（滚动 / 双排）、8 套个性皮肤、高精度矢量字体、迷你黑胶、分离式播放列表与账号歌单侧栏，以及过场/战斗自动隐藏。不会读取 FFXIV 游戏内存。",
+      "descriptionZh": "FFXIV 游戏内迷你音乐播放器与实时歌词悬浮窗。支持网易云音乐、QQ 音乐、酷狗音乐及 Spotify 等播放器，提供 9 套个性皮肤、账号歌单点播、实时歌词、迷你黑胶、一键后台启动与自动隐藏。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-26T02:51:11.632Z"
+      "updatedAt": "2026-12-26T21:47:47.841Z"
     },
     "destesasinsh-dalamudplugins:LeveFlow": {
       "hash": "3fc34f4e35176fc4",
@@ -4166,16 +4166,6 @@
       "category": "utility",
       "punchlineZh": "跨角色与雇员查找物品、整理背包、规划制作，并查询物品来源与用途。",
       "descriptionZh": "Allagan Tools 国服汉化版。\n\n支持角色、雇员和部队物品追踪，物品筛选与整理、制作清单、市场价格、背包高亮，以及物品、怪物、副本、飞空艇和潜水艇图鉴。\n\n本分支由 pearleye 维护。",
-      "translated": true,
-      "aiClassified": true,
-      "model": "deepseek-chat",
-      "updatedAt": "2026-12-26T02:51:11.632Z"
-    },
-    "pearl-eye-dalamud-plugins-cn:MortalMJPlugin": {
-      "hash": "802a9d3b7cafcd03",
-      "category": "social",
-      "punchlineZh": "Mortal AI 多玛方城战辅助，支持国服。",
-      "descriptionZh": "Mortal MJ 国服修复版。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
@@ -4430,6 +4420,26 @@
       "aiClassified": true,
       "model": "deepseek-chat",
       "updatedAt": "2026-12-26T09:35:15.539Z"
+    },
+    "combat-reborn:NavReborn": {
+      "hash": "81830eb349791d2b",
+      "category": "utility",
+      "punchlineZh": "导航网格构建、寻路与移动控制器。",
+      "descriptionZh": "构建并查询最终幻想14区域导航网格与3D飞行体积，支持进程外构建、路径平滑、移动控制及IPC端点。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T21:47:47.841Z"
+    },
+    "pearl-eye-dalamud-plugins-cn:AutoRelicWeapon": {
+      "hash": "304ad882e71540d6",
+      "category": "utility",
+      "punchlineZh": "古武助手",
+      "descriptionZh": "古武助手",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T21:47:47.841Z"
     }
   }
 }
