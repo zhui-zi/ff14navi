@@ -655,5 +655,14 @@
     "homepage": "https://github.com/J1ntttao/FFXIVDalamudPlugins",
     "region": "cn",
     "enabled": true
+  },
+  {
+    "id": "qianchanguwu-dalamudplugins",
+    "name": "QianChangUwU",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/QianChangUwU/DalamudPlugins/main/pluginmaster.json",
+    "homepage": "https://github.com/QianChangUwU/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
   }
 ]

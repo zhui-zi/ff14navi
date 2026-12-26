@@ -4252,14 +4252,14 @@
       "updatedAt": "2026-12-26T02:51:15.590Z"
     },
     "lumidust-crosssort:CrossSort": {
-      "hash": "a2dc8130e787a256",
+      "hash": "38480e8fd63923e2",
       "category": "utility",
-      "punchlineZh": "跨仓查库存、按配方取材料，按细分类整理背包、雇员和鸟包。",
-      "descriptionZh": "在背包、雇员和陆行鸟鞍囊之间整理物品。预览格位变化，按细分类集中存放，设置常用数量、品质、固定位置和首选仓库。支持按配方查库存、从雇员和鸟包补货，可选联动 Artisan、Vulcan 和 GatherBuddyReborn。输入 /crosssort 打开，/crosssort stop 停止。库存缓存按角色保存在本机。跨仓整理需要确认，确认后会实际移动物品。",
+      "punchlineZh": "整理背包、雇员和鸟包，按需合堆、制作备料，查看装备和箱子的用途。",
+      "descriptionZh": "输入 /crosssort 打开，/crosssort stop 停止。可全面整理或只存背包余量，按分类设置多个目标仓库，预览后执行。支持按需合堆、制作备料、装备箱用途查询、制作理符和收藏柜收纳。基础整理无需额外插件。库存和规则按角色保存在本机。开箱、交纳、收纳及修理前请核对确认清单和费用，已执行的操作不会自动撤销。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-26T02:51:15.590Z"
+      "updatedAt": "2026-12-26T09:35:15.539Z"
     },
     "xiashe233-starbridge:StarBridge": {
       "hash": "f01c03649de7de83",
@@ -4340,6 +4340,96 @@
       "aiClassified": true,
       "model": "deepseek-chat",
       "updatedAt": "2026-12-26T02:51:17.202Z"
+    },
+    "qianchanguwu-dalamudplugins:Questionable": {
+      "hash": "201970a4c0727789",
+      "category": "automation",
+      "punchlineZh": "一个小小的任务助手插件。",
+      "descriptionZh": "一个小小的任务助手插件，能在可能的情况下自动为你完成任务。使用导航网格自动行走到所有任务路径点，并尝试沿途自动完成所有步骤（不包括副本、单人职责和战斗）。\n\n并非所有任务都受支持，请查看GitHub仓库获取最新列表。\n\n所需插件：vnavmesh、TextAdvance、Lifestream",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T09:35:15.539Z"
+    },
+    "qianchanguwu-dalamudplugins:JustBackup": {
+      "hash": "71029fd3aaa6baf5",
+      "category": "utility",
+      "punchlineZh": "自动备份游戏和插件配置。",
+      "descriptionZh": "在游戏/插件启动时自动备份你的游戏和插件配置，支持自动清理旧备份、7-zip压缩、角色配置识别等。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T09:35:15.539Z"
+    },
+    "qianchanguwu-dalamudplugins:InventoryTools": {
+      "hash": "9d6c57c72b2143a6",
+      "category": "utility",
+      "punchlineZh": "在FFXIV中整理物品，轻松定位/显示物品的存放位置，规划你的制作，以及搜索怪物、任务、飞空艇和潜水艇！",
+      "descriptionZh": "Allagan Tool的主要用途是追踪你在各个角色/雇员/部队中的物品。借助其筛选系统，你再也不会找不到物品或不知道它们应该归类到哪里。\n\n虽然这是它的主要功能，但它还拥有一份相当详尽的其他功能列表，包括：\n\t- 制作规划\n\t- 市场板整合\n\t- 在搜索/分类以及挑选制作材料时，在背包中高亮显示物品\n\t- 包含商人及来源等信息的物品窗口\n\t- 完全可搜索的任务/怪物/飞空艇/潜水艇窗口\n\t- 一个筛选系统，让你可以为特定物品设置复杂搜索\n\t- 提示框整合，让你在悬停时即可查看物品位置",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T09:35:15.539Z"
+    },
+    "qianchanguwu-dalamudplugins:HuntTrainAssistant": {
+      "hash": "3e9de605bda63fb0",
+      "category": "social",
+      "punchlineZh": "狩猎列车辅助工具。",
+      "descriptionZh": "提供实用的狩猎列车工具：高亮显示车头消息并屏蔽其他聊天、自动打开车头发送的地图标记、自动传送至车头发布的位置，并支持自动寻路前往。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T09:35:15.539Z"
+    },
+    "qianchanguwu-dalamudplugins:SonarPlugin": {
+      "hash": "046e3710f2374aca",
+      "category": "social",
+      "punchlineZh": "自动收发狩猎与危命情报中继。",
+      "descriptionZh": "自动收发狩猎与危命情报中继。输入 /sonar 打开主窗口，/sonarconfig 进行设置。技术支持仅在 Sonar Support Discord 提供。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T09:35:15.539Z"
+    },
+    "qianchanguwu-dalamudplugins:RotationSolver": {
+      "hash": "f2959de15ae2c233",
+      "category": "combat",
+      "punchlineZh": "逐帧分析战斗信息，推荐或自动执行最佳技能。",
+      "descriptionZh": "逐帧分析战斗信息，选择最佳技能。\n\n分析内容涵盖战斗中每一帧可获取的几乎所有信息，包括小队成员状态、敌对目标状态、技能冷却、角色的魔力与生命值、角色位置、敌方咏唱状态、连击状态、战斗时长和玩家等级等。\n随后，插件会在热键栏上高亮推荐技能，或自动执行该技能。\n本插件面向日常战斗设计，并非专为零式或绝境战设计，请谨慎使用。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T09:35:15.539Z"
+    },
+    "qianchanguwu-dalamudplugins:UntarnishedHeart": {
+      "hash": "aacf805bd24a59ef",
+      "category": "automation",
+      "punchlineZh": "自动化副本完成、奖励循环刷取插件",
+      "descriptionZh": "原本是自动化防护职业副本场次成就刷取工具\n注: 副本战斗需要自行使用其他插件解决, 硬要用本插件写也不是不行",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T09:35:15.539Z"
+    },
+    "qianchanguwu-dalamudplugins:SomethingNeedDoing": {
+      "hash": "971c94cc8ab4efb7",
+      "category": "automation",
+      "punchlineZh": "干活干活。",
+      "descriptionZh": "存储无限数量的宏，并创建 Lua 脚本。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T09:35:15.539Z"
+    },
+    "qianchanguwu-dalamudplugins:Umbra": {
+      "hash": "d6e211c656b4a7ac",
+      "category": "ui",
+      "punchlineZh": "为游戏添加高度可定制的工具栏与 3D 世界标记。",
+      "descriptionZh": "高度可定制的工具栏与 3D 世界标记插件。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T09:35:15.539Z"
     }
   }
 }
