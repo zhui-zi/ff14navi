@@ -1,0 +1,55 @@
+name: 提交 Dalamud 第三方插件仓库
+description: 向 ff14.cafe/plugins 申请收录新的 Dalamud 第三方插件仓库 JSON 订阅链接
+title: "[插件库投稿] "
+labels: ["plugin-repo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢为 **背水咖啡厅 · Dalamud 第三方插件库** 补充仓库源！请填写以下信息，审核通过后将加入 `src/data/dalamudRepos.json` 并自动定时同步。
+
+  - type: input
+    id: repo-name
+    attributes:
+      label: 仓库名称
+      description: 展示在插件库中的仓库名称或作者名
+      placeholder: 例如：ExampleRepo
+    validations:
+      required: true
+
+  - type: input
+    id: repo-url
+    attributes:
+      label: 第三方仓库 JSON 订阅链接
+      description: 请填写可直接返回 Dalamud 插件列表 JSON 的完整 https 链接（如 repo.json / pluginmaster.json）
+      placeholder: https://raw.githubusercontent.com/.../pluginmaster.json
+    validations:
+      required: true
+
+  - type: input
+    id: homepage
+    attributes:
+      label: 项目主页 / GitHub 地址（可选）
+      placeholder: https://github.com/...
+    validations:
+      required: false
+
+  - type: dropdown
+    id: region
+    attributes:
+      label: 仓库类型 / 适用环境
+      options:
+        - 国服 / 中文适配
+        - 国际服原版仓库
+        - 通用（国服/国际服均可用）
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 仓库简介（可选）
+      description: 简述该仓库包含的代表性插件或特点
+      placeholder: 例如：包含 XX 插件、支持国服 API 15 等
+    validations:
+      required: false

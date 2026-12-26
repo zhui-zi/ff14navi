@@ -1,6 +1,8 @@
-import { useState, useCallback, useEffect, useMemo } from 'react'
+import { useState, useCallback, useEffect, useMemo, useRef, lazy, Suspense } from 'react'
+import { flushSync } from 'react-dom'
 import { useTheme } from './hooks/useTheme'
 import { useBackground } from './hooks/useBackground'
+import { preloadDalamudPlugins } from './hooks/useDalamudPlugins'
 import BackgroundLayer from './components/BackgroundLayer'
 import BackgroundModal from './components/BackgroundModal'
 import Header from './components/Header'
@@ -12,9 +14,18 @@ import AddLinkModal from './components/AddLinkModal'
 import EorzeaDock from './components/EorzeaDock'
 import { tabs, categories } from './data/links'
 
+const loadPluginsPage = () => import('./components/PluginsPage')
+const PluginsPage = lazy(loadPluginsPage)
+
 const STORAGE_KEY   = 'ff14navi-custom-links'
 const COL_KEY       = 'ff14navi-columns'
 const CAT_ORDER_KEY = 'ff14navi-cat-order'
+
+function resolveRoute(pathname) {
+  const clean = (pathname || '/').replace(/\/+$/, '') || '/'
+  if (clean === '/plugins' || clean.startsWith('/plugins/')) return 'plugins'
+  return 'home'
+}
 
 function loadCustomLinks() {
   try {
@@ -57,12 +68,102 @@ function loadCatOrder() {
 export default function App() {
   const { pref, effective, cycle, palette, setPalette } = useTheme()
   const bg = useBackground()
+  const [route, setRoute]             = useState(() => resolveRoute(window.location.pathname))
+  const [routeDir, setRouteDir]       = useState(null)
   const [activeTab, setActiveTab]     = useState('all')
   const [customLinks, setCustomLinks] = useState(loadCustomLinks)
   const [showModal, setShowModal]     = useState(false)
   const [showBgModal, setShowBgModal] = useState(false)
   const [columnCount, setColumnCount] = useState(loadColumns)
   const [catOrder, setCatOrder]       = useState(loadCatOrder)
+  const mainRef = useRef(null)
+  const routeRef = useRef(route)
+  routeRef.current = route
+
+  const preloadPlugins = useCallback(() => {
+    loadPluginsPage()
+    preloadDalamudPlugins()
+  }, [])
+
+  // Preload /plugins chunk and data during idle time so route transitions never flash a loader
+  useEffect(() => {
+    if (route === 'plugins') return undefined
+    const id = window.requestIdleCallback
+      ? window.requestIdleCallback(preloadPlugins, { timeout: 2000 })
+      : setTimeout(preloadPlugins, 900)
+    return () => {
+      if (window.cancelIdleCallback) window.cancelIdleCallback(id)
+      else clearTimeout(id)
+    }
+  }, [route, preloadPlugins])
+
+  const transitionToRoute = useCallback(async (nextRoute, pushHistory = true) => {
+    if (nextRoute === routeRef.current) return
+    const direction = nextRoute === 'plugins' ? 'forward' : 'backward'
+
+    // Ensure lazy chunk & catalog data are ready before starting the view transition snapshot
+    if (nextRoute === 'plugins') {
+      await Promise.all([loadPluginsPage(), preloadDalamudPlugins()])
+    }
+
+    const commit = () => {
+      if (pushHistory) {
+        const targetPath = nextRoute === 'plugins' ? '/plugins' : '/'
+        if (window.location.pathname !== targetPath) {
+          window.history.pushState(null, '', targetPath)
+        }
+      }
+      setRoute(nextRoute)
+      setRouteDir(direction)
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
+
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+    if (document.startViewTransition && !prefersReduced) {
+      let transition
+      try {
+        transition = document.startViewTransition({
+          update: () => flushSync(commit),
+          types: [direction],
+        })
+      } catch {
+        // Fallback for browsers with startViewTransition(callback) but without options/types object
+        transition = document.startViewTransition(() => flushSync(commit))
+      }
+      transition.finished.finally(() => {
+        mainRef.current?.focus({ preventScroll: true })
+      })
+    } else {
+      commit()
+      requestAnimationFrame(() => {
+        mainRef.current?.focus({ preventScroll: true })
+      })
+    }
+  }, [])
+
+  useEffect(() => {
+    const onPopState = () => {
+      const next = resolveRoute(window.location.pathname)
+      transitionToRoute(next, false)
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [transitionToRoute])
+
+  useEffect(() => {
+    document.title =
+      route === 'plugins'
+        ? 'Dalamud 第三方插件库 · 背水咖啡厅 The Last Stand'
+        : '背水咖啡厅 The Last Stand · FF14 工具导航站'
+  }, [route])
+
+  const navigate = useCallback(
+    (nextRoute) => {
+      transitionToRoute(nextRoute, true)
+    },
+    [transitionToRoute],
+  )
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(customLinks))
@@ -115,6 +216,9 @@ export default function App() {
 
       <div className="relative z-10 flex-1 flex flex-col">
         <Header
+          route={route}
+          onNavigate={navigate}
+          onPrefetchPlugins={preloadPlugins}
           themePref={pref}
           themeEffective={effective}
           onCycleTheme={cycle}
@@ -124,33 +228,59 @@ export default function App() {
           onOpenBgModal={() => setShowBgModal(true)}
         />
 
-        <main className="relative z-0 flex-1 pb-12">
-          <SearchBar />
-          <DashboardSection />
-          <TabNav
-            tabs={tabs}
-            activeTab={activeTab}
-            setActiveTab={setActiveTab}
-            columnCount={columnCount}
-            setColumnCount={setColumnCount}
-            isSorting={isSorting}
-            setIsSorting={setIsSorting}
-            onResetCatOrder={resetCatOrder}
-            linkSort={linkSort}
-            onToggleLinkSort={() => setLinkSort(s => s === 'default' ? 'alpha' : 'default')}
-            totalLinks={visibleLinkCount}
-          />
-          <LinksSection
-            activeTab={activeTab}
-            customLinks={customLinks}
-            onDeleteCustomLink={handleDeleteLink}
-            columnCount={columnCount}
-            onOpenAddModal={() => setShowModal(true)}
-            catOrder={catOrder}
-            setCatOrder={setCatOrder}
-            isSorting={isSorting}
-            linkSort={linkSort}
-          />
+        <main
+          ref={mainRef}
+          tabIndex={-1}
+          key={route}
+          data-route-dir={routeDir || undefined}
+          className="route-stage relative z-0 flex-1 pb-12 outline-none"
+        >
+          {route === 'plugins' ? (
+            <Suspense
+              fallback={
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
+                  <div className="skeleton h-8 w-64 rounded-xl mb-4" />
+                  <div className="skeleton h-12 w-full rounded-full mb-5" />
+                  <div className="plugin-grid">
+                    {Array.from({ length: 6 }).map((_, i) => (
+                      <div key={i} className="glass-surface rounded-2xl p-4 h-44 skeleton" />
+                    ))}
+                  </div>
+                </div>
+              }
+            >
+              <PluginsPage />
+            </Suspense>
+          ) : (
+            <>
+              <SearchBar />
+              <DashboardSection />
+              <TabNav
+                tabs={tabs}
+                activeTab={activeTab}
+                setActiveTab={setActiveTab}
+                columnCount={columnCount}
+                setColumnCount={setColumnCount}
+                isSorting={isSorting}
+                setIsSorting={setIsSorting}
+                onResetCatOrder={resetCatOrder}
+                linkSort={linkSort}
+                onToggleLinkSort={() => setLinkSort(s => s === 'default' ? 'alpha' : 'default')}
+                totalLinks={visibleLinkCount}
+              />
+              <LinksSection
+                activeTab={activeTab}
+                customLinks={customLinks}
+                onDeleteCustomLink={handleDeleteLink}
+                columnCount={columnCount}
+                onOpenAddModal={() => setShowModal(true)}
+                catOrder={catOrder}
+                setCatOrder={setCatOrder}
+                isSorting={isSorting}
+                linkSort={linkSort}
+              />
+            </>
+          )}
         </main>
 
         <footer

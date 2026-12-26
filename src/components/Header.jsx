@@ -218,6 +218,9 @@ function FeedbackButton() {
 }
 
 export default function Header({
+  route = 'home',
+  onNavigate,
+  onPrefetchPlugins,
   themePref = 'auto',
   onCycleTheme,
   palette = 'purple',
@@ -235,48 +238,85 @@ export default function Header({
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  const handleNavClick = (targetRoute) => (e) => {
+    if (!onNavigate) return
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+    e.preventDefault()
+    onNavigate(targetRoute)
+  }
+
+  const BrandTag = route === 'home' ? 'h1' : 'span'
+
   return (
     <header className="hud-header" data-scrolled={scrolled}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
-        {/* Left: Brand Identity */}
-        <a
-          href="#top"
-          className="brand-link inline-flex items-center gap-2.5 min-w-0 group"
-          style={{ textDecoration: 'none', color: 'var(--text-primary)' }}
-        >
-          <span
-            className="brand-emblem w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-            style={{
-              background: 'var(--glass-control)',
-              border: '1px solid var(--glass-border-strong)',
-              boxShadow: 'var(--glass-highlight)',
-              color: 'var(--accent)',
-            }}
-            aria-hidden="true"
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
+        {/* Left: Brand Identity + Primary Route Switcher */}
+        <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
+          <a
+            href="/"
+            onClick={handleNavClick('home')}
+            className="brand-link inline-flex items-center gap-2.5 min-w-0 group"
+            style={{ textDecoration: 'none', color: 'var(--text-primary)' }}
           >
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
-            </svg>
-          </span>
-          <div className="min-w-0 flex items-baseline gap-2.5">
-            <h1
-              className="font-bold tracking-tight truncate m-0"
-              style={{
-                fontSize: 'clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem)',
-                letterSpacing: '-0.02em',
-                color: 'var(--text-primary)',
-              }}
-            >
-              背水咖啡厅
-            </h1>
             <span
-              className="hidden md:inline text-[0.8125rem] font-medium truncate"
-              style={{ color: 'var(--text-muted)' }}
+              className="brand-emblem w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
+              style={{
+                background: 'var(--glass-control)',
+                border: '1px solid var(--glass-border-strong)',
+                boxShadow: 'var(--glass-highlight)',
+                color: 'var(--accent)',
+              }}
+              aria-hidden="true"
             >
-              The Last Stand · FF14 工具导航站
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+              </svg>
             </span>
-          </div>
-        </a>
+            <div className="hidden sm:flex min-w-0 items-baseline gap-2.5">
+              <BrandTag
+                className="font-bold tracking-tight truncate m-0"
+                style={{
+                  fontSize: 'clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem)',
+                  letterSpacing: '-0.02em',
+                  color: 'var(--text-primary)',
+                }}
+              >
+                背水咖啡厅
+              </BrandTag>
+              <span
+                className="hidden lg:inline text-[0.8125rem] font-medium truncate"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                The Last Stand
+              </span>
+            </div>
+          </a>
+
+          <nav aria-label="主站点导航" className="segmented-group flex-shrink-0">
+            <a
+              href="/"
+              onClick={handleNavClick('home')}
+              data-active={route === 'home'}
+              aria-current={route === 'home' ? 'page' : undefined}
+              className="segmented-item px-2.5 sm:px-3 h-7 inline-flex items-center text-[0.8125rem] whitespace-nowrap"
+              style={{ textDecoration: 'none' }}
+            >
+              导航
+            </a>
+            <a
+              href="/plugins"
+              onClick={handleNavClick('plugins')}
+              onPointerEnter={onPrefetchPlugins}
+              onFocus={onPrefetchPlugins}
+              data-active={route === 'plugins'}
+              aria-current={route === 'plugins' ? 'page' : undefined}
+              className="segmented-item px-2.5 sm:px-3 h-7 inline-flex items-center text-[0.8125rem] whitespace-nowrap"
+              style={{ textDecoration: 'none' }}
+            >
+              插件库
+            </a>
+          </nav>
+        </div>
 
         {/* Right: Live ET pill + Frosted Glass Utility Controls */}
         <div className="flex items-center gap-2 flex-shrink-0">

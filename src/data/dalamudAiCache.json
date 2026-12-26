@@ -1,0 +1,3995 @@
+{
+  "version": 1,
+  "entries": {
+    "punish:Artisan": {
+      "hash": "4640925dee23facb",
+      "category": "crafting",
+      "punchlineZh": "一款“简单”的能工巧匠制作插件。",
+      "descriptionZh": "全能型制作插件，即使对制作循环几乎一无所知也能轻松上手。无需繁杂的宏库，内置求解器会动态计算并尝试完成你的制作。还支持便捷的制作清单功能或批量循环制作指定物品。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:Artisan": {
+      "hash": "4640925dee23facb",
+      "category": "crafting",
+      "punchlineZh": "一款“简单”的能工巧匠制作插件。",
+      "descriptionZh": "全能型制作插件，即使对制作循环几乎一无所知也能轻松上手。无需繁杂的宏库，内置求解器会动态计算并尝试完成你的制作。还支持便捷的制作清单功能或批量循环制作指定物品。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "combat-reborn:BossModReborn": {
+      "hash": "0ef9366a11e23df4",
+      "category": "combat",
+      "punchlineZh": "再也不用担心副本机制失误了",
+      "descriptionZh": "一系列用于简化 Boss 机制处理的实用工具",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "combat-reborn:RotationSolver": {
+      "hash": "e74acd425192393c",
+      "category": "combat",
+      "punchlineZh": "每帧分析战斗信息并找出最佳技能。",
+      "descriptionZh": "每帧分析战斗信息并找出最佳技能。\n\n插件会读取战斗中单帧内可获取的几乎全部信息，包括小队所有成员的状态、敌对目标状态、技能冷却、角色魔力与体力值、角色位置、敌对目标咏唱状态、连击状态、战斗持续时间、玩家等级等。\n随后会在热键栏上高亮显示最佳技能，或协助你触发点击。\n本插件专为“常规战斗”设计，不适用于零式或绝本，请谨慎使用。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "punish:AutoHook": {
+      "hash": "083bfb63dedf51f4",
+      "category": "crafting",
+      "punchlineZh": "让钓鱼变得不再无聊（或者更无聊）",
+      "descriptionZh": "它能帮你自动提钩钓鱼，你敢信？",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:AutoHook": {
+      "hash": "083bfb63dedf51f4",
+      "category": "crafting",
+      "punchlineZh": "让钓鱼变得不再无聊（或者更无聊）",
+      "descriptionZh": "它能帮你自动提钩钓鱼，你敢信？",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "veyn:BossMod": {
+      "hash": "01a251d08d554275",
+      "category": "combat",
+      "punchlineZh": "再也不用担心副本机制失误了",
+      "descriptionZh": "一系列用于简化 Boss 机制的工具。目前支持《晓月之终途》（6.0）版本内容。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "punish:AutoRetainer": {
+      "hash": "b438d201b9bd7c2e",
+      "category": "automation",
+      "punchlineZh": "舒舒服服躺在床上就能自动收菜并派遣雇员探险。",
+      "descriptionZh": "舒舒服服躺在床上就能自动收菜并派遣雇员探险。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:AutoRetainer": {
+      "hash": "b438d201b9bd7c2e",
+      "category": "automation",
+      "punchlineZh": "舒舒服服躺在床上就能自动收菜并派遣雇员探险。",
+      "descriptionZh": "舒舒服服躺在床上就能自动收菜并派遣雇员探险。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "punish:Questionable": {
+      "hash": "b8eb9d950991442e",
+      "category": "automation",
+      "punchlineZh": "小巧的任务辅助插件。",
+      "descriptionZh": "一款小型任务辅助插件，可在条件允许时自动帮你完成任务。利用寻路网格（navmesh）自动前往所有任务目标点，并尝试完成沿途步骤（不含副本、单人剧情战斗及战斗环节）。\n\n并非支持所有任务。\n\n前置插件：vnavmesh、TextAdvance、Lifestream",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:Questionable": {
+      "hash": "b8eb9d950991442e",
+      "category": "automation",
+      "punchlineZh": "小巧的任务辅助插件。",
+      "descriptionZh": "一款小型任务辅助插件，可在条件允许时自动帮你完成任务。利用寻路网格（navmesh）自动前往所有任务目标点，并尝试完成沿途步骤（不含副本、单人剧情战斗及战斗环节）。\n\n并非支持所有任务。\n\n前置插件：vnavmesh、TextAdvance、Lifestream",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "erdelf:AutoDuty": {
+      "hash": "9a4f88dfb492fa2a",
+      "category": "automation",
+      "punchlineZh": "让你在睡觉、吃饭或工作时自动刷副本。（轻松肝出雅·修特拉泳装。）",
+      "descriptionZh": "支持使用亲信战友、剧情辅助器、冒险者小队、多变迷宫及常规模式自动攻略副本的插件。需要配合 BossMod、vnavmesh 以及任意循环插件（BossMod AutoRotation、Wrath 或 RotationSolverReborn）使用。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "sea-of-stars:Brio": {
+      "hash": "6673f4fb48c5ce1a",
+      "category": "glamour",
+      "punchlineZh": "集体动作（GPose）增强！全面提升 FFXIV 拍照体验的实用工具。",
+      "descriptionZh": "Brio 是一套在集体动作中提供高级角色编辑与摆拍控制的工具集。\n- 高级角色姿势调整\n\t- 支持在播放动作时调整\n\t- 叠加层与图形化摆拍模式\n- 最多可生成 239 个集体动作角色\n- 创建自定义灯光\n- 生成并编辑游戏内的任意视觉对象、家具或特效（VFX）\n- 支持与 Penumbra 及 Glamourer 联动\n- 支持将 MCDF 文件离线导入或导出至集体动作角色\n- 通过 Vivacity 动画时间轴制作并播放动画\n- 播放 XAT .xcp 运镜文件\n- 播放/混合集体动作角色的动画\n- 控制大世界与集体动作中的时间/天气\n- 切换当前季节活动，最多可同时应用 8 种\n- 为集体动作角色添加/移除状态效果",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "punish:Splatoon": {
+      "hash": "2c493c0210584b59",
+      "category": "combat",
+      "punchlineZh": "可编写脚本的叠加层引擎，用于实时绘制机制提示、标记与指示器",
+      "descriptionZh": "Splatoon 是基于 Dalamud 插件框架打造的 FFXIV 可编程机制预警与叠加层引擎。它支持通过脚本直接在游戏世界中绘制图形、标记、标签和指示器，这些叠加层可绑定到角色、坐标或事件，并实现精准定位渲染。\n\nSplatoon 默认不包含预设或副本逻辑。如需使用预设，你需要自行编写或导入他人分享的配置。\n\n简而言之，Splatoon 负责绘制画面，具体绘制什么全由你决定！",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:Splatoon": {
+      "hash": "2c493c0210584b59",
+      "category": "combat",
+      "punchlineZh": "可编写脚本的叠加层引擎，用于实时绘制机制提示、标记与指示器",
+      "descriptionZh": "Splatoon 是基于 Dalamud 插件框架打造的 FFXIV 可编程机制预警与叠加层引擎。它支持通过脚本直接在游戏世界中绘制图形、标记、标签和指示器，这些叠加层可绑定到角色、坐标或事件，并实现精准定位渲染。\n\nSplatoon 默认不包含预设或副本逻辑。如需使用预设，你需要自行编写或导入他人分享的配置。\n\n简而言之，Splatoon 负责绘制画面，具体绘制什么全由你决定！",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "veyn:vnavmesh": {
+      "hash": "406e28d7ee925bf8",
+      "category": "automation",
+      "punchlineZh": "动起来！",
+      "descriptionZh": "用于在游戏世界中自动移动角色并巧妙避开障碍物的实用工具。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:vnavmesh": {
+      "hash": "406e28d7ee925bf8",
+      "category": "automation",
+      "punchlineZh": "动起来！",
+      "descriptionZh": "用于在游戏世界中自动移动角色并巧妙避开障碍物的实用工具。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "nightmare:Lifestream": {
+      "hash": "94a7de290eed509a",
+      "category": "utility",
+      "punchlineZh": "加速都市传送网移动与跨服传送的插件。",
+      "descriptionZh": "- 一键传送至任意服务器或都市传送网目的地\n- 在区域地图中直接点击以太之光碎片进行传送",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "punish:YesAlready": {
+      "hash": "8d9cc445c2cdc51a",
+      "category": "automation",
+      "punchlineZh": "在你指定的各种对话框中自动点击“是”。",
+      "descriptionZh": "受够了在天幕魔导城不断点“是”吗？讨厌在副本里还要按确认键吗？这款插件正是为你准备的！Yes Already 专为自动点击那些让你麻木的烦人确认弹窗而设计。只需输入对话框文本，就再也不用手动点击了！同样支持正则表达式（/regex/），并内置了多种针对非标准“是/否”弹窗（如分解）的专用模块。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:YesAlready": {
+      "hash": "8d9cc445c2cdc51a",
+      "category": "automation",
+      "punchlineZh": "在你指定的各种对话框中自动点击“是”。",
+      "descriptionZh": "受够了在天幕魔导城不断点“是”吗？讨厌在副本里还要按确认键吗？这款插件正是为你准备的！Yes Already 专为自动点击那些让你麻木的烦人确认弹窗而设计。只需输入对话框文本，就再也不用手动点击了！同样支持正则表达式（/regex/），并内置了多种针对非标准“是/否”弹窗（如分解）的专用模块。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "punish:PandorasBox": {
+      "hash": "86eddb060d1367d3",
+      "category": "automation",
+      "punchlineZh": "你敢打开潘多拉魔盒吗？",
+      "descriptionZh": "Pandora's Box 集合了大量核心体验优化（QoL）与实用微调功能。\n\n使用 /pandora 打开设置界面",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:PandorasBox": {
+      "hash": "86eddb060d1367d3",
+      "category": "automation",
+      "punchlineZh": "你敢打开潘多拉魔盒吗？",
+      "descriptionZh": "Pandora's Box 集合了大量核心体验优化（QoL）与实用微调功能。\n\n使用 /pandora 打开设置界面",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "punish:Saucy": {
+      "hash": "f5d13450368e2d3f",
+      "category": "automation",
+      "punchlineZh": "当你懒得亲自刷金碟币（MGP）时。",
+      "descriptionZh": "自动游玩部分金碟游乐场小游戏。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:Saucy": {
+      "hash": "f5d13450368e2d3f",
+      "category": "automation",
+      "punchlineZh": "当你懒得亲自刷金碟币（MGP）时。",
+      "descriptionZh": "自动游玩部分金碟游乐场小游戏。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "combat-reborn:GatherBuddyReborn": {
+      "hash": "0d5f2f44ff6fff3e",
+      "category": "crafting",
+      "punchlineZh": "将采集与钓鱼简化到极致。",
+      "descriptionZh": "提供按物品名称查找采集点、鱼类及其位置信息的命令，并带有可追踪限时采集点与天气条件的界面。当满足条件时，还可自动采集你清单上的物品。自动采集功能需要配合 vnavmesh 使用。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "punish:WrathCombo": {
+      "hash": "485d418ebe3754f4",
+      "category": "combat",
+      "punchlineZh": "将连击与互斥技能浓缩到单个按键上——甚至更多。",
+      "descriptionZh": "化一技为百招！类似于 PvP 技能的机制，我们将基础技能整合为一整套连击。有时只是简单的 1-2-3 连击，有时则是完整的职业循环。无论哪种需求，你都能在这里找到适合自己的循环方案。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:WrathCombo": {
+      "hash": "485d418ebe3754f4",
+      "category": "combat",
+      "punchlineZh": "将连击与互斥技能浓缩到单个按键上——甚至更多。",
+      "descriptionZh": "化一技为百招！类似于 PvP 技能的机制，我们将基础技能整合为一整套连击。有时只是简单的 1-2-3 连击，有时则是完整的职业循环。无论哪种需求，你都能在这里找到适合自己的循环方案。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "croizat:Automaton": {
+      "hash": "49ef9b3f81c4b7f5",
+      "category": "automation",
+      "punchlineZh": "又一款实用微调功能合集插件。",
+      "descriptionZh": "包含各种或简单或复杂的游戏体验优化微调功能。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "sea-of-stars:Moodles": {
+      "hash": "32068c3224fac76c",
+      "category": "social",
+      "punchlineZh": "现在连抑郁情绪都能以减益状态的形式挂在身上了，莫古！",
+      "descriptionZh": "自由设计并应用自定义状态效果，支持自定义文本格式、持续时间及其他外观细节。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "veyn:visland": {
+      "hash": "7cf996d20ef5012d",
+      "category": "automation",
+      "punchlineZh": "自动化处理无人岛活动",
+      "descriptionZh": "自动进行无人岛采集、工坊排班等操作。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:visland": {
+      "hash": "7cf996d20ef5012d",
+      "category": "automation",
+      "punchlineZh": "自动化处理无人岛活动",
+      "descriptionZh": "自动进行无人岛采集、工坊排班等操作。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "croizat:SomethingNeedDoing": {
+      "hash": "2621efe04284037d",
+      "category": "automation",
+      "punchlineZh": "干活干活。",
+      "descriptionZh": "现在已不再局限于生产制作宏脚本！",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "nightmare:TextAdvance": {
+      "hash": "2d08e677dcab9432",
+      "category": "automation",
+      "punchlineZh": "速通跑主线辅助工具。自动跳过对话气泡框并确认跳过过场动画",
+      "descriptionZh": "",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "errerer-dalamudplugins:NekoHackBox": {
+      "hash": "cc9da4711c2809d4",
+      "category": "other",
+      "punchlineZh": "猫猫盒子 NekoHackBox",
+      "descriptionZh": "猫猫盒子 NekoHackBox",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "punish:Avarice": {
+      "hash": "9833bc3e834d0a84",
+      "category": "combat",
+      "punchlineZh": "身位反馈插件，提供像素级精准的背面/侧面追踪、攻击距离指示器等功能。",
+      "descriptionZh": "身位反馈插件，提供像素级精准的背面/侧面追踪、攻击距离指示器等功能。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:Avarice": {
+      "hash": "9833bc3e834d0a84",
+      "category": "combat",
+      "punchlineZh": "身位反馈插件，提供像素级精准的背面/侧面追踪、攻击距离指示器等功能。",
+      "descriptionZh": "身位反馈插件，提供像素级精准的背面/侧面追踪、攻击距离指示器等功能。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "nightmare:AntiAfkKick-Dalamud": {
+      "hash": "7d82f4b43a351313",
+      "category": "utility",
+      "punchlineZh": "防止因长时间无操作而被 FFXIV 自动踢出游戏的 Dalamud 插件。安装即用，无需配置。",
+      "descriptionZh": "防止因长时间无操作而被 FFXIV 自动踢出游戏的 Dalamud 插件。安装即用，无需配置。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:Aetherment": {
+      "hash": "e241ae6b0514ee3b",
+      "category": "glamour",
+      "punchlineZh": "支持自动更新与更丰富自定义的 Mod 工具",
+      "descriptionZh": "自动更新 Mod，并提供更深入的自定义选项，例如调色及将材质合成到其他文件上。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "punish:LazyLoot": {
+      "hash": "255cd6a79732c34b",
+      "category": "automation",
+      "punchlineZh": "懒人专用的副本拾取 Roll 点工具。",
+      "descriptionZh": "提供带多种参数的 Roll 点命令：need | needonly | greed | pass | passall。\n支持聊天栏与弹窗提示输出以及 Roll 点延迟设置。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:LazyLoot": {
+      "hash": "255cd6a79732c34b",
+      "category": "automation",
+      "punchlineZh": "懒人专用的副本拾取 Roll 点工具。",
+      "descriptionZh": "提供带多种参数的 Roll 点命令：need | needonly | greed | pass | passall。\n支持聊天栏与弹窗提示输出以及 Roll 点延迟设置。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "otters-cn-3rd:ReMakePlacePlugin": {
+      "hash": "3099589ec749981f",
+      "category": "utility",
+      "punchlineZh": "自动保存并加载房屋内的家具布局。",
+      "descriptionZh": "自动保存并加载房屋内家具的摆放位置，支持从 ReMakePlace 程序导入或导出装修方案。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:MidiBard2": {
+      "hash": "17ebc31e9214256c",
+      "category": "social",
+      "punchlineZh": "使用 MIDI 文件或键盘进行吟游诗人演奏。\n由 FFXIV 吟游诗人与乐队社区 ffbard.com 提供支持",
+      "descriptionZh": "使用 MIDI 文件或键盘进行吟游诗人演奏。\n- 支持独奏与合奏模式\n- 提供装备与切换乐器的文本命令\n由 FFXIV 吟游诗人与乐队社区 ffbard.com 提供支持",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "veyn:vsatisfy": {
+      "hash": "95401d29172f4cb7",
+      "category": "automation",
+      "punchlineZh": "简化老主顾交易流程。",
+      "descriptionZh": "通过自动化流程让老主顾交易不再繁琐。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:vsatisfy": {
+      "hash": "95401d29172f4cb7",
+      "category": "automation",
+      "punchlineZh": "简化老主顾交易流程。",
+      "descriptionZh": "通过自动化流程让老主顾交易不再繁琐。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "nightmare:DynamicBridge": {
+      "hash": "4d7c2accf89ba05b",
+      "category": "glamour",
+      "punchlineZh": "允许你根据各种条件自动切换角色外观。",
+      "descriptionZh": "通过基于规则的预设并与其他热门外观自定义插件联动，自动切换角色外观。实现丝滑且贴合场景的变装效果，丰富游玩体验并增强沉浸感。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "sea-of-stars:DynamicBridge": {
+      "hash": "4d7c2accf89ba05b",
+      "category": "glamour",
+      "punchlineZh": "允许你根据各种条件自动切换角色外观。",
+      "descriptionZh": "通过基于规则的预设并与其他热门外观自定义插件联动，自动切换角色外观。实现丝滑且贴合场景的变装效果，丰富游玩体验并增强沉浸感。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "nightmare:HuntTrainAssistant": {
+      "hash": "793d9629f55848af",
+      "category": "social",
+      "punchlineZh": "狩猎列车辅助工具。",
+      "descriptionZh": "提供实用的狩猎车辅助功能，例如：高亮车头发言并屏蔽其他聊天信息、自动打开车头发送的地图坐标并自动传送到公布的目的地。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "veyn:vfaux": {
+      "hash": "383a2f40a7f18e4c",
+      "category": "utility",
+      "punchlineZh": "基于已知规律的幻巧拼图求解器",
+      "descriptionZh": "基于 ezFauxHollows 开发，但采用已知图案规律替代通用求解算法。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:vfaux": {
+      "hash": "383a2f40a7f18e4c",
+      "category": "utility",
+      "punchlineZh": "基于已知规律的幻巧拼图求解器",
+      "descriptionZh": "基于 ezFauxHollows 开发，但采用已知图案规律替代通用求解算法。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "unknownx7:NoClippy": {
+      "hash": "5802bf9513583554",
+      "category": "combat",
+      "punchlineZh": "减轻网络延迟对游戏部分操作的影响，并可显示 GCD 卡顿情况",
+      "descriptionZh": "减轻网络延迟对游戏部分操作（如能力技插入与状态判定）的影响。可作为 XivAlexander 的替代方案或与其配合使用。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "punish:Orbwalker": {
+      "hash": "5fc82240230633fb",
+      "category": "combat",
+      "punchlineZh": "丝 滑 走 A",
+      "descriptionZh": "在咏唱期间锁定玩家移动，帮助法系职业在战斗中最大化输出时间。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:Orbwalker": {
+      "hash": "5fc82240230633fb",
+      "category": "combat",
+      "punchlineZh": "丝 滑 走 A",
+      "descriptionZh": "在咏唱期间锁定玩家移动，帮助法系职业在战斗中最大化输出时间。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "combat-reborn:PassportCheckerReborn": {
+      "hash": "f78167fd35e1507f",
+      "category": "ui",
+      "punchlineZh": "在招募板列表旁显示队员信息的叠加层。",
+      "descriptionZh": "Passport Checker Reborn 是 PFFinder 插件的开源替代方案。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "nightmare:Stylist": {
+      "hash": "b309fa84251ac022",
+      "category": "utility",
+      "punchlineZh": "装备套装管理器",
+      "descriptionZh": "装备管理器，会自动监测你的套装是否有可升级装备，并通过单个命令一键更新。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "veyn:vfallguy": {
+      "hash": "333ed5f8fa0be2b3",
+      "category": "automation",
+      "punchlineZh": "轻松拿下那个成就！",
+      "descriptionZh": "全自动游玩《糖豆人》联动活动的脚本插件。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:vfallguy": {
+      "hash": "333ed5f8fa0be2b3",
+      "category": "automation",
+      "punchlineZh": "轻松拿下那个成就！",
+      "descriptionZh": "全自动游玩《糖豆人》联动活动的脚本插件。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "croizat:GlamourLog": {
+      "hash": "36a291e145b9458d",
+      "category": "glamour",
+      "punchlineZh": "全部都要收集齐",
+      "descriptionZh": "用于记录你所有已收集幻化及其他幻化相关微调的图鉴工具",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "nightmare:DSREyeLocator": {
+      "hash": "6494908130b13571",
+      "category": "combat",
+      "punchlineZh": "绝龙诗（幻想龙诗绝境战）辅助插件。",
+      "descriptionZh": "当前功能：\n解析双眼位置\n怒火之炎自动标点（支持全队及个人标点）\n与锁链搭档的连线提示",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:AutoLogin": {
+      "hash": "81697410b888e720",
+      "category": "automation",
+      "punchlineZh": "",
+      "descriptionZh": "在游戏首次启动时自动登录指定角色，并支持在掉线时自动重连并向你发送通知。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "otters-cn-3rd:BDTHPlugin": {
+      "hash": "51870d97f01d604c",
+      "category": "utility",
+      "punchlineZh": "房屋装修变得如此轻松！",
+      "descriptionZh": "通过坐标精准移动家具，并支持突破限制在任意位置摆放家具。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "unknownx7:Cammy": {
+      "hash": "123fa930129d365e",
+      "category": "utility",
+      "punchlineZh": "简洁的游戏镜头设置编辑器",
+      "descriptionZh": "一款简洁的镜头编辑器，可修改视距缩放和视野（FOV）等默认游戏设置。\n本插件属于视距解锁类工具，如介意此类功能请勿安装。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "combat-reborn:EasyZoomReborn": {
+      "hash": "def7626278499986",
+      "category": "utility",
+      "punchlineZh": "轻松解锁视距限制并控制视野（FOV）。输入 /ez 打开 EasyZoomReborn 配置窗口。",
+      "descriptionZh": "轻松解锁视距限制并控制视野（FOV）。输入 /ez 打开 EasyZoomReborn 配置窗口。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "combat-reborn:ActionTimelineReborn": {
+      "hash": "df610e1a507d99ec",
+      "category": "ui",
+      "punchlineZh": "实时展示你所释放的技能。",
+      "descriptionZh": "可自由配置的时间轴界面，记录并显示你使用过的所有技能。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "combat-reborn:RebornToolbox": {
+      "hash": "5aa0c4f16386ad87",
+      "category": "utility",
+      "punchlineZh": "细细品味吧！",
+      "descriptionZh": "由 Combat Reborn 团队提供的各类实用微调与小功能合集，无需为此单独安装多个插件",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "punish:Palantir": {
+      "hash": "7ae005911b1bd88b",
+      "category": "combat",
+      "punchlineZh": "只带了干面包和水就迷失在深层迷宫里了吗？",
+      "descriptionZh": "Palantir 是由 Liza Carvelli 开发的热门深层迷宫陷阱透视插件 PalacePal 的精神续作。它能基于众包数据库显示此前已记录的陷阱与埋藏的宝藏位置。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:Palantir": {
+      "hash": "7ae005911b1bd88b",
+      "category": "combat",
+      "punchlineZh": "只带了干面包和水就迷失在深层迷宫里了吗？",
+      "descriptionZh": "Palantir 是由 Liza Carvelli 开发的热门深层迷宫陷阱透视插件 PalacePal 的精神续作。它能基于众包数据库显示此前已记录的陷阱与埋藏的宝藏位置。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "combat-reborn:ZodiacBuddyReborn": {
+      "hash": "436e0485f175d7de",
+      "category": "automation",
+      "punchlineZh": "终于有理由主动打开你的魂武书（十二文书）了！",
+      "descriptionZh": "自动化完成 2.0 上古武器（古武）任务中的多个步骤",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "nightmare:Prioritizer": {
+      "hash": "7e87e857eab95555",
+      "category": "crafting",
+      "punchlineZh": "Prioritizer 会在生产制作期间将游戏进程优先级设为“高”。",
+      "descriptionZh": "Prioritizer 会在生产制作期间将游戏进程优先级设为“高”。再也不用担心游戏最小化时因偶发卡顿而导致制作失败。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "unknownx7:ReAction": {
+      "hash": "1651d596d46f3e65",
+      "category": "combat",
+      "punchlineZh": "战斗系统的体验优化（QoL）工具。",
+      "descriptionZh": "通过技能优先级队列（类似 MOAction）及多种便捷设置改善战斗系统体验。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "punish:Marketbuddy": {
+      "hash": "4f907b7c402c8b4c",
+      "category": "utility",
+      "punchlineZh": "少点几次鼠标，多赚几笔金币！",
+      "descriptionZh": "日常市场布告板交易操作的得力助手。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:Marketbuddy": {
+      "hash": "4f907b7c402c8b4c",
+      "category": "utility",
+      "punchlineZh": "少点几次鼠标，多赚几笔金币！",
+      "descriptionZh": "日常市场布告板交易操作的得力助手。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "nightmare:Battlevest": {
+      "hash": "c2cb2875542b77f3",
+      "category": "utility",
+      "punchlineZh": "战斗理符任务辅助工具",
+      "descriptionZh": "",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "nightmare:SelectString": {
+      "hash": "a005452f27d54486",
+      "category": "ui",
+      "punchlineZh": "使用数字键 0-9 代替鼠标选择菜单中的选项。",
+      "descriptionZh": "同样支持小键盘数字键。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "unknownx7:DalamudRepoBrowser": {
+      "hash": "19b7bc5ec86920c3",
+      "category": "utility",
+      "punchlineZh": "瞬间浏览并添加第三方插件仓库",
+      "descriptionZh": "用于浏览与管理第三方插件仓库的界面工具。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "uiharuayako-dalamudplugins:DalamudRepoBrowser": {
+      "hash": "04314ed7f7e4f809",
+      "category": "utility",
+      "punchlineZh": "瞬间浏览并添加第三方插件仓库",
+      "descriptionZh": "用于浏览与管理第三方插件仓库的界面工具。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "nightmare:WExtras": {
+      "hash": "d2744f67b3b0f907",
+      "category": "other",
+      "punchlineZh": "实验性的 Weatherman 扩展功能。",
+      "descriptionZh": "实验性的 Weatherman 扩展功能，使用风险自负。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "nightmare:ObjectExplorer": {
+      "hash": "f65a01a28942291e",
+      "category": "utility",
+      "punchlineZh": "便捷查看你周围当前存在对象的工具。",
+      "descriptionZh": "便捷查看你周围当前存在对象的工具。目前仅支持查看玩家对象。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "nightmare:UnloadErrorFuckOff": {
+      "hash": "4357f83432e7c1db",
+      "category": "other",
+      "punchlineZh": "[仅限插件开发者] 清除插件加载与卸载报错的插件。",
+      "descriptionZh": "[仅限插件开发者] 清除插件加载与卸载报错的插件，让插件开发再次变得轻松！",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "nightmare:Imagenation": {
+      "hash": "aef6b8cb98c1b40c",
+      "category": "other",
+      "punchlineZh": "图像绘制后端组件，需配合 Triggernometry（高级触发器）使用。",
+      "descriptionZh": "图像绘制后端组件，需配合 Triggernometry（高级触发器）使用。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "combat-reborn:NoSillyReborn": {
+      "hash": "5f5c0ca7969bf381",
+      "category": "combat",
+      "punchlineZh": "专为自己手动按技能、但偶尔会按错键的玩家打造。",
+      "descriptionZh": "No Silly Reborn 会根据你当前职业的一组规则检查你按下的每个技能。它要么将按键替换为当前增益或连击下可用的对应技能，要么拦截会被浪费掉的按键操作，而绝不会自行自动释放技能。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "unknownx7:OOBlugin": {
+      "hash": "b7e2142694dd229b",
+      "category": "other",
+      "punchlineZh": "OOB（oob oob）",
+      "descriptionZh": "OOB（oob oob）",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "sea-of-stars:heliosphere-plugin": {
+      "hash": "1de4c0b7b4d983b6",
+      "category": "glamour",
+      "punchlineZh": "直接与 Penumbra 集成的高效 Mod 管理器与平台。",
+      "descriptionZh": "Heliosphere 是一款专为直接搭配 Penumbra 使用而设计的 Mod 管理器与平台。它支持高效下载与快速安装，让你尽快回到享受 Mod 本身的乐趣中。\n\nHeliosphere 支持以下特性：\n- 直接安装至 Penumbra\n- 压缩且去重的轻量级下载\n- 可选的自动更新\n- 版本历史记录\n- Mod 更新日志\n- 在 Penumbra 中直接预览图片\n- 以及更多功能\n\n快来试试 Heliosphere，看看你是否能就此告别过去使用的旧 Mod 平台。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "nightmare:StandalonePluginManager": {
+      "hash": "6ba5f5c63f7fd6f8",
+      "category": "utility",
+      "punchlineZh": "简化手动安装插件的部署与升级流程。",
+      "descriptionZh": "- 简化手动安装插件的部署与升级流程。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "erdelf:FCTracker": {
+      "hash": "a43397c6abaea0c9",
+      "category": "social",
+      "punchlineZh": "帮你盯紧名下所有附属部队，省心省力。",
+      "descriptionZh": "追踪部队及相关信息，尤其适合用于新建和管理多个小号部队。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "combat-reborn:Understudy": {
+      "hash": "a18916d9a39fb3fa",
+      "category": "combat",
+      "punchlineZh": "你的副本进度与货币追踪器。",
+      "descriptionZh": "追踪每周高难副本 CD 进度、神典石、装备以及其他杂项数据。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "combat-reborn:HuntBuddyReborn": {
+      "hash": "0b802a9593857f31",
+      "category": "social",
+      "punchlineZh": "你的怪物狩猎好帮手。",
+      "descriptionZh": "你的怪物狩猎好帮手。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "nightmare:MaskedCarnivale": {
+      "hash": "ba8a39086676196c",
+      "category": "utility",
+      "punchlineZh": "在独立窗口中显示游戏画面",
+      "descriptionZh": "让你在录制或直播游戏时，隐藏所有 Dalamud 插件叠加层。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "punish:MappingTheRealm": {
+      "hash": "06ced8d5d322f50d",
+      "category": "automation",
+      "punchlineZh": "由此及彼，无论陆行、海路、飞空还是以太之光传送。",
+      "descriptionZh": "MappingTheRealm（MTR）是由 Knightmore 为 Puni.sh 开发的 FFXIV Dalamud 插件。它能规划路线并控制角色沿路径移动，支持在区域内步行与飞行，以及跨地图、跨住宅区和跨服务器旅行。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:MappingTheRealm": {
+      "hash": "06ced8d5d322f50d",
+      "category": "automation",
+      "punchlineZh": "由此及彼，无论陆行、海路、飞空还是以太之光传送。",
+      "descriptionZh": "MappingTheRealm（MTR）是由 Knightmore 为 Puni.sh 开发的 FFXIV Dalamud 插件。它能规划路线并控制角色沿路径移动，支持在区域内步行与飞行，以及跨地图、跨住宅区和跨服务器旅行。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "herc:MBT": {
+      "hash": "bafb86a5f72e9c70",
+      "category": "utility",
+      "punchlineZh": "多开实用工具包",
+      "descriptionZh": "一系列简化多开操作的实用工具以及 IPC 广播器",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "unknownx7:Fractionality": {
+      "hash": "5cc568837fa8f9f2",
+      "category": "other",
+      "punchlineZh": "已弃用",
+      "descriptionZh": "该插件的功能现已整合为 ReAction 中的一个选项。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "doomzao-plugins:MaskOfKefka": {
+      "hash": "19874c3d2861461a",
+      "category": "utility",
+      "punchlineZh": "主播模式：在直播游戏时不显示 Dalamud 叠加层。",
+      "descriptionZh": "FFXIV 主播模式插件。创建第二个纯净的游戏画面窗口（不含 ImGui/Dalamud 界面）供 OBS 捕获，还可选择同时隐藏游戏原生界面。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "t3knical-dalamudplugins:BossModRebornTekz": {
+      "hash": "c4104b65dd738924",
+      "category": "combat",
+      "punchlineZh": "BossMod Reborn 的非官方 Tekz 分支版本",
+      "descriptionZh": "由 Combat Reborn 团队开发的 BossMod Reborn 非官方分支——如需使用原版请从其官方仓库安装（https://github.com/FFXIV-CombatReborn/BossmodReborn）。\n\n本分支持续跟进上游更新，并针对新月岛（Occult Crescent）紧急遭遇战与危命任务（FATE），以及驯兽师（Beastmaster）Crucible of the Unbroken 挑战板进行了额外适配与回放调优。本分支出现的问题与上游无关，请向 https://github.com/t3knical/DalamudPlugins 反馈，切勿向 Combat Reborn 团队提交工单。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "t3knical-dalamudplugins:BeastMasterHelper": {
+      "hash": "d58bfd2e0580a5bf",
+      "category": "utility",
+      "punchlineZh": "追踪驯兽师（Beastmaster）职业进度与魔兽图鉴收集情况。",
+      "descriptionZh": "追踪驯兽师（Beastmaster）职业任务链及魔兽图鉴收集进度，自动从聊天栏记录捕获情况，并提供前往任务与图鉴目标的导航。支持搭配 vnavmesh 进行同地图寻路，以及搭配 Lifestream 进行跨地图传送。\n\n本插件为 Anmi 开发的驯兽师插件的英文分支。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "t3knical-dalamudplugins:ReactionHelper": {
+      "hash": "3a2d17cd350d3ce3",
+      "category": "combat",
+      "punchlineZh": "驱动技能循环插件的时间轴与职业反应触发器。",
+      "descriptionZh": "加载战斗时间轴（Cactbot 格式）或单职业配置文件，并将反应动作绑定至副本机制：支持监测自身、目标及小队状态，并触发按下技能、切换 MachinistHelper 或 BeastMasterHelper 开关、延后释放技能或显示提示警报等操作。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "t3knical-dalamudplugins:HunterV2": {
+      "hash": "7e7318345444482d",
+      "category": "automation",
+      "punchlineZh": "自动狩猎怪物以获取指定物品。",
+      "descriptionZh": "自动狩猎怪物以收集特定物品。支持自动传送至目标地图、召唤坐骑并飞往刷新点、接战并连续击杀怪物，实时追踪背包进度，并在所有启用的物品收集完成后自动返回出发地。\n\n支持将物品整理为狩猎清单、从 Artisan 导入材料列表（仅添加数据库中怪物掉落的材料），以及在游戏内编辑怪物数据库。\n\n需要前置插件：vnavmesh、Rotation Solver Reborn 与 Lifestream。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "doomzao-plugins:TruePing": {
+      "hash": "e8e8c87676abcf41",
+      "category": "utility",
+      "punchlineZh": "真实 FFXIV 延迟监测：准确反映体感延迟、网络抖动与丢包率。",
+      "descriptionZh": "通过测量游戏自身的心跳包往返时间（服务器实际响应的延迟）而非系统网络延迟，准确监测你的真实 FFXIV 延迟。由于直接读取游戏协议，即便使用代理或加速器（普通测速工具只能测到本地回环地址），也能反映真实的体感延迟。在悬浮窗与服务器信息栏中显示当前延迟、平均值、最小值、最大值、抖动及丢包率。\n\n指令：\n/trueping ：打开设置窗口\n/trueping overlay ：切换悬浮窗显示\n/trueping dtr ：切换服务器信息栏显示\n/trueping reset ：清空统计数据",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "littlenightmare-mydalamudplugins:UsedName": {
+      "hash": "d3d0184626721ab5",
+      "category": "social",
+      "punchlineZh": "记录玩家曾用名与备注昵称的简易工具。",
+      "descriptionZh": "用于记录玩家曾用名与备注昵称的简易工具，目前仅支持好友列表。右键点击目标即可添加或查看其曾用名与昵称。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "t3knical-dalamudplugins:OccultHelper": {
+      "hash": "256f8885ba418df1",
+      "category": "automation",
+      "punchlineZh": "新月岛辅助工具，让你的探索体验更加顺畅。",
+      "descriptionZh": "新月岛辅助工具，全面优化你的新月岛探索体验。\n- 告别繁琐的“跑图”和“找宝箱”。\n- 精巧的危命任务（FATE）与紧急遭遇战（CE）面板，不仅展示对应奖励，还能辅助自动寻路前往。\n- 额外提供功能更激进的“Illegal 模式”，适合想要挂机或更轻松游玩的玩家。\n\n指令前缀：occulthelper（别名：och）\n  /occulthelper → 打开主窗口\n  /occulthelper config → 打开设置（别名：cfg、c）\n  /occulthelper config list → 列出配置项键名\n  /occulthelper config get <key> → 打印配置项的值\n  /occulthelper config set <key> <value> → 设置配置项的值\n  /occulthelper buff → 开始/停止增益状态循环\n  /occulthelper tp [fate|ce|pot] → 传送至最近的对应活动附近\n  /occulthelper illegal [on|off|toggle] → 控制 Illegal 模式（无参数时打开窗口）\n  /occulthelper cmd flag-active-ce → 在地图上标记正在报名的 CE\n  /occulthelper cmd flag-active-fate → 在地图上标记活跃的 FATE\n  /occulthelper cmd flag-active-non-pot-fate → 在地图上标记非宝箱类 FATE\n  /occulthelper reload-translations → 重新加载翻译文件（别名：rt）\n  /och … → 与 /occulthelper 相同（旧版别名；也支持 /occultcrescenthelper）",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "t3knical-dalamudplugins:BardPerformanceHelper": {
+      "hash": "293dae1c7b76cf97",
+      "category": "social",
+      "punchlineZh": "FFXIV 吟游诗人 MIDI 演奏器与乐队管理工具：自动演奏、小队同步与合奏校时。",
+      "descriptionZh": "支持使用播放列表、分音轨控制和自动切换乐器在任意乐器上演奏 MIDI 乐曲。可作为队长组建小队乐队：由队长为全员统一播放曲目、切换乐器、分配音轨并同步开始合奏。队长还可直接向队员发送曲目，队员无需本地拥有 MIDI 文件（曲目仅保存在内存中，不会写入硬盘）。功能涵盖队形排列与跟随模式、精简悬浮窗、情感动作，以及可选的队员辅助功能（视角与渲染微调、自动接受列表好友请求、重启或关闭客户端）。所有通信均点对点加密直连，不经过任何外部服务器，且任何控制角色或游戏的选项均需队员主动授权开启。\n\n使用 /bph 打开窗口。队形功能需要前置插件 vnavmesh。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "t3knical-dalamudplugins:PingWatcher": {
+      "hash": "4f729c928631be1c",
+      "category": "utility",
+      "punchlineZh": "支持 Linux 系统的延迟显示插件。",
+      "descriptionZh": "在服务器信息栏显示当前连接延迟，并可选开启延迟曲线图与监控窗口。\n\n此版本增加了适用于 Linux/Wine 环境的服务器地址检测方式（原版 ClientState 方法在 Wine 下无法正确解析游戏服务器地址）。\n\n本插件为 karashiiro 开发的 PingPlugin 的非官方分支，依据 MIT 协议重新分发，原作者版权归 karashiiro 所有。\n\n原项目地址：https://github.com/karashiiro/PingPlugin",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "t3knical-dalamudplugins:PartyRecruitmentHelper": {
+      "hash": "ef22b80b45d7d996",
+      "category": "utility",
+      "punchlineZh": "保存并自动恢复招募板的小队职能坑位配置。",
+      "descriptionZh": "用于管理招募板招募配置的实用插件。支持保存预设的小队坑位布局，并在队友退队时自动重新应用配置，免去反复手动重新设置职能坑位的麻烦。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "t3knical-dalamudplugins:PartyMonitor": {
+      "hash": "88ade340025bd0ae",
+      "category": "social",
+      "punchlineZh": "监控小队成员变动。",
+      "descriptionZh": "监控你的小队状态并报告成员变动。追踪队友加入与离开、支持查询战斗记录，并可选将小队动态推送至 Discord 频道。\n\nDiscord 与 FFLogs 联动为可选功能，需在插件设置中自行填写个人凭据，插件本身不内置任何密钥或凭据。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:SkipCutscene": {
+      "hash": "c411aa4ba6a5cd6c",
+      "category": "automation",
+      "punchlineZh": "帮你跳过“随机任务：主线剧情”中的过场动画。",
+      "descriptionZh": "一款可自动跳过“随机任务：主线剧情”副本内过场动画的插件。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "sea-of-stars:Glamourer": {
+      "hash": "f43a1c8146bbc0d1",
+      "category": "glamour",
+      "punchlineZh": "修改并保存玩家角色的外观。",
+      "descriptionZh": "提供修改和保存玩家角色外貌、捏脸数据与装备幻化的功能。需安装并启用 Penumbra 方可正常运行，还可在 Penumbra 的“变更物品”标签页中添加预览选项。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "karlin-z-dalamudplugins:KodakkuAssist": {
+      "hash": "d7c58208bf395cbf",
+      "category": "combat",
+      "punchlineZh": "一个辅助小玩具。",
+      "descriptionZh": "一个辅助小玩具。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "hyirax-almondplugins:AlmondHousing": {
+      "hash": "3c9e21c525d1ade6",
+      "category": "utility",
+      "punchlineZh": "杏仁造境 · FF14 房屋装修工坊 /almond",
+      "descriptionZh": "杏仁造境（AlmondHousing）—— 专注 FF14 房屋装修场景的实用工具，提供家具检索、布局管理、物料盘点、加密分享与高级摆放调节功能。\n\n输入 /almond 打开面板。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "aeassistdev-aeassist:AEAssist4": {
+      "hash": "8acf5780c923fb86",
+      "category": "combat",
+      "punchlineZh": "AEAssist4 战斗自动循环插件。",
+      "descriptionZh": "让 AEAssist 再次伟大。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "niguangowo:DalamudMCP": {
+      "hash": "801e169051f99772",
+      "category": "utility",
+      "punchlineZh": "连接 AI 助手，辅助插件开发与调试。",
+      "descriptionZh": "通过 MCP 协议连接 AI 助手与《最终幻想14》，提供游戏状态读取、界面调试、日志与插件检查等工具。\n安装后输入 /dalamudmcp 打开设置；默认只读，修改游戏状态需手动开启。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "sea-of-stars:SimpleHeels": {
+      "hash": "8997e872daab44a1",
+      "category": "glamour",
+      "punchlineZh": "调整角色模型的空间位置与高度。",
+      "descriptionZh": "用于调整角色模型的空间位置与高度。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "karlin-z-dalamudplugins:PvPSelector": {
+      "hash": "3417ab00636c07ab",
+      "category": "combat",
+      "punchlineZh": "PvP 选敌辅助插件。",
+      "descriptionZh": "自动选中攻击范围内当前生命值最低的敌方目标的 PvP 辅助插件。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "niguangowo:NyaDamagePrediction": {
+      "hash": "b34e288153dc500c",
+      "category": "combat",
+      "punchlineZh": "为伤害飘字添加百分比伤害显示的插件。",
+      "descriptionZh": "使用 /ndp 打开配置界面。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dajoey-lalalazy:GluttonyCombo": {
+      "hash": "8dc7bfdd6bb93af9",
+      "category": "combat",
+      "punchlineZh": "Wrath Combo 的 Lalalazy 分支——专为懒人打造的极简一键连击插件。",
+      "descriptionZh": "Gluttony Combo —— 面向极简懒人玩家的 XIVCombo 一键连击与自动循环插件（Lalalazy 分支）。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:XIVComboExpanded": {
+      "hash": "f5caef6cd1fb35dd",
+      "category": "combat",
+      "punchlineZh": "将连击技能与互斥技能整合至单一按键。",
+      "descriptionZh": "将连击技能与互斥技能整合到同一个按键上。例如可将 1-2-3 三段连击浓缩为连续按 1-1-1 触发。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "pyreymo-event-horizon:EventHorizon": {
+      "hash": "52d00d645d07602a",
+      "category": "utility",
+      "punchlineZh": "让你视野中只保留重要的玩家角色。",
+      "descriptionZh": "控制周围人群显示密度、优先保留重要玩家，并可排查特定玩家被屏蔽隐藏的原因。使用 /eventhorizon 或 /eh 打开。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "nukoooooooo-dalamudplugins:BetterFakeName": {
+      "hash": "8fba4e91eeca5c53",
+      "category": "ui",
+      "punchlineZh": "在游戏界面中伪装你的角色名称。",
+      "descriptionZh": "在游戏界面中将你的角色名称显示为自定义假名。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:FFLogsViewer": {
+      "hash": "b7d982b39b1f6b44",
+      "category": "combat",
+      "punchlineZh": "在游戏内查看 FF Logs 排名百分比。",
+      "descriptionZh": "在游戏内直接查看玩家的 FF Logs 排名百分比数据，并在右键菜单中添加快捷查询入口。界面布局、样式、统计项目及默认指标等均可在设置中自定义。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "nukoooooooo-dalamudplugins:FFLogsViewer": {
+      "hash": "b7d982b39b1f6b44",
+      "category": "combat",
+      "punchlineZh": "在游戏内查看 FF Logs 排名百分比。",
+      "descriptionZh": "在游戏内直接查看玩家的 FF Logs 排名百分比数据，并在右键菜单中添加快捷查询入口。界面布局、样式、统计项目及默认指标等均可在设置中自定义。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "bluefissure-dalamudplugins:Inviter": {
+      "hash": "0d9e5e221a87ad4f",
+      "category": "social",
+      "punchlineZh": "自动组队邀请工具。",
+      "descriptionZh": "自动向玩家发送小队邀请（不支持跨界通讯贝）。输入 /xinvite 打开设置。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "moewcorp-dalamudplugins:Chameleon": {
+      "hash": "f4ab96b5442959c2",
+      "category": "ui",
+      "punchlineZh": "从内存层面实现真实的角色假名替换。",
+      "descriptionZh": "在内存层面实现角色名称伪装替换。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:DoubleWeaver": {
+      "hash": "9d96fa4060ea99a6",
+      "category": "combat",
+      "punchlineZh": "高延迟网络下的双插能力技辅助。",
+      "descriptionZh": "帮助玩家在高延迟网络环境下稳定实现双插能力技。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "bluefissure-dalamudplugins:DoubleWeaver": {
+      "hash": "be8b2a1e0b8d82cf",
+      "category": "combat",
+      "punchlineZh": "高延迟网络下的双插能力技辅助。",
+      "descriptionZh": "帮助玩家在高延迟网络环境下稳定实现双插能力技。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:HousingPos": {
+      "hash": "0352230955107a9a",
+      "category": "utility",
+      "punchlineZh": "房屋装修坐标工具。",
+      "descriptionZh": "自动保存并批量加载房屋内家具的摆放位置与坐标。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "bluefissure-dalamudplugins:HousingPos": {
+      "hash": "8a2f907c9f58a68a",
+      "category": "utility",
+      "punchlineZh": "房屋装修坐标工具。",
+      "descriptionZh": "自动保存并批量加载房屋内家具的摆放位置与坐标。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "uiharuayako-dalamudplugins:CombatCursorContainment": {
+      "hash": "ed226b5740d053f1",
+      "category": "utility",
+      "punchlineZh": "战斗期间自动将鼠标光标限制在游戏窗口内。",
+      "descriptionZh": "在进入与退出战斗状态时，自动切换游戏内的“将鼠标操作限制在游戏窗口内”设置。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "uiharuayako-dalamudplugins:RoleplayersToolbox": {
+      "hash": "53df31a1b4326ed4",
+      "category": "social",
+      "punchlineZh": "角色扮演（RP）玩家工具箱 —— Kitsune 修复版。",
+      "descriptionZh": "面向角色扮演（RP）玩家的综合工具箱 —— Kitsune 修复维护版。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dragonw233-dalamudplugins:AutoDuty": {
+      "hash": "68590c68a1beeb0b",
+      "category": "automation",
+      "punchlineZh": "全自动打本挂机插件。",
+      "descriptionZh": "全自动帮你打副本的插件，支持亲信战友、剧情辅助器、冒险者小队、多变迷宫及常规匹配副本。需要前置插件：BossMod、vnavmesh 以及循环插件（BossMod AutoRotation 或 RotationSolverReborn）。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "bluefissure-dalamudplugins:IMEPlugin": {
+      "hash": "a7d206edd5945827",
+      "category": "ui",
+      "punchlineZh": "",
+      "descriptionZh": "将游戏内置输入法回退为系统输入法。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "bluefissure-dalamudplugins:SmartVote": {
+      "hash": "911d26f49c89b65e",
+      "category": "automation",
+      "punchlineZh": "",
+      "descriptionZh": "自动为你智能投出副本结束后的最佳队员（MVP）推荐。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "bluefissure-dalamudplugins:WindowLocker": {
+      "hash": "21da8b80bcc54909",
+      "category": "ui",
+      "punchlineZh": "",
+      "descriptionZh": "用于锁定指定游戏窗口位置的简易插件。输入 /windowlocker 打开设置。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "veeversw-dalamudplugins:AetherphoneCN": {
+      "hash": "b7d5937599252156",
+      "category": "social",
+      "punchlineZh": "专为艾欧泽亚冒险者打造的以太智能手机。",
+      "descriptionZh": "将日常各类功能整合进同一个游戏内“智能手机”窗口：一部设备，畅享丰富便捷的游戏内应用与社交体验。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dajoey-lalalazy:ARControlPRTest2": {
+      "hash": "4069eaaf234e3b92",
+      "category": "automation",
+      "punchlineZh": "仅限测试版本 —— zbee/ARC PR#3 IPC 接口测试（独立实例）。",
+      "descriptionZh": "zbee/ARC PR #3（ipc-venture-work）的临时测试构建版：新增供 LazyCrafter 的 ArcDispatch 调用的 ARC.AddItem / ARC.GetInProgress / ARC.GetListCount IPC 接口。由于采用不同的 InternalName，可与正式版 ARControl 共存安装且在静息状态下不会产生配置或 IPC 冲突，仅用于游戏内验证。预置复制了你现有的 ARControl 雇员探险配置，无需重新设置。本版本不提供后续维护，测试完成后请卸载移除。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dajoey-lalalazy:ArmoireAutoFill": {
+      "hash": "674c4e7cb5eadbcc",
+      "category": "utility",
+      "punchlineZh": "按副本分类查看尚未收集的可存入收藏柜装备。",
+      "descriptionZh": "列出游戏内所有可存入收藏柜的副本掉落装备，并标注每件装备当前位于背包、收藏柜中或尚未获取。支持按等级排序、隐藏已收集完整的副本以及切换显示已拥有物品。每次登录游戏后在旅馆打开一次收藏柜界面即可同步柜内状态；背包和已穿戴状态则会自动检测。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dajoey-lalalazy:AutoPotion": {
+      "hash": "26034a7d3adbf990",
+      "category": "automation",
+      "punchlineZh": "按职业独立配置的自动喝体力药、魔力药及深层迷宫恢复药插件。",
+      "descriptionZh": "在达到设定阈值时自动使用最高品级的体力药水、以太药（魔力药）以及深层迷宫持续恢复药（深宫持续恢复药 / 优雷卡恢复药 / 正统恢复药 / 朝圣恢复药）。每种药水的触发阈值与开关状态均按职业单独保存，法系与防护职业可配置完全不同的方案。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "latihas-dalamud-plugins:Browsingway": {
+      "hash": "7145c3670dd55bf8",
+      "category": "ui",
+      "punchlineZh": "在游戏内渲染浏览器悬浮窗（WebView2，支持简中与英文）。",
+      "descriptionZh": "在游戏内直接渲染网页浏览器悬浮窗，让你在全屏模式（含 G-SYNC）下也能正常使用 ACT 悬浮统计页。\n通过下方设置按钮或输入 /bw config 指令进行配置。\n基于 ackwell 的 BrowserHost 插件开发。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "aspher0-bypassemote:BypassEmote": {
+      "hash": "0b50ad9533a80f97",
+      "category": "social",
+      "punchlineZh": "无视解锁限制，自由使用任意情感动作。",
+      "descriptionZh": "一款让你无视是否已解锁即可播放游戏内任意情感动作的简易插件。\n只需像平常一样输入情感动作指令即可触发。\n同时兼容自定义动作模组，并可在外观同步服务中正常显示。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "sea-of-stars:CustomizePlus": {
+      "hash": "5089aaec117321eb",
+      "category": "glamour",
+      "punchlineZh": "突破 FFXIV 原版限制，深度自定义角色外观。",
+      "descriptionZh": "通过直接编辑角色骨骼参数，突破《最终幻想14》原有捏脸限制，实现高度自由的角色外形定制。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "otters-cn-3rd:IINACT": {
+      "hash": "f7d74136e2f168d6",
+      "category": "combat",
+      "punchlineZh": "战斗数据解析插件。",
+      "descriptionZh": "在类似 ACT 的宿主环境中运行 FFXIV_ACT_Plugin 的插件，并集成了针对现代 .NET 深度移植改造的 OverlayPlugin 悬浮窗组件。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "sea-of-stars:Ktisis": {
+      "hash": "87ee8016fcb25968",
+      "category": "glamour",
+      "punchlineZh": "",
+      "descriptionZh": "用于在集体动作（GPose）中进行角色摆拍与截图创作的强大姿态编辑工具。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dajoey-lalalazy:LazyCurrencySpender": {
+      "hash": "0ecab423da7a7bc5",
+      "category": "utility",
+      "punchlineZh": "为你的各类 FFXIV 货币寻找最优兑换与变现方案。",
+      "descriptionZh": "衍生自 Blackcatz1911 的 CurrencySpender 插件。从此不再纠结“这些货币该换什么好”：支持接入 Universalis 实时物价数据、排查与各货币绑定的未收集物品，助你高效规划并最大化利用游戏内各类货币资源。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dajoey-lalalazy:LazyFateAutomation": {
+      "hash": "95b9673a2f467151",
+      "category": "automation",
+      "punchlineZh": "基于 vnavmesh、Lifestream 与 Gluttony Combo 的全自动刷 FATE 插件。",
+      "descriptionZh": "全自动刷取危命任务（FATE），支持上古武器魂晶、魂武发光水晶、义军记忆晶块、幻影半魂晶、妖怪手表徽章以及双色宝石。深度整合 vnavmesh 寻路与飞行、Lifestream 切图传送、TextAdvance 对话跳过以及 Gluttony Combo/BossMod 自动战斗。输入 /lazyfate 打开窗口。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dajoey-lalalazy:LazyFishSitter": {
+      "hash": "5d46518b2da766e0",
+      "category": "crafting",
+      "punchlineZh": "钓鱼时自动让你坐下，就这么简单。",
+      "descriptionZh": "钓鱼期间每隔几秒检查一次状态，若未处于坐姿则自动执行 /sit 指令。一旦你已坐下（席地而坐、坐椅子或切换坐姿）便不再干预。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dajoey-lalalazy:LazyGearCollector": {
+      "hash": "fb6bebe40e4c9b95",
+      "category": "utility",
+      "punchlineZh": "逐件追踪可升级装备套装的收集进度与升级所需材料成本。",
+      "descriptionZh": "逐件追踪可升级装备系列的收集情况。目前首发支持“新月岛：北角”的幻影套装（涵盖全部 7 种职能、5 个部位与 4 个阶段）。直观展示已拥有的装备及强化阶段、下一阶段升级消耗，以及凑齐单个职能或全套收藏还缺多少货币与强化材料。所有物品 ID 与价格均在运行时直接读取游戏内商店数据，跨版本也能保持准确。同时会标出可免费以旧换新的装备。输入 /lazygear 打开窗口。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dajoey-lalalazy:LazyHub": {
+      "hash": "b64414ca0ea0fcc3",
+      "category": "utility",
+      "punchlineZh": "一站式管理所有 lalalazy 系列插件的集成窗口。",
+      "descriptionZh": "用于统一管理整套 lalalazy 插件的游戏内集成面板。可在此集中启用或停用插件、调整常用设置并打开对应窗口，同时在首页内置了 Gluttony Combo 自动循环开关、可拖拽至热键栏的快捷技能按钮以及服务器信息栏入口。输入 /lazy 打开。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dajoey-lalalazy:LazyMarketCompanion": {
+      "hash": "3dc4e7bd83c326bb",
+      "category": "automation",
+      "punchlineZh": "自动上架常售物品并智能匹配市场布告板最低价。",
+      "descriptionZh": "维护一份“常售物品”自动上架清单。插件会按你设定的堆叠数量通过雇员上架物品（支持在背包保留指定数量），并直接匹配市场布告板当前最低价进行定价而非恶意压价，整个流程可直接嵌入 AutoRetainer 的雇员探险循环中自动执行。同时支持对现有上架商品自动调价（Auto Pinch）。作为 Dagobert Price Matcher 的继任版本，会自动导入你原有的旧版配置。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dajoey-lalalazy:LazySkywardTracker": {
+      "hash": "e295d7d46b9c7de1",
+      "category": "crafting",
+      "punchlineZh": "追踪全职业天穹街技巧点进度，冲刺无齿翼龙坐骑成就。",
+      "descriptionZh": "追踪所有生产与采集职业的天穹街技巧点进度，助力达成无齿翼龙坐骑成就。自动扫描背包中可提交的天穹街重建物品，并估算提交后可增加的点数，在各职业进度条上以青色延伸段直观展示。输入 /lazysky 打开。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dajoey-lalalazy:LazyWTMath": {
+      "hash": "43a91082ca629dd8",
+      "category": "utility",
+      "punchlineZh": "FFXIV 库洛的空想帐（天书）连线概率计算器。",
+      "descriptionZh": "在库洛的空想帐界面上实时显示各条连线的达成概率，并计算点击“重排”后的平均期望概率，已针对现代版本 FFXIV 升级适配。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dajoey-lalalazy:LazyCrafter": {
+      "hash": "7169b59223cfec07",
+      "category": "crafting",
+      "punchlineZh": "一键盘点当前可制作配方、评估市场收益，并联动完成缺料采购与制作。",
+      "descriptionZh": "统计所有你能够制作的配方，按缺少材料的获取难易度分类归档，结合 Universalis 查询实时市场价格，并将缺料采集或采购任务直接分派给 Artisan / GBR / ARC / Lifestream 自动处理。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dajoey-lalalazy:LazyCrucible": {
+      "hash": "cd7f2ab281a6bf07",
+      "category": "combat",
+      "punchlineZh": "驯兽师试炼副本 Crucible of the Unbroken 魔物伙伴自动编队与每战搭配助手。",
+      "descriptionZh": "专为驯兽师（Beastmaster）副本 Crucible of the Unbroken 设计。可在弯枝牧场入口界面自动填满 10 只魔物伙伴的出战阵容，并在每场战斗前自动填充 3 个战角（Battlehorn）栏位，根据当前战斗机制（元素弱点、打断、驱散、净化与控制）优选魔物，同时自动跳过阵亡魔物并轮换残血魔物。选定方案会在聊天栏播报。每项自动化功能均配有独立开关，且手动修改始终优先。内置全关卡魔物选择顾问，以及将每次试炼界面记录至 Dalamud 日志的只读记录器。输入 /lazycrucible 打开。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dajoey-lalalazy:LazyFoodBuff": {
+      "hash": "43ce821c399eef8e",
+      "category": "automation",
+      "punchlineZh": "再也不会忘记进本吃食物了。",
+      "descriptionZh": "在战斗副本中自动进食食物，支持按职业单独选择食物、根据最佳属性自动挑选以及低食物余量提醒。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dajoey-lalalazy:LazyHunt": {
+      "hash": "401279ff816e1cc4",
+      "category": "automation",
+      "punchlineZh": "Sonar 发现 A 怪，LazyHunt 自动前往并击杀。",
+      "descriptionZh": "读取 Sonar 获取到的 A 级恶名精英（A 怪）情报并逐一自动追猎：通过 Lifestream 跨服（同大区）及切换分线、Mapping The Realm 自动飞往目标点、Gluttony Combo 自动接战击杀。追踪范围可沿用 Sonar 自身的播报设置，或在插件内按资料片单独勾选。需要前置插件：Sonar、Mapping The Realm、Lifestream 与 Gluttony Combo。输入 /lazyhunt 打开窗口。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dajoey-lalalazy:LazyRetainerLive": {
+      "hash": "b395889a8c0276bd",
+      "category": "utility",
+      "punchlineZh": "为你的面板提供实时的雇员探险倒计时接口。",
+      "descriptionZh": "通过本地回环 HTTP 接口（127.0.0.1:10504）实时输出当前登录角色的雇员与探险任务状态，使 FFXIV 仪表盘中继工具能够展示精确的实时雇员探险倒计时，无需依赖偶尔会有延迟的 AutoRetainer 本地缓存文件。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "otters-cn-3rd:LightlessSync": {
+      "hash": "ed5c31c93937d79a",
+      "category": "glamour",
+      "punchlineZh": "让他人眼中的你，正如你所装扮的那样。",
+      "descriptionZh": "自动与其他配对客户端同步你的 Penumbra 模组以及当前的 Glamourer 外观幻化状态。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:LMeter": {
+      "hash": "8cd8c34418f57449",
+      "category": "combat",
+      "punchlineZh": "",
+      "descriptionZh": "用于在游戏内展示 ACT 战斗日志统计数据的悬浮窗插件。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "bluefissure-mare-client:MareSynchronos": {
+      "hash": "9c9e4b44979f8fdc",
+      "category": "glamour",
+      "punchlineZh": "让他人眼中的你，正如你所装扮的那样。",
+      "descriptionZh": "自动与其他配对客户端同步你的 Penumbra 模组以及当前的 Glamourer 外观幻化状态。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "otters-cn-3rd:MultiHit": {
+      "hash": "a51069607c0b6634",
+      "category": "ui",
+      "punchlineZh": "将单次伤害飘字拆分为多段连击飘字效果。",
+      "descriptionZh": "将游戏内的单段伤害飘字拆分为多段打击效果显示。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "redasteroid-dalamudplugins:OOBlugin": {
+      "hash": "2ad7fc8087385ff0",
+      "category": "social",
+      "punchlineZh": "越界出图（Out of Bounds）探索工具。",
+      "descriptionZh": "越界出图（Out of Bounds）探索辅助插件。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "sea-of-stars:Penumbra": {
+      "hash": "6075ec0178eb109e",
+      "category": "glamour",
+      "punchlineZh": "运行时模组（Mod）加载与管理器。",
+      "descriptionZh": "在游戏运行时动态加载与管理各类外观及本地模组（Mod）的核心插件。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dajoey-lalalazy:PvPSolver": {
+      "hash": "e3418b92ce6f78e2",
+      "category": "combat",
+      "punchlineZh": "仅限 PvP 区域的自动技能循环插件。",
+      "descriptionZh": "专为 FFXIV PvP 玩法设计的自动技能循环插件，仅在进入 PvP 区域后生效。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "dragonw233-dalamudplugins:SkyEye": {
+      "hash": "2ad5bbf8bc1ed102",
+      "category": "utility",
+      "punchlineZh": "优雷卡（ULK）辅助工具。",
+      "descriptionZh": "改版 SkyEye 优雷卡（ULK）辅助工具。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "flyrio-targetselector:StarlightBreaker": {
+      "hash": "49b991bab1ab6b09",
+      "category": "ui",
+      "punchlineZh": "关闭屏蔽词过滤，并高亮显示聊天栏与招募板中的屏蔽词。",
+      "descriptionZh": "关闭游戏内的屏蔽词过滤，并对聊天频道或招募板中发出的屏蔽词进行特殊高亮显示。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "flyrio-targetselector:TextAdvance": {
+      "hash": "c1c404484264bfeb",
+      "category": "automation",
+      "punchlineZh": "任务速通辅助工具，自动跳过对话框并自动确认跳过过场动画。",
+      "descriptionZh": "任务速通辅助工具。自动跳过任务对话字幕框、自动确认跳过过场动画。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:XIVSlothComboX": {
+      "hash": "7f1e678e33164429",
+      "category": "combat",
+      "punchlineZh": "将连击技能与互斥技能整合至单一按键，并提供更多扩展功能。",
+      "descriptionZh": "将连击技能与互斥技能整合至单一按键，并在此基础上提供更丰富的扩展功能。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "flyrio-targetselector:WondrousTailsSolver": {
+      "hash": "20917b3735aef745",
+      "category": "utility",
+      "punchlineZh": "在库洛的空想帐（天书）界面实时显示连线概率。",
+      "descriptionZh": "在库洛的空想帐（天书）界面中实时显示 1 线、2 线、3 线达成概率，并提供重排后的平均期望概率参考。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "flyrio-targetselector:RouletteCompanion": {
+      "hash": "e30a48c8be2e17ae",
+      "category": "utility",
+      "punchlineZh": "自动记录每日随机任务，包含指导者随机任务。",
+      "descriptionZh": "帮助你自动记录每日随机任务完成情况、导出统计报告，并支持实时同步数据至 DungeonLogger。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "alittlerecallinglittlebrother-dalamudcn-plugins:DoorbellCN": {
+      "hash": "607a1dc8292cb701",
+      "category": "social",
+      "punchlineZh": "住宅门铃自动迎宾宏工具。",
+      "descriptionZh": "面向住宅访客的门铃自动迎宾辅助工具，支持通过宏向来访玩家发送迎宾互动。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "ai-localized",
+      "updatedAt": "2026-12-26T01:33:42.038Z"
+    },
+    "zhui-zi:KeitaToolbox": {
+      "hash": "0e13e19c05468dd4",
+      "category": "utility",
+      "punchlineZh": "整合多种米线功能",
+      "descriptionZh": "整合多种米线功能",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:10.794Z"
+    },
+    "zhui-zi:TigerACT": {
+      "hash": "9715452256c9eabc",
+      "category": "combat",
+      "punchlineZh": "简单优雅的dalamud act",
+      "descriptionZh": "简单优雅的dalamud act",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:10.794Z"
+    },
+    "niguangowo:AetheryteLinkInChat": {
+      "hash": "bd3d683a60a3271c",
+      "category": "utility",
+      "punchlineZh": "点击聊天中的传送链接，快速前往狩猎和寻宝地点。",
+      "descriptionZh": "为游戏内聊天消息中的地图坐标添加传送链接，点击即可传送到最近的以太之晶。输入 /alic 打开设置。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:10.794Z"
+    },
+    "niguangowo:BOCCHI": {
+      "hash": "c70ef8bbd1a1d96f",
+      "category": "utility",
+      "punchlineZh": "BOCCHI 可以帮助您更加顺利地体验新月岛 (在线安装Only)",
+      "descriptionZh": "BOCCHI 旨在让您的新月岛体验更加流畅。\n- 不再有那些烦人的“跑腿”或“寻找宝箱”了。那是给失败者玩的。\n- 一个可爱的小 Fate 和 CE 面板会告诉您它提供了什么奖励，并帮助您自动找到它，哇哦。\n- 一个极端非法的“非法模式”，适合那些宁愿摸摸草地或玩有价值内容的游戏的人。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:10.794Z"
+    },
+    "niguangowo:BossModReborn": {
+      "hash": "10710d18d8c9490d",
+      "category": "combat",
+      "punchlineZh": "Boss 战斗机制辅助工具",
+      "descriptionZh": "提供 Boss 战斗雷达、机制辅助、冷却规划和战斗回放分析。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:10.794Z"
+    },
+    "niguangowo:FuckAnimationLock": {
+      "hash": "826402599d16fe42",
+      "category": "combat",
+      "punchlineZh": "自定义动画锁 (在线安装Only)",
+      "descriptionZh": "打本我就要三插，闲鱼小店死个妈",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:10.794Z"
+    },
+    "niguangowo:KeyboundBrawler": {
+      "hash": "fa72b414b1750afd",
+      "category": "automation",
+      "punchlineZh": "魔光键影自动输入与结算助手。",
+      "descriptionZh": "进入魔光键影比赛后自动输入词条，优先处理屏障强化、读条敌人和接近屏障的词条，支持固定或按词条长度动态调整提交间隔，悬浮窗可暂停、恢复并调整提交延迟，并可在成绩窗口自动点击退出。使用 /keybound 或 /ktg 打开设置。实验功能，部分机制尚未验证。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:10.794Z"
+    },
+    "niguangowo:LazyLoot": {
+      "hash": "7f4ea83cfe142e7b",
+      "category": "automation",
+      "punchlineZh": "自动处理任务中的战利品。",
+      "descriptionZh": "使用命令或自动规则处理战利品，可选需求、贪婪或放弃。\n支持自定义掷骰延迟，以及通过聊天栏和弹窗显示结果。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:10.794Z"
+    },
+    "niguangowo:Lifestream": {
+      "hash": "a9a061cf0abe03a2",
+      "category": "utility",
+      "punchlineZh": "快捷使用都市传送网与跨界传送。",
+      "descriptionZh": "- 一键传送至其他服务器或都市传送网目的地\n- 点击地图上的城内以太之晶即可传送",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:10.794Z"
+    },
+    "niguangowo:LuckyStar": {
+      "hash": "1e1c204b78bf519f",
+      "category": "automation",
+      "punchlineZh": "自动农怪（需安装vnavmesh及自动循环插件）",
+      "descriptionZh": "woc！触发组！",
+      "translated": false,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:10.794Z"
+    },
+    "niguangowo:MechanicSim": {
+      "hash": "d20357c8f04d5282",
+      "category": "combat",
+      "punchlineZh": "一个可以联机的FFXIV机制模拟器",
+      "descriptionZh": "Nope.",
+      "translated": false,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:10.794Z"
+    },
+    "niguangowo:NyaDraw": {
+      "hash": "2c4b9855a4bbdb99",
+      "category": "combat",
+      "punchlineZh": "下一代小画家",
+      "descriptionZh": "有黄圈你躲不躲",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:10.794Z"
+    },
+    "niguangowo:Palantir": {
+      "hash": "ecca4c949e6b4650",
+      "category": "combat",
+      "punchlineZh": "深层迷宫的陷阱、宝藏和怪物警戒范围提示。",
+      "descriptionZh": "Palantir 延续了 Liza Carvelli 的 PalacePal，通过玩家共享的数据标出已记录的陷阱和埋藏的宝藏。还可显示宝箱、传送与再生设施、怪物警戒范围和小地图。怪物警戒提示参考了 Jukka 的 Necrolens。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:10.794Z"
+    },
+    "niguangowo:PandorasBox": {
+      "hash": "c9450ce02759619f",
+      "category": "utility",
+      "punchlineZh": "你敢打开潘多拉的盒子吗？（在线安装 Only）",
+      "descriptionZh": "Pandora's Box是一个改善游戏体验和一些功能调整的集合",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:10.794Z"
+    },
+    "niguangowo:SSMinionBoradcast": {
+      "hash": "a6e42dc8e9f15f1a",
+      "category": "utility",
+      "punchlineZh": "简单的播报SS前置小怪的小工具",
+      "descriptionZh": "简单的播报SS前置小怪的小工具",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:10.794Z"
+    },
+    "zhouhuichen741-dalamud-plugins:HaselTweaks": {
+      "hash": "dc5c1c7128bebd3d",
+      "category": "ui",
+      "punchlineZh": "一系列生活质量调整（在线安装 Only）",
+      "descriptionZh": "继续调整",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:13.622Z"
+    },
+    "zhouhuichen741-dalamud-plugins:KeyKing": {
+      "hash": "c5c93b5f491122ee",
+      "category": "automation",
+      "punchlineZh": "自动完成打字小游戏",
+      "descriptionZh": "自动完成打字小游戏：进入魔光键影打字游戏后，自动读取敌人名字并直接注入输入框完成输入，支持自定义运行间隔。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:13.622Z"
+    },
+    "zhouhuichen741-dalamud-plugins:Lifestream": {
+      "hash": "a9a061cf0abe03a2",
+      "category": "utility",
+      "punchlineZh": "快捷使用都市传送网与跨界传送。",
+      "descriptionZh": "- 一键传送至其他服务器或都市传送网目的地\n- 点击地图上的城内以太之晶即可传送",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:13.622Z"
+    },
+    "zhouhuichen741-dalamud-plugins:PriceInsight-CN": {
+      "hash": "91b698d5265821da",
+      "category": "utility",
+      "punchlineZh": "将鼠标悬停在物品上来查看市场价格",
+      "descriptionZh": "当您鼠标悬停在物品上时会在物品底部展示该物品的 NQ/HQ 市场价格以及最近一次交易记录。\n价格从 Universalis.app 中搜索，缓存保存90分钟\n您可以将鼠标悬停在物品上，点击Alt来刷新价格",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:13.622Z"
+    },
+    "zhouhuichen741-dalamud-plugins:TyniaPVPRadar": {
+      "hash": "a103ad20f800296d",
+      "category": "combat",
+      "punchlineZh": "PVP小助手（在线安装 Only）",
+      "descriptionZh": "在PVP地图中显示所有玩家信息，支持连线、标记和关注列表功能",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:13.622Z"
+    },
+    "zhouhuichen741-dalamud-plugins:PandorasBox": {
+      "hash": "c9450ce02759619f",
+      "category": "utility",
+      "punchlineZh": "你敢打开潘多拉的盒子吗？（在线安装 Only）",
+      "descriptionZh": "Pandora's Box是一个改善游戏体验和一些功能调整的集合",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:13.622Z"
+    },
+    "zhouhuichen741-dalamud-plugins:WaymarkPresetPluginCN": {
+      "hash": "6d96356ff4eae066",
+      "category": "combat",
+      "punchlineZh": "提供场地标点管理",
+      "descriptionZh": "允许你保存、编辑、放置、导入、导出以及预览无限数量的场地标点预设。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:13.622Z"
+    },
+    "zhouhuichen741-dalamud-plugins:UltrawideCutscenesReborn": {
+      "hash": "6bb5968aac1cca79",
+      "category": "ui",
+      "punchlineZh": "在宽屏显示器上移除过场动画中的黑边.",
+      "descriptionZh": "该插件可在超宽显示器上观看过场动画时移除 “黑边” 条。\n注意！你可能会看到本不该出现的内容，例如即将登场的 NPC 突然载入或摆出 T 字姿势。\n\n感谢 aers 发现此方法。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:13.622Z"
+    },
+    "zhouhuichen741-dalamud-plugins:FishersIntuition": {
+      "hash": "714c0286d440ddb2",
+      "category": "crafting",
+      "punchlineZh": "渔人的直感",
+      "descriptionZh": "渔人的直感",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:13.622Z"
+    },
+    "zhouhuichen741-dalamud-plugins:MidiBard2": {
+      "hash": "fe8e8a551e9ed48d",
+      "category": "social",
+      "punchlineZh": "使用Midi文件或键盘进行吟游诗人表演.",
+      "descriptionZh": "使用MIDI文件或MIDI键盘进行诗人演奏。\n支持独奏与合奏模式\n支持通过文本指令装备和切换乐器",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:13.622Z"
+    },
+    "zhouhuichen741-dalamud-plugins:AutoRetainer": {
+      "hash": "d936f21ad094db8f",
+      "category": "automation",
+      "punchlineZh": "在舒适的床上分配任务给你的雇员.",
+      "descriptionZh": "在舒适的床上分配任务给你的雇员.",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:13.622Z"
+    },
+    "zhouhuichen741-dalamud-plugins:Saucy": {
+      "hash": "1aa431ee96148552",
+      "category": "automation",
+      "punchlineZh": "想要很多金蝶币又不想花费太多精力.",
+      "descriptionZh": "自动进行某些金蝶币小游戏.",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:13.622Z"
+    },
+    "zhouhuichen741-dalamud-plugins:AetheryteLinkInChat": {
+      "hash": "1137c5c2bd85f6bd",
+      "category": "utility",
+      "punchlineZh": "更便捷的暴民狩猎传送插件.",
+      "descriptionZh": "当聊天栏出现地图坐标时,在末尾添加传送到最近的以太之光,可以联动Lifestream插件实现自动跨服传送.",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:13.622Z"
+    },
+    "zhouhuichen741-dalamud-plugins:AutoJailMarker": {
+      "hash": "173a614d55fb4ce9",
+      "category": "combat",
+      "punchlineZh": "简单的泰坦石牢",
+      "descriptionZh": "使用/jailmarker设置优先级列表.",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:13.622Z"
+    },
+    "zhouhuichen741-dalamud-plugins:AntiAfkKick-Dalamud": {
+      "hash": "66b1b6c571619f88",
+      "category": "utility",
+      "punchlineZh": "一个Dalamud插件，用于防止因不活动而从FFXIV副本中被自动踢出.即装即用，不需要配置.",
+      "descriptionZh": "一个Dalamud插件，用于防止因不活动而从FFXIV副本中被自动踢出.即装即用，不需要配置.",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:13.622Z"
+    },
+    "zhouhuichen741-dalamud-plugins:AutoHook": {
+      "hash": "633df69ce691cc81",
+      "category": "automation",
+      "punchlineZh": "使钓鱼不那么无聊.",
+      "descriptionZh": "它能为你钓鱼,你敢信吗?",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:16.176Z"
+    },
+    "zhouhuichen741-dalamud-plugins:OopsAllRace": {
+      "hash": "bea2e5d1ed6b2ad3",
+      "category": "other",
+      "punchlineZh": "转变所有人的种族",
+      "descriptionZh": "本插件没有任何歧视性行为",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:16.176Z"
+    },
+    "zhouhuichen741-dalamud-plugins:UsedNameReborn": {
+      "hash": "030655f23dff6587",
+      "category": "social",
+      "punchlineZh": "一个用于记录玩家曾用名和昵称的简单工具。",
+      "descriptionZh": "一个基于好友列表的简单工具，用于记录玩家曾用名和昵称。右键点击目标即可添加/删除/查看玩家的曾用名和昵称",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:16.176Z"
+    },
+    "zhouhuichen741-dalamud-plugins:PeepingTomS": {
+      "hash": "df33ddfa417bfc02",
+      "category": "social",
+      "punchlineZh": "看看你的",
+      "descriptionZh": "谁在看我? pvp中可用",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:16.176Z"
+    },
+    "zhouhuichen741-dalamud-plugins:BetterFakeName": {
+      "hash": "78e2c8b90d347451",
+      "category": "ui",
+      "punchlineZh": "在UI上显示假名字",
+      "descriptionZh": "在UI上显示假名字",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:16.176Z"
+    },
+    "zhouhuichen741-dalamud-plugins:AoAoEnergy": {
+      "hash": "b8805f6ba90d3f7c",
+      "category": "glamour",
+      "punchlineZh": "将爆发药特效替换为嗷嗷有劲的RGB光效。",
+      "descriptionZh": "嗷嗷有劲",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:16.176Z"
+    },
+    "zhouhuichen741-dalamud-plugins:FFLogsViewer": {
+      "hash": "418455972507eba4",
+      "category": "combat",
+      "punchlineZh": "在游戏内查看 FF Logs 排名百分比。",
+      "descriptionZh": "在游戏内查看 FF Logs 排名百分比。添加右键菜单来打开角色日志。布局、样式、统计、默认指标等均可在设置中自定义。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:16.176Z"
+    },
+    "zhouhuichen741-dalamud-plugins:VisibilityEx": {
+      "hash": "04a9a6ab03c54c9e",
+      "category": "utility",
+      "punchlineZh": "可隐藏玩家、召唤兽、陆行鸟及宠物，支持副本中隐藏。",
+      "descriptionZh": "可隐藏玩家、召唤兽、陆行鸟及宠物，支持副本中隐藏。包含更完善的黑名单系统。通过 /pvis 打开设置，使用 /xlhelp 查看更多帮助。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:16.176Z"
+    },
+    "zhouhuichen741-dalamud-plugins:Aetherment": {
+      "hash": "da70d96866494152",
+      "category": "ui",
+      "punchlineZh": "自动更新和更多的自定义Mod",
+      "descriptionZh": "自动更新Mod，并允许更多的自定义，如颜色和合成到其他文件",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:16.176Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:BossMod": {
+      "hash": "7947eebc232cadca",
+      "category": "combat",
+      "punchlineZh": "再也不怕副本机制失误了",
+      "descriptionZh": "20261116-请支持逆光喵，谢谢喵-画得更全喵",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:16.176Z"
+    },
+    "liangyuxuan-dalamud-plugin-cn-fetcher:Radar": {
+      "hash": "6a50e176a7155640",
+      "category": "social",
+      "punchlineZh": "在屏幕和地图上显示游戏实体的位置。",
+      "descriptionZh": "在屏幕和游戏地图上显示游戏实体的位置。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:16.176Z"
+    },
+    "errerer-dalamudplugins:FFXIVPVPAuto": {
+      "hash": "fb98cc543c796d38",
+      "category": "automation",
+      "punchlineZh": "PVP自动化战场",
+      "descriptionZh": "一个简单的绿色插件。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:16.176Z"
+    },
+    "errerer-dalamudplugins:CharaCradThief": {
+      "hash": "8db76bee5df015e4",
+      "category": "glamour",
+      "punchlineZh": "铭牌小偷",
+      "descriptionZh": "就偷就偷 好看的就偷！",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:16.176Z"
+    },
+    "errerer-dalamudplugins:ARealmRecorded": {
+      "hash": "8cdfdaff5aa422ac",
+      "category": "utility",
+      "punchlineZh": "A Realm Recorded 特供版本 专门为pvp录制用",
+      "descriptionZh": "使用 /record 指令打开配置界面\n如显示相关指令未解锁, 请去摩杜纳第七天堂找异国的诗人完成任务「回顾英雄诗篇」",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:16.176Z"
+    },
+    "errerer-dalamudplugins:vnavmesh": {
+      "hash": "2051078199b2b293",
+      "category": "automation",
+      "punchlineZh": "行遍千里",
+      "descriptionZh": "不仅会自动寻路, 还能自动避障 魔改版本 正常勿用",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:16.176Z"
+    },
+    "errerer-dalamudplugins:KeyboundDanceMode": {
+      "hash": "20c39329c269312d",
+      "category": "automation",
+      "punchlineZh": "看到方向，按键完成魔光键影词条。",
+      "descriptionZh": "将魔光键影的头顶词条替换为 ↑ ↓ ← → 或空格。进入玩法后直接按键，无需聚焦输入框；五键均衡随机，Boss 等持续目标每次成功后换键。每次按下处理一个匹配目标，优先屏障和读条目标。使用前请关闭 DR 的自动游玩魔光键影与拼音输入模块。设置命令：/keybound。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:19.664Z"
+    },
+    "nukoooooooo-dalamudplugins:RankSSpawnHelper": {
+      "hash": "045ea60e1dca8f3f",
+      "category": "social",
+      "punchlineZh": "",
+      "descriptionZh": "",
+      "translated": false,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:19.664Z"
+    },
+    "nukoooooooo-dalamudplugins:FishersIntuition": {
+      "hash": "9bd2405bd78a5343",
+      "category": "crafting",
+      "punchlineZh": "",
+      "descriptionZh": "",
+      "translated": false,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:19.664Z"
+    },
+    "nukoooooooo-dalamudplugins:FallGuy": {
+      "hash": "bbfe824c6d8c307a",
+      "category": "automation",
+      "punchlineZh": "去你妈的垃圾服务器判定，我就要糖豆人挂机",
+      "descriptionZh": "去你妈的垃圾服务器判定，我就要糖豆人挂机",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:19.664Z"
+    },
+    "otters-cn-3rd:Penumbra": {
+      "hash": "55f1031c87a6de2f",
+      "category": "glamour",
+      "punchlineZh": "运行时模组加载和管理器。",
+      "descriptionZh": "运行时模组加载和管理器。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:19.664Z"
+    },
+    "otters-cn-3rd:Ktisis": {
+      "hash": "a09b700950697d1d",
+      "category": "glamour",
+      "punchlineZh": "集体动作姿势编辑工具。",
+      "descriptionZh": "集体动作姿势编辑工具。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:19.664Z"
+    },
+    "otters-cn-3rd:DalamudACT": {
+      "hash": "15b2851ff17b92df",
+      "category": "combat",
+      "punchlineZh": "",
+      "descriptionZh": "非满级情况或野外有概率不精确，青魔不适用，望周知",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:19.664Z"
+    },
+    "otters-cn-3rd:Glamourer": {
+      "hash": "62d978a0f26e2113",
+      "category": "glamour",
+      "punchlineZh": "改变和保存玩家外观。",
+      "descriptionZh": "为玩家提供更改保存自定义外貌和装备外观的功能。\n将预览选项添加到了Penumbra的“模组-更改项目”选项卡中。\n需要安装并启用Penumbra才能工作。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:19.664Z"
+    },
+    "otters-cn-3rd:AoAoEnergy": {
+      "hash": "3a9dd6209c203235",
+      "category": "glamour",
+      "punchlineZh": "宣传是用于新人的怪怪的能量饮料。（将爆发药特效替换为嗷嗷有劲的RGB）",
+      "descriptionZh": "可我还要打本啊！为了不睡过去，我需要补充能量。这时候就轮到我最爱的能量饮料登场了……",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:19.664Z"
+    },
+    "redasteroid-dalamudplugins:NecroLens": {
+      "hash": "4e58041ec23b5dfd",
+      "category": "social",
+      "punchlineZh": "真正的死灵术士总是对深层迷宫了如指掌……其他人只是在使用高科技而已！",
+      "descriptionZh": "深层迷宫小帮手，提供怪物雷达，显示引战范围、视觉范围等功能。\n修复了一系列问题（多语言、怪物信息、代码缺失、窗口调整）\n\n请勿倒卖或通过付费购买途径获取插件",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:19.664Z"
+    },
+    "redasteroid-dalamudplugins:Marketbuddy": {
+      "hash": "394fda07dea4a3bb",
+      "category": "utility",
+      "punchlineZh": "点击越少，金币越多！",
+      "descriptionZh": "帮助您进行日复一日的市场操作",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:19.664Z"
+    },
+    "redasteroid-dalamudplugins:AetheryteLinkInChat": {
+      "hash": "484928862b00567f",
+      "category": "social",
+      "punchlineZh": "为怪物狩猎与寻宝进行快速传送！",
+      "descriptionZh": "将一个传送到最近的以太之光的传送链接显示在游戏聊天中。\n输入 /alic 打开插件设置窗口",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:19.664Z"
+    },
+    "redasteroid-dalamudplugins:TextAdvance": {
+      "hash": "ea7d889f68d3bfcf",
+      "category": "automation",
+      "punchlineZh": "速通任务辅助工具，自动跳过对话框以及确认跳过过场动画。\n您需要安装 Splatoon、vnavmesh 插件以使用全部功能。",
+      "descriptionZh": "请勿倒卖或通过付费购买途径获取插件",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:19.664Z"
+    },
+    "redasteroid-dalamudplugins:HuntTrainAssistant": {
+      "hash": "815b7b7c84d88cdd",
+      "category": "social",
+      "punchlineZh": "狩猎车辅助工具",
+      "descriptionZh": "为狩猎车提供的实用工具，例如：高亮显示车头聊天信息并屏蔽所有其他玩家的聊天、自动打开车头发送的<flag>旗帜坐标链接、自动传送到车头发送的坐标目的地。\n\n- 增加命令: /hta pf <自由留言内容> → 创建怪物狩猎招募（无参数则使用设置的自由留言）\n- 增加命令: /hta mts → 寻路到当前地图的 S 级狩猎怪位置\n- 在主窗口显示记录的A怪击杀信息（需要在设置里启用）\n- 支持 Daily Routines 模块（快捷跨界传送指令）与 DCTraveler/DCTravelerX 插件进行超域传送\n\n请使用逆光喵OwO仓库的Lifestream插件，否则无法进行跨界传送。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:19.664Z"
+    },
+    "redasteroid-dalamudplugins:YesAlready": {
+      "hash": "7a00f2f1e7a1c50e",
+      "category": "automation",
+      "punchlineZh": "在您指定的各种对话中点击“是”。\n（仅限在线安装）",
+      "descriptionZh": "厌倦了在天幕魔导城中点击“是”吗？不能忍受在副本中使用钥匙？那么我有一个插件给你！Yes Already 是专门为点击所有你已经习惯了的烦人的对话框而设计的。只要在对话框输入文字，你就不会再看到它了！它还可以与正则表达式（regex）一起使用，并且有几个内置的模块，用于那些不完全是“是”/“否”的提示，但表现得很像（如“道具分解”）的对话框。\n\n请勿倒卖或通过付费购买途径获取插件",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:19.664Z"
+    },
+    "redasteroid-dalamudplugins:Umbra": {
+      "hash": "b881d5957f7c7519",
+      "category": "ui",
+      "punchlineZh": "为游戏添加了完全可自定义的工具栏与 3D 世界标记。",
+      "descriptionZh": "为游戏添加改进生活质量的功能，并将常用的 UI 元素与操作整合到一个统一的工具栏界面中。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:22.714Z"
+    },
+    "redasteroid-dalamudplugins:LuckyStar": {
+      "hash": "d3dfb655840769dc",
+      "category": "automation",
+      "punchlineZh": "自动农怪（需安装vnavmesh及自动循环插件）\n尝试修复一些问题，如果炸了自己修",
+      "descriptionZh": "woc！触发组！\n- 修改posdistance防止卡住\n- 修改萨维奈毕舍遮点位以避开A怪刷新点",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:22.714Z"
+    },
+    "redasteroid-dalamudplugins:RetainerTrack": {
+      "hash": "4fa1ce446fd92c92",
+      "category": "utility",
+      "punchlineZh": "记录雇员归属的玩家",
+      "descriptionZh": "记录雇员归属的玩家 ———— 如果您在本地遇见过雇员的所有者（例如你们在同一个队伍中，或者见到过雇员所有者制作的物品）。\n\n当物品制作者不是雇员的所有者（避免错误归属到转卖玩家），以及物品帮助信息显示\"正在获取署名\"时，记录将不会生效。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:22.714Z"
+    },
+    "redasteroid-dalamudplugins:Deliveroo": {
+      "hash": "f9c958700c1a1d0b",
+      "category": "utility",
+      "punchlineZh": "更好的大国防联军筹备",
+      "descriptionZh": "",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:22.714Z"
+    },
+    "redasteroid-dalamudplugins:ICE": {
+      "hash": "39c92051fc78b4d5",
+      "category": "automation",
+      "punchlineZh": "欢迎来到, 月球的黑暗面……",
+      "descriptionZh": "满足您的宇宙探索需求的一站式服务中心! 本插件旨在成为一个综合工具, 让您能够刷取采集与制作职业的宇宙工具, 同时也能帮助您将每个职业的技巧点刷到 50 万, 以获得那台您梦寐以求的的帅气黑色机甲~\n\n- 能够为您反复刷新任务, 直到您想要刷的那个任务出现\n- 制作职业在 Artisan 的支持下可以实现完全自动化\n- 捕鱼人也能在 AutoHook 和 Navmesh 的支持下实现完全自动化(支持 MissFisher)\n- 园艺工/采矿工只需要 Navmesh, 多亏了插件直接内置了采集功能 <3\n- 设置您想用宇宙信用点在商店购买的物品, 或使用行星信用点来玩宇宙好运道!\n\n这是一个实验性的本地化分支，可能存在潜在错误需要捉虫\n请勿通过闲鱼小店购买此插件，一分钱都不该付\n\n如果无法加载请删除配置文件重新加载\n钓鱼任务默认使用 AutoHook 内置预设, 如需使用 MissFisher 请禁用 AutoHook",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:22.714Z"
+    },
+    "gamous-dalamudpluginscn-dev:SplatoonX": {
+      "hash": "5a8378207bb0c877",
+      "category": "combat",
+      "punchlineZh": "国服画家 7.4CN 解限特供，",
+      "descriptionZh": "国服特供SPLX 7.4CN",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:22.714Z"
+    },
+    "moewcorp-dalamudplugins:TreasureBox": {
+      "hash": "e768de03817b2dd9",
+      "category": "utility",
+      "punchlineZh": "好用的百宝箱",
+      "descriptionZh": "好用的百宝箱",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:22.714Z"
+    },
+    "moewcorp-dalamudplugins:AutoQuest": {
+      "hash": "343f434d12184946",
+      "category": "automation",
+      "punchlineZh": "你好，世界",
+      "descriptionZh": "[测试][未完成][开坑][不确定能不能填完坑] 自动任务",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:22.714Z"
+    },
+    "uiharuayako-dalamudplugins:XIVHardWareMonitor": {
+      "hash": "26d59cc8950bb566",
+      "category": "utility",
+      "punchlineZh": "硬件监控，信息来自开源项目Libre HardWare Monitor",
+      "descriptionZh": "硬件监控，输入/hardware打开主窗口",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:22.714Z"
+    },
+    "uiharuayako-dalamudplugins:XCount": {
+      "hash": "1ab56608fb7b1576",
+      "category": "utility",
+      "punchlineZh": "计算你周围物体的数量",
+      "descriptionZh": "/xc 显示gui",
+      "translated": false,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:22.714Z"
+    },
+    "uiharuayako-dalamudplugins:SpeakBeaver": {
+      "hash": "316bbfc54e6351c4",
+      "category": "utility",
+      "punchlineZh": "大河狸会帮助你输入信息，但是代价是什么呢",
+      "descriptionZh": "/speak 打开主界面，主界面里有命令帮助和使用说明，/svoice 打开语音控制界面",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:22.714Z"
+    },
+    "uiharuayako-dalamudplugins:XIVFakeNews": {
+      "hash": "13ba786119b15dcc",
+      "category": "other",
+      "punchlineZh": "发送假消息",
+      "descriptionZh": "调用ChatGui在本地发送假消息，和sonar发的原理应该差不多",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:22.714Z"
+    },
+    "littlenightmare-mydalamudplugins:SunderingWorld": {
+      "hash": "8c0d4d6777f9a695",
+      "category": "utility",
+      "punchlineZh": "[beta]处理国区服务器问题",
+      "descriptionZh": "[beta]这是一个提供兼容性的插件\n这个插件用来解决其他插件无法正常检查服务器列表的问题\n此插件会修改一些数据，需要重启游戏恢复",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:22.714Z"
+    },
+    "tssailzz8-myplugins:Lock": {
+      "hash": "ceeac90f8620fe62",
+      "category": "utility",
+      "punchlineZh": "锁定",
+      "descriptionZh": "锁定BOSS /LockBOSS change 1 靠近水晶切换1号线路",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:22.714Z"
+    },
+    "tssailzz8-myplugins:IINACT": {
+      "hash": "8560c8db89e9f27e",
+      "category": "combat",
+      "punchlineZh": "一个解析插件。",
+      "descriptionZh": "能在replay里面使用的和使用edgetts的加强版",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:22.714Z"
+    },
+    "tssailzz8-myplugins:DDD": {
+      "hash": "deebd32b43b2997e",
+      "category": "utility",
+      "punchlineZh": "",
+      "descriptionZh": "发送数据到inact",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:25.819Z"
+    },
+    "tssailzz8-myplugins:Line": {
+      "hash": "61e97754bfafb058",
+      "category": "social",
+      "punchlineZh": "",
+      "descriptionZh": "查看身为线和狩猎怪",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:25.819Z"
+    },
+    "tssailzz8-myplugins:SeeBoss": {
+      "hash": "e5902453cbf361e1",
+      "category": "combat",
+      "punchlineZh": "一款解析插件。",
+      "descriptionZh": "方便查看buffid和bossid和技能id",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:25.819Z"
+    },
+    "4679-dalamudplugins:SMTCHonorific": {
+      "hash": "b960c110ad0cb7be",
+      "category": "social",
+      "punchlineZh": "把你正在听的歌显示在头顶",
+      "descriptionZh": "通过 Windows SMTC 读取系统正在播放的歌曲信息，并借助 Honorific 插件将其设置为角色称号。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:25.819Z"
+    },
+    "4679-dalamudplugins:SmsmDalamud": {
+      "hash": "53e46f3691ec9be4",
+      "category": "glamour",
+      "punchlineZh": "把 SMSM（Silent's Messy Shader Mod）的电影感色调和后处理效果搬进 Dalamud",
+      "descriptionZh": "SMSM = Silent's Messy Shader Mod（s-ilent/smsm-ff14）的 Dalamud 重写版：进程内替换 FFXIV 的 pixel shader。包含电影感色调（SMSM A 预设 + 抖动 + 高光压缩 + 锐化）、暗角抖动、径向模糊 / 光束、GPose 散景、法线阴影（含假高光）、柔和 bloom。逐项可开关，开关状态持久化，不写游戏目录、不需要 3DMigoto。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:25.819Z"
+    },
+    "4679-dalamudplugins:HousingMarketShopper": {
+      "hash": "22f93f068767ad2b",
+      "category": "automation",
+      "punchlineZh": "自动以全区最优价格采购房屋家具",
+      "descriptionZh": "读取 MakePlace 装修存档，通过 Universalis 在全区服寻找最便宜的挂单，然后自动跨服采购。已拥有只统计背包与已摆放家具（房屋仓库不计入，用 /hms storeroom 手动查），支持断点续跑与预算上限；整条挂单超量必须手动确认。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:25.819Z"
+    },
+    "meowzwr-dalamudplugin:Penumbra": {
+      "hash": "55f1031c87a6de2f",
+      "category": "glamour",
+      "punchlineZh": "运行时模组加载和管理器。",
+      "descriptionZh": "运行时模组加载和管理器。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:25.819Z"
+    },
+    "meowzwr-dalamudplugin:Glamourer": {
+      "hash": "62d978a0f26e2113",
+      "category": "glamour",
+      "punchlineZh": "改变和保存玩家外观。",
+      "descriptionZh": "为玩家提供更改保存自定义外貌和装备外观的功能。\n将预览选项添加到了Penumbra的“模组-更改项目”选项卡中。\n需要安装并启用Penumbra才能工作。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:25.819Z"
+    },
+    "meowzwr-dalamudplugin:SimpleHeels": {
+      "hash": "3362b388c5db8533",
+      "category": "glamour",
+      "punchlineZh": "调整穿着高跟鞋以及做情感动作时的偏移量。",
+      "descriptionZh": "调整穿着高跟鞋以及做情感动作时的偏移量。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:25.819Z"
+    },
+    "meowzwr-dalamudplugin:CustomizePlus": {
+      "hash": "38e6be3f46bfef65",
+      "category": "glamour",
+      "punchlineZh": "突破FF14的限制，自定义你的角色。",
+      "descriptionZh": "允许你通过直接编辑骨骼参数来定制超出FFXIV限制的角色。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:25.819Z"
+    },
+    "meowzwr-dalamudplugin:Brio": {
+      "hash": "4e5de8ac824adf50",
+      "category": "glamour",
+      "punchlineZh": "增强集体动作体验！",
+      "descriptionZh": "Brio 是一套助您在集体动作中获得高级的角色编辑与操控能力的工具集。\n\n- 进阶角色姿态调整\n\t- 动中调姿\n\t- 位置微调不复位\n\t- 光影叠加与图形化摆姿模式\n- 支持创建多达 239 个集体动作角色\n- 自定义光源创建\n- 兼容 Penumbra、Glamourer 及 Customize+ 模组\n- MCDF 文件离线导入/导出至集体动作角色\n- 播放 XAT .xcp 镜头轨迹文件\n- 播放/融合集体动作角色动画\n- 主世界与集体动作内时间/天气控制\n- 切换节庆活动，最多可同时应用 4 项\n- 为集体动作角色添加/移除状态效果\n- 世界物体生成、动画时间轴与更多功能",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:25.819Z"
+    },
+    "meowzwr-dalamudplugin:Ktisis": {
+      "hash": "a09b700950697d1d",
+      "category": "glamour",
+      "punchlineZh": "集体动作姿势编辑工具。",
+      "descriptionZh": "集体动作姿势编辑工具。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:25.819Z"
+    },
+    "meowzwr-dalamudplugin:Moodles": {
+      "hash": "408a598b2260d196",
+      "category": "social",
+      "punchlineZh": "可怕的负面情绪现在以debuff的形式出现了，库啵！",
+      "descriptionZh": "使用格式、持续时间和其他参数来设计应用你自己的状态效果。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:25.819Z"
+    },
+    "meowzwr-dalamudplugin:DynamicBridge": {
+      "hash": "bfddfd63c97cabfd",
+      "category": "glamour",
+      "punchlineZh": "可以根据设置的各种条件来自动更改角色外观。",
+      "descriptionZh": "通过设置规则预设，利用与其他流行插件的集成，使得角色外观随情境的变化自动无缝切换，丰富你的游戏体验，增加沉浸感。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:25.819Z"
+    },
+    "meowzwr-dalamudplugin:AQuestReborn": {
+      "hash": "f7baafc8c6fabf34",
+      "category": "social",
+      "punchlineZh": "",
+      "descriptionZh": "游玩由社区制作的自定义任务，或制作属于你自己的任务！",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:25.819Z"
+    },
+    "meowzwr-dalamudplugin:Cammy": {
+      "hash": "148290dece9a5495",
+      "category": "utility",
+      "punchlineZh": "一个简单的游戏相机设置修改器",
+      "descriptionZh": "一个简单的相机修改器，可以更改各种游戏默认值，比如缩放和视角。\n这会破解游戏缩放限制，如果你不清楚会造成什么后果，不要安装。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:30.396Z"
+    },
+    "meowzwr-dalamudplugin:BDTHPlugin": {
+      "hash": "51fb65826b5d57ca",
+      "category": "utility",
+      "punchlineZh": "",
+      "descriptionZh": "根据坐标移动装修物品，解除游戏限制。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:30.396Z"
+    },
+    "meowzwr-dalamudplugin:SkipCutscene": {
+      "hash": "9eab8fb7b6d7122d",
+      "category": "automation",
+      "punchlineZh": "",
+      "descriptionZh": "坏孩子辍学。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:30.396Z"
+    },
+    "meowzwr-dalamudplugin:AntiAfkKick-Dalamud": {
+      "hash": "e76025e3d239e880",
+      "category": "automation",
+      "punchlineZh": "防止挂机被自动踢下线，安装后生效，没设置项。",
+      "descriptionZh": "",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:30.396Z"
+    },
+    "meowzwr-dalamudplugin:XIVWindowResizerX": {
+      "hash": "9db5cb2c3c29dfce",
+      "category": "utility",
+      "punchlineZh": "游戏窗口分辨率调节插件。想在 144p 屏幕上截 8K 图？现在可以了。",
+      "descriptionZh": "将游戏窗口设为任意尺寸，不再受显示器物理分辨率限制。适合在不全屏、不开 DSR/FSR 的情况下截取超高分辨率截图。\n需要无边框或窗口化模式。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:30.396Z"
+    },
+    "meowzwr-dalamudplugin:XivMediaPlayer": {
+      "hash": "0c055bd9bce1708e",
+      "category": "social",
+      "punchlineZh": "",
+      "descriptionZh": "在游戏内与好友一起播放几乎任意公开的视频、图片或音乐链接！",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:30.396Z"
+    },
+    "meowzwr-dalamudplugin:DragAndDropTexturing": {
+      "hash": "9bcb3f5613e68821",
+      "category": "glamour",
+      "punchlineZh": "把贴图直接拖进游戏。",
+      "descriptionZh": "把透明叠加、漫反射或 PSD 直接拖放到角色身体或面部。自动识别身体类型并转换为兼容贴图，可叠加 Bibo、Gen3、Gen2，并支持 Proteus 与 Onion 图层。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:30.396Z"
+    },
+    "meowzwr-dalamudplugin:MogDub": {
+      "hash": "bf91c2b8609a209b",
+      "category": "ui",
+      "punchlineZh": "",
+      "descriptionZh": "运行时插件汉化。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:30.396Z"
+    },
+    "extrant-dalamudplugins:FFXIVNetworkPacketAnalysisTool": {
+      "hash": "33dbb1280634b133",
+      "category": "utility",
+      "punchlineZh": "FFXIV NPATool",
+      "descriptionZh": "一个用于分析游戏内网络包详细内容的调试工具，更推荐开发人员使用。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:30.396Z"
+    },
+    "extrant-dalamudplugins:GposeResizer": {
+      "hash": "1a78b73b40e059b8",
+      "category": "utility",
+      "punchlineZh": "在 Gpose 中一键切换超高分辨率与隐藏 UI，实现所见即所得的摄影体验。",
+      "descriptionZh": "在集体动作(Gpose)模式下，允许通过热键将游戏渲染分辨率切换至自定义的超高分辨率。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:30.396Z"
+    },
+    "extrant-dalamudplugins:CleanWindow": {
+      "hash": "ebfded04a6e3a44b",
+      "category": "utility",
+      "punchlineZh": "纯净游戏窗口捕获 — 为 OBS 提供无注入画面",
+      "descriptionZh": "创建一个独立的系统级预览窗口，将纯净的游戏画面（可选含/不含 UI）输出给 OBS 捕获。支持隐身模式，窗口可从任务栏和 Alt+Tab 中隐藏，同时仍被 OBS 识别。支持多语言。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:30.396Z"
+    },
+    "extrant-dalamudplugins:Posegraph": {
+      "hash": "22a315c5d5904419",
+      "category": "utility",
+      "punchlineZh": "从照片或插画识别姿势，一键摆到 GPose 角色身上 / Photo or illustration to Brio pose",
+      "descriptionZh": "用本地 AI 后端（SAM 3D Body）识别照片或插画里的人物姿势，重定向到你的种族骨架后通过 Brio 应用到 GPose 角色。支持全部可玩种族（男女）、面部表情（测试）、图库、Brio 改动收进图库、多角色各绑一张图（拆分模式）、辅助视角补深度、复刻照片镜头、灯光工作台（53 套预设、照片同款、在游戏画面里拖灯、灯管 / 柔光箱等灯具、频闪闪电等动态、多人、自选颜色、遮罩片投影图案；不用识别也能单独用）、构图与截图、视频动作（逐帧识别视频，在游戏里播放、时间轴修正、录制，测试）、调整滑杆、在游戏里直接拖控制点编辑姿势（含手部吸附）、导出 .pose，中英文界面。需要 Brio 与 Posegraph 后端（用项目主页的一键安装脚本安装，自动按显卡选 NVIDIA / AMD / CPU 版）。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:30.396Z"
+    },
+    "extrant-dalamudplugins:Umbra": {
+      "hash": "ad2eed0e442cb702",
+      "category": "ui",
+      "punchlineZh": "可定制的工具栏与 3D 世界标记（浅唱维护的国服版，建议优先从浅唱的插件库安装）/ Customizable toolbar and 3D world markers (CN build by QianChangUwU)",
+      "descriptionZh": "【浅唱维护的国服版】本条目安装和更新的都是浅唱（QianChangUwU）发布的 Umbra XIV，本库只做转发，不再单独提供性能优化版；之前的大部分性能优化已合并进浅唱的版本。\n\n★ 建议优先从浅唱的插件库安装，更新最及时：\nhttps://raw.githubusercontent.com/QianChangUwU/DalamudPlugins/main/pluginmaster.json\n\n高度可定制的工具栏与 3D 世界标记插件：把任务、采集点、临危受命等常用信息整合到统一的界面里。\n\n⚠ 两个库里是同一个插件，共用同一份配置，只装一个即可。\n\n项目地址与问题反馈：https://github.com/QianChangUwU/umbra\n原作者 Una；国服适配 QiongHHHZZZ、QianChangUwU。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:30.396Z"
+    },
+    "extrant-dalamudplugins:SirenBox": {
+      "hash": "b2611ca6139a17ce",
+      "category": "utility",
+      "punchlineZh": "好玩的小功能合集：金碟街机、自动跳跳乐、旅馆玩具箱。",
+      "descriptionZh": "SirenBox：把各种好玩的小功能装进一个盒子。\n· 金碟街机：发包完成抓球机、重击伽美什、强袭水晶塔、怪物投篮，孤树无援 / 矿脉探索求解\n· 自动跳跳乐：读出全部奖牌、规划路线并自动跳完，可在机遇开放时自动报名\n· 旅馆玩具箱：数字推盘最短解、神经衰弱全图提示，都能自动完成\n每个模块都能单独开关、弹出成独立小窗口。命令 /sirenbox（/sbox）。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:30.396Z"
+    },
+    "extrant-dalamudplugins:Daytrip": {
+      "hash": "dbf4b9c9ddbf54cc",
+      "category": "utility",
+      "punchlineZh": "艾欧泽亚一日游：无需登录，从标题界面直接离线取景拍照 / Offline GPose from the title screen",
+      "descriptionZh": "停在标题界面，无需登录即可直接进入游戏世界自由取景并调用原版 GPose，全程保持断网。\n\n支持 909 张地图（主城、野外、迷宫、副本与房屋），可自由切换时间、天气、季节活动布景与副本场地；提供机位保存、小地图双击传送、穿墙移动及宠物召唤互动。拍摄自己或亲友时，可在 GPose 内使用 Brio 生成角色并套用 Glamourer 预设或 MCDF 文件。\n\n注意：本插件处于实验阶段，运行期间可能发生崩溃。使用后本次启动无法正常登录，如需上线游玩请先重启游戏。原 OfflineGPose 用户请先停用旧版，原有设置会自动迁移。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:30.396Z"
+    },
+    "blackcleaverloli-missfisher:MissFisher": {
+      "hash": "42a5ddd24e103ed4",
+      "category": "automation",
+      "punchlineZh": "专注于钓鱼。【不包含 24 小时全自动】",
+      "descriptionZh": "开箱即用：支持钓王鱼，还能自动出海垂钓、做空岛成就、完成部分宇宙探索任务。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:33.214Z"
+    },
+    "qionghhhzzz-dalamudplugins:ReMakePlacePlugin": {
+      "hash": "d26294e56f8c2cf4",
+      "category": "utility",
+      "punchlineZh": "适配 7.5.1.0 可用",
+      "descriptionZh": "自动保存与加载房屋室内外布局，支持从 ReMakePlace 程序导入/导出布局。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:33.214Z"
+    },
+    "qionghhhzzz-dalamudplugins:Artisan": {
+      "hash": "69af8ce2fce290dc",
+      "category": "crafting",
+      "punchlineZh": "一个“简单”的制作插件。",
+      "descriptionZh": "一体化制作插件。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:33.214Z"
+    },
+    "qionghhhzzz-dalamudplugins:ICE": {
+      "hash": "3dc8d0c6e2a1d187",
+      "category": "automation",
+      "punchlineZh": "欢迎来到月球。",
+      "descriptionZh": "国服维护版宇宙探索插件，支持采集、制作、钓鱼与任务自动化。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:33.214Z"
+    },
+    "qionghhhzzz-dalamudplugins:AllHud": {
+      "hash": "82d9b7e110865fc3",
+      "category": "combat",
+      "punchlineZh": "集中显示战斗 HUD 信息。",
+      "descriptionZh": "自定义战斗 HUD，集中显示目标情报、自身状态、队伍减伤/团辅冷却、食物检查和 LB 条。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:33.214Z"
+    },
+    "qionghhhzzz-dalamudplugins:DeathRecap": {
+      "hash": "e45dd8d0e5810ad7",
+      "category": "combat",
+      "punchlineZh": "死亡回顾",
+      "descriptionZh": "死亡回顾插件，显示死亡前的战斗事件时间线。Abs.Time 从战斗开始计时。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:33.214Z"
+    },
+    "youshux-dalamudplugins:OmniToolbox": {
+      "hash": "94e32fb21f1e27a3",
+      "category": "utility",
+      "punchlineZh": "日常小工具，包含信息查询、界面优化和自动化等功能。",
+      "descriptionZh": "平时查资料少切几个窗口，传送和整理物品时少绕几步。雇员探险这类重复操作，就交给 Omni！",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:33.214Z"
+    },
+    "youshux-dalamudplugins:MacroRedirection": {
+      "hash": "2302c9870b2dfbf8",
+      "category": "combat",
+      "punchlineZh": "重定向技能施法目标，鼠标指哪打哪！（仅支持在线安装）",
+      "descriptionZh": "重定向所有职业的施法目标，避免卡宏，支持列表、场景、鼠标指向、准星、焦点目标等优先级。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:33.214Z"
+    },
+    "youshux-dalamudplugins:FFLogsViewer": {
+      "hash": "8a4208b5607667a0",
+      "category": "combat",
+      "punchlineZh": "在游戏内查看 FF Logs 排名百分比（仅支持在线安装）",
+      "descriptionZh": "在游戏内查看 FF Logs 排名百分比，支持右键搜索",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:33.214Z"
+    },
+    "youshux-dalamudplugins:Distance": {
+      "hash": "2e718b356d23c8a4",
+      "category": "combat",
+      "punchlineZh": "显示目标距离与仇恨范围（仅支持在线安装）",
+      "descriptionZh": "在游戏内显示到目标/单位的距离，并可显示支持 Boss 的仇恨范围，支持姓名板与多种自定义显示",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:33.214Z"
+    },
+    "youshux-dalamudplugins:AutoDuty": {
+      "hash": "bc5a508c6cb4e09b",
+      "category": "automation",
+      "punchlineZh": "自动排本与副本导航（仅支持在线安装）",
+      "descriptionZh": "自动排队、运行副本并循环执行。需要 BossMod Reborn、vnavmesh CN 和战斗循环插件。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:33.214Z"
+    },
+    "youshux-dalamudplugins:DalamudMCP": {
+      "hash": "e073fc5a75df6b41",
+      "category": "utility",
+      "punchlineZh": "把许愿式编程带进《最终幻想 XIV》",
+      "descriptionZh": "把许愿式编程带进《最终幻想 XIV》：对 AI 说「查一下传送费」「回看刚才的战斗」或「帮我点这个按钮」。连接 MCP 客户端后，即可用自然语言查询游戏状态、筛选卫月日志、复盘战斗和计算候选站位；开启对应权限后，还能发起传送和操作游戏界面。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:33.214Z"
+    },
+    "flyrio-targetselector:DalamudACT": {
+      "hash": "ce88fbab3c1a11c4",
+      "category": "combat",
+      "punchlineZh": "",
+      "descriptionZh": "怎么输出那么低，谁在划水",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:33.214Z"
+    },
+    "flyrio-targetselector:PartyIcons": {
+      "hash": "95900f5bc68c1128",
+      "category": "ui",
+      "punchlineZh": "",
+      "descriptionZh": "根据当前内容调整玩家姓名板。例如，您可以显示副本位置（通过监听聊天自动分配）、职业图标或带有职业图标的名称。\n\nJobIcons 的作者 haplo、daemitus、Loskh、wozaiha 通过逆向工程实现了这一功能，没有他们这个插件将不可能实现！",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:33.214Z"
+    },
+    "flyrio-targetselector:Saucy": {
+      "hash": "52fa854136fba7cd",
+      "category": "automation",
+      "punchlineZh": "当你不想亲手肝 MGP 时。",
+      "descriptionZh": "自动化部分金碟游乐场小游戏，包含三重幻卡、怪兽投篮、采矿之道、切出重围和仙人微彩等功能。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:33.214Z"
+    },
+    "flyrio-targetselector:PluginDockStandalone": {
+      "hash": "923df7dd5dc71a93",
+      "category": "ui",
+      "punchlineZh": "",
+      "descriptionZh": "把其他 Dalamud 插件的主界面/设置入口收纳到一个可选的悬浮图标栏里（支持折叠/锁定位置；并提供按 ImGui 窗口名隐藏悬浮窗、预设与分享码）。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:36.894Z"
+    },
+    "flyrio-targetselector:AutoFollow": {
+      "hash": "a0cf9a8c94fae1bb",
+      "category": "automation",
+      "punchlineZh": "日随顶随摸鱼好帮手，跟随队友解放双手",
+      "descriptionZh": "最拟真的跟随插件，基于vnavmesh寻路，自动疾跑追赶，可与其他三方输出及躲避插件协同工作。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:36.894Z"
+    },
+    "flyrio-targetselector:ActionTimelineReborn": {
+      "hash": "9de7c60e93d50206",
+      "category": "ui",
+      "punchlineZh": "实时显示你的技能时间轴。",
+      "descriptionZh": "可配置的实时技能时间轴，显示你使用过的所有技能。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:36.894Z"
+    },
+    "flyrio-targetselector:FFLogsViewer": {
+      "hash": "8f20f360d0c8c479",
+      "category": "combat",
+      "punchlineZh": "在游戏内查看 FF Logs 排名百分比。",
+      "descriptionZh": "在游戏内查看 FF Logs 排名百分比。添加右键菜单来打开角色日志。布局、样式、统计、默认指标等均可在设置中自定义。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:36.894Z"
+    },
+    "flyrio-targetselector:Chronicler": {
+      "hash": "b96a2aef56335a9f",
+      "category": "social",
+      "punchlineZh": "本地记录新月岛 CE/FATE 出现时间，并兼容 xyd 分享码和喊话。",
+      "descriptionZh": "进入新月岛后自动记录南征/北征 CE/FATE 出现时间，支持导入/导出 xyd.zzmelon.com 分享码，生成喊话，并监听游戏内喊话自动同步状态。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:36.894Z"
+    },
+    "flyrio-targetselector:Phantom": {
+      "hash": "92e01f2bb8b18bb1",
+      "category": "utility",
+      "punchlineZh": "统一追踪幻武、深层迷宫武器、旧肝武、特殊工具、绝武与妖表收藏。",
+      "descriptionZh": "肝武助手用于管理最终幻想 XIV 的长期武器与工具收藏。支持幻武、深层迷宫武器、雅武、古武、魂武、优武、义武、曼武、天钢、莫雯、宇宙工具和七个绝本武器的按角色持有同步，并提供秘影目标、FATE 导航、妖怪手表奖励扫描、全系列总览和雇员库存缓存读取。支持 vnavmesh 与 Lifestream 导航辅助。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:36.894Z"
+    },
+    "flyrio-targetselector:Beastmaster": {
+      "hash": "a3619ed6f55c010e",
+      "category": "utility",
+      "punchlineZh": "追踪驯兽师成长和魔兽图鉴收集进度。",
+      "descriptionZh": "追踪驯兽师任务链和魔兽图鉴收集进度，支持捕获消息自动记录、任务与图鉴目标导航，并可配合 vnavmesh 和 Lifestream 完成同地图移动及跨地图传送。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:36.894Z"
+    },
+    "flyrio-targetselector:ArenaPilot": {
+      "hash": "c4f4fc1eb4e248e1",
+      "category": "automation",
+      "punchlineZh": "斗兽奇弈自动爬塔助手。",
+      "descriptionZh": "自动执行已支持的斗兽奇弈流程，包括入场、编队、路线导航、战斗准备、奖励领取、休息、宝箱、商店和最终结算。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:36.894Z"
+    },
+    "latihas-dalamud-plugins:FFXIVNetworkPacketAnalysisTool": {
+      "hash": "33dbb1280634b133",
+      "category": "utility",
+      "punchlineZh": "FFXIV NPATool",
+      "descriptionZh": "一个用于分析游戏内网络包详细内容的调试工具，更推荐开发人员使用。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:36.894Z"
+    },
+    "latihas-dalamud-plugins:HaselDebug": {
+      "hash": "2203b9cd3e0214cd",
+      "category": "utility",
+      "punchlineZh": "各种调试工具(汉化中)",
+      "descriptionZh": "开发者工具",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:36.894Z"
+    },
+    "latihas-dalamud-plugins:HoardFarm": {
+      "hash": "f8c90a2df800d9df",
+      "category": "automation",
+      "punchlineZh": "成为埋藏的宝藏家!",
+      "descriptionZh": "帮助获取深层迷宫宝藏的插件 (...为了你)",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:36.894Z"
+    },
+    "latihas-dalamud-plugins:IINACTEx": {
+      "hash": "ec67a7ac14d4b582",
+      "category": "combat",
+      "punchlineZh": "我用ACT，我是绿玩。(如果加载失败，请尝试重启游戏。如果还是不行，清除IINACTEx相关文件与数据再安装)",
+      "descriptionZh": "该插件会在一个类ACT的环境下运行FFXIV_ACT_Plugin与大量修改的Overlay Plugin以适配现代.NET。与此同时，也添加了大量修改的Triggernometry与Postnamazu。包括类ACT、Triggernometry、Postnamazu在内，这些并非完整的代码移植，并且仍在开发完善中，可能缺少部分原版的函数，开发时请注意。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:36.894Z"
+    },
+    "latihas-dalamud-plugins:LatihasChocobo": {
+      "hash": "77913021eed8317d",
+      "category": "automation",
+      "punchlineZh": "陆行鸟竞赛自动化",
+      "descriptionZh": "陆行鸟竞赛自动化",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:36.894Z"
+    },
+    "latihas-dalamud-plugins:LatihasDupDll": {
+      "hash": "30cad1760268115b",
+      "category": "utility",
+      "punchlineZh": "游戏更新插件炸了？帮你排查哪个dll落后于版本",
+      "descriptionZh": "仅会检查在线安装的插件",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:36.894Z"
+    },
+    "latihas-dalamud-plugins:LatihasExport": {
+      "hash": "57c173e6db2c4145",
+      "category": "utility",
+      "punchlineZh": "自用收集工具",
+      "descriptionZh": "支持导出收集数据，半自动完成采集/战斗理符",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:36.894Z"
+    },
+    "latihas-dalamud-plugins:LatihasKTG": {
+      "hash": "16d52755ab2d6dd2",
+      "category": "other",
+      "punchlineZh": "魔光键影助手",
+      "descriptionZh": "LatihasKTG",
+      "translated": false,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:40.942Z"
+    },
+    "latihas-dalamud-plugins:PluginDockStandalone": {
+      "hash": "74e352feee0dd09f",
+      "category": "ui",
+      "punchlineZh": "简单的插件/指令收纳",
+      "descriptionZh": "把其他插件的主界面/设置入口或是指令收纳到悬浮图标栏里",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:40.942Z"
+    },
+    "latihas-dalamud-plugins:TTC_Siren": {
+      "hash": "b92dc27b3ad3ceef",
+      "category": "other",
+      "punchlineZh": "AI幻卡，基于同名Python项目。目前项目仍处于测试阶段，请多多反馈。",
+      "descriptionZh": "AI幻卡",
+      "translated": false,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:40.942Z"
+    },
+    "veeversw-dalamudplugins:A-Realm-Recorded-Unrestricted": {
+      "hash": "509448c8aeb271ab",
+      "category": "utility",
+      "punchlineZh": "可以让你使用副本录制功能(解限版)",
+      "descriptionZh": "为副本记录器添加了额外功能，并在副本中自动录制\n在旅馆中使用 /record 指令来打开回放列表\n如果相关指令未解锁，请完成「回顾英雄诗篇」任务",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:40.942Z"
+    },
+    "veeversw-dalamudplugins:HyperboreaCN": {
+      "hash": "b401cbb093e223d3",
+      "category": "social",
+      "punchlineZh": "要不我们在陌迪翁监狱里摆pose拍个照？",
+      "descriptionZh": "可在相对安全的环境下加载并探索任意区域，主要用于在无法进入/难以进入的场景中拍照",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:40.942Z"
+    },
+    "veeversw-dalamudplugins:Teleport": {
+      "hash": "ac68e2293d743733",
+      "category": "automation",
+      "punchlineZh": "传送",
+      "descriptionZh": "/tpmain 打开主界面",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:40.942Z"
+    },
+    "veeversw-dalamudplugins:TooltipNotes": {
+      "hash": "43ad509a786b42ba",
+      "category": "ui",
+      "punchlineZh": "给物品Tooltip添加自定义备注",
+      "descriptionZh": "可以给任意物品的悬浮提示添加自定义备注。支持角色独立、幻化独立、品质独立的备注策略，支持自定义颜色和标签分类管理。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:40.942Z"
+    },
+    "ayano-12-myplugins:AyanoHimituBox": {
+      "hash": "8bd253bcdf31aff3",
+      "category": "other",
+      "punchlineZh": "求求你们别开挂了：C（仅支持在线安装，已支持API15）",
+      "descriptionZh": "求求你们别开挂了：C（仅支持在线安装，已支持API15）",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:40.942Z"
+    },
+    "hyirax-almondplugins:AlmondZoom": {
+      "hash": "7472f3440ce9ff62",
+      "category": "utility",
+      "punchlineZh": "复古 CCD 取景器视距与视野控制 · Y2K CCD Camera Zoom & FOV",
+      "descriptionZh": "AlmondZoom 是一款轻量的 FFXIV 镜头工具，采用千禧年复古 CCD 数码相机取景器双主题界面，支持视距、FOV、俯仰角、相机高度、镜头碰撞、胶片预设与平滑过渡，100% 永久免费无需账号。\n\n/az 打开设置",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:40.942Z"
+    },
+    "hyirax-almondplugins:AlmondChatTranslated": {
+      "hash": "5ee78ab4b4fd98ec",
+      "category": "social",
+      "punchlineZh": "复古掌上词典 · 多接口极速实时聊天翻译（主备兜底） · Retro Dictionary Chat Translator",
+      "descriptionZh": "AlmondChatTranslated 基于 kelvin124124/ChatTranslated 继续开发，采用 2000 年代复古卡西欧掌上电子词典（珍珠银日间 STN / 暗夜背光 EL）双主题界面，内置 Fusion Pixel 像素字体与 14 种界面语言（含 4 种 FF14 沉浸式脚本）。支持 DeepSeek、阿里云百炼 (Qwen/DeepSeek-V3)、智谱 BigModel、火山引擎方舟、硅基流动、腾讯混元、Gemini、本地 Ollama 及任意 OpenAI 兼容接口：支持主备双线路慢请求竞速秒切、SSE 流式防超时、中文免 /tr 频道自动发话翻译、内置与自定义 FF14 术语词典、双向标点校准与招募板右键翻译。\n\n/act 打开主面板 | /tr 发话翻译 | /tr auto 免指令直发开关",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:40.942Z"
+    },
+    "hyirax-almondplugins:BossModReborn": {
+      "hash": "aeac0f2a9855a33b",
+      "category": "combat",
+      "punchlineZh": "BossMod Reborn 自用简体中文汉化版 · 副本雷达与机制提示",
+      "descriptionZh": "基于 FFXIV-CombatReborn/BossmodReborn 构建的自用简体中文全量汉化版本：包含插件界面、配置项、全版本副本/Boss/FATE/任务名称、职业循环与战斗机制提示汉化，并默认开启 WIP Boss 模块加载，方便在无完整时间轴的副本中直接查看技能范围与躲避提示。\n\n遵循上游 BSD-3-Clause 协议分发二进制产物（不含源码），仅限个人自用与亲友分享，插件完全免费，禁止转售或付费下载。\n\n/bmr 打开设置",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:40.942Z"
+    },
+    "hyirax-almondplugins:RotationSolver": {
+      "hash": "3a0c3ce92fe93d7e",
+      "category": "combat",
+      "punchlineZh": "Rotation Solver Reborn 自用简体中文汉化版 · 自动战斗循环与技能提示",
+      "descriptionZh": "基于 FFXIV-CombatReborn/RotationSolverReborn 构建的自用简体中文全量汉化版本：包含完整插件主窗口、悬浮控制台、动作时间轴、首次启动交互教程、更新日志、所有全局配置项与各职业/特殊探索副本循环（含新月岛辅助职业、多变迷宫、博兹雅、怪猎联动等）的全量中文翻译，内置国服官方技能/状态/特职/副本名称词库，并支持在“外观 > 自定义界面 > 界面语言”中即时无感切换简体中文、原版英文及其他语言。\n\n遵循上游 LGPL-3.0 协议随包附带 COPYING 与 COPYING.LESSER 授权文本分发二进制产物，仅限个人自用与亲友免费分享，严禁用于任何商业售卖或付费下载。\n\n/rotation 打开设置",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:40.942Z"
+    },
+    "hyirax-almondplugins:NewFolder4": {
+      "hash": "6042eb1d6774062a",
+      "category": "automation",
+      "punchlineZh": "深层迷宫全自动攻略与辅助工具（免费） · Deep Dungeon FSD & Assistant /newfolder4",
+      "descriptionZh": "基于 NewFolder3 的分支开发版，完全免费使用，功能与原版大致相同。\n谨向 NewFolder3 原作者（transparent-duck / John Smith）致敬与感谢。\n\n/newfolder4 打开界面",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:40.942Z"
+    },
+    "milkvio-dalamudplugins:PromeRotation": {
+      "hash": "8e9ffb60c73cb65e",
+      "category": "combat",
+      "punchlineZh": "雨露霜雪",
+      "descriptionZh": "面向 FFXIV 高难副本的高级战斗循环平台。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:40.942Z"
+    },
+    "transparent-duck-newfolder3:NewFolder3": {
+      "hash": "27585bca93870ec6",
+      "category": "utility",
+      "punchlineZh": "可以挖宝。",
+      "descriptionZh": "",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:44.597Z"
+    },
+    "kanonouta-dalamudplugins:BOCCHI": {
+      "hash": "7c3f670a3661b35f",
+      "category": "automation",
+      "punchlineZh": "国服 7.55 适配：新月岛南部与北部综合辅助",
+      "descriptionZh": "BOCCHI 旨在让您的新月岛体验更加流畅。\n- 不再有那些烦人的“跑腿”或“寻找宝箱”了。那是给失败者玩的。\n- 一个可爱的小 Fate 和 CE 面板会告诉您它提供了什么奖励，并帮助您自动找到它，哇哦。\n- 一个极端非法的“非法模式”，适合那些宁愿摸摸草地或玩有价值内容的游戏的人。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:44.597Z"
+    },
+    "kanonouta-dalamudplugins:BossModReborn": {
+      "hash": "18d7b727af290547",
+      "category": "combat",
+      "punchlineZh": "斗兽奇弈机制提示与自动避让",
+      "descriptionZh": "支持斗兽自走棋部分线路",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:44.597Z"
+    },
+    "kanonouta-dalamudplugins:ruri": {
+      "hash": "22408d569cf2e7c9",
+      "category": "crafting",
+      "punchlineZh": "微风如歌 随雨低吟 终将抵达 光之所栖",
+      "descriptionZh": "微风如歌 随雨低吟 终将抵达 光之所栖",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:44.597Z"
+    },
+    "dragonw233-dalamudplugins:BAHelper": {
+      "hash": "03f94dd7f8db6c78",
+      "category": "combat",
+      "punchlineZh": "让兵武塔车头和功能位轻松一点点",
+      "descriptionZh": "提供了一些攻略兵武塔时解放大脑和双手的功能：\n - 门图\n - 监控附近玩家状态\n - 一键检查队员补正数值\n - 自动上双盾\n - 扫雷助手、找一查箱子\n - 画出怪物仇恨范围",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:44.597Z"
+    },
+    "dragonw233-dalamudplugins:NameplateSignResizer": {
+      "hash": "cab94c00c5a180c7",
+      "category": "ui",
+      "punchlineZh": "自定义铭牌标记。",
+      "descriptionZh": "调整大小，重新定位，或完全隐藏玩家铭牌标记！",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:44.597Z"
+    },
+    "dragonw233-dalamudplugins:Questionable": {
+      "hash": "f5157744cdf5ec43",
+      "category": "automation",
+      "punchlineZh": "一个小型自动任务插件。",
+      "descriptionZh": "一个小型自动任务插件，会在可行的情况下自动完成任务。它会使用 vnavmesh 自动前往任务目标点，并尽量自动完成沿途步骤（不包含副本、单人任务和战斗）。\n\n并非所有任务都受支持，请查看 Discord 或 Git 仓库获取最新的支持任务列表。\n\n所需插件：vnavmesh, TextAdvance, Lifestream",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:44.597Z"
+    },
+    "dragonw233-dalamudplugins:Teleport": {
+      "hash": "8421220047242f77",
+      "category": "utility",
+      "punchlineZh": "XTeleportOnline",
+      "descriptionZh": "基于初春佬的 XTP 项目更新修复版。",
+      "translated": false,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:44.597Z"
+    },
+    "dragonw233-dalamudplugins:Olympus": {
+      "hash": "c067ee582306dcfd",
+      "category": "combat",
+      "punchlineZh": "智能职业循环助手",
+      "descriptionZh": "Olympus: 智能 FFXIV 职业助手，支持时间轴预测、队伍协作、性能分析和训练模式。国服（卫月）适配版本。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:44.597Z"
+    },
+    "dragonw233-dalamudplugins:AutoDailyTribes": {
+      "hash": "36914d4ef6e09dd2",
+      "category": "automation",
+      "punchlineZh": "自动完成每日蛮族任务",
+      "descriptionZh": "自动帮你完成每日盟族任务：勾选蛮族，插件搞定剩下的事。国服汉化版。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:44.597Z"
+    },
+    "dragonw233-dalamudplugins:AllHud": {
+      "hash": "a5786fa388d4dc41",
+      "category": "ui",
+      "punchlineZh": "定制 HUD 插件。",
+      "descriptionZh": "提供目标情报、咏唱栏、目标状态、自身状态、队伍减伤/团辅冷却、食物检查和 LB 条等 HUD 模块，支持调整显示内容、位置与缩放。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:44.597Z"
+    },
+    "dragonw233-dalamudplugins:RotationSolver": {
+      "hash": "225d24168c16c3b2",
+      "category": "combat",
+      "punchlineZh": "在每一帧分析 PvE 战斗信息并找到最佳动作。",
+      "descriptionZh": "在每一帧分析 PvE 战斗信息并找到最佳动作。\n\n包含单帧战斗中几乎所有可用信息，包括所有队员状态、敌方目标状态、技能冷却、角色 MP 和 HP、角色位置、敌方读条状态、连击状态、战斗持续时间、玩家等级等。\n随后会在热键栏中高亮最佳动作，或帮助您点击它。\n此插件专为一般战斗设计，不适用于零式或绝本内容，请谨慎使用。\n\n国服适配与简体中文本地化版本。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:44.597Z"
+    },
+    "dragonw233-dalamudplugins:DalamudRepoBrowserCN": {
+      "hash": "200fc07b0945f652",
+      "category": "utility",
+      "punchlineZh": "集中管理卫月插件和第三方仓库。",
+      "descriptionZh": "输入 /xlrepos 搜索、安装和批量更新插件，管理第三方仓库，翻译插件简介。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:44.597Z"
+    },
+    "spqrwk-lcctools-dalamudrepo:lccTools": {
+      "hash": "5f087f2e208a41ab",
+      "category": "utility",
+      "punchlineZh": "LCC 的工具箱。",
+      "descriptionZh": "LCC 的综合工具箱：提供游戏状态与悬停 ID 调试、自动复活和食物、PvP 好友雷达、分场景移动速度、按角色隔离的物品收录，以及带缓存、成交历史和众包上传的 Universalis 市场查询。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:44.597Z"
+    },
+    "spqrwk-lcctools-dalamudrepo:FramePilot": {
+      "hash": "51d841f899f7b4c8",
+      "category": "utility",
+      "punchlineZh": "在游戏中按插件和方法查看托管调用栈及内存分配。",
+      "descriptionZh": "Windows x64。输入 /fpilot 打开性能监控，选择 10、30 或 60 秒采样。可按线程、阶段、插件和方法筛选。采样时启动随包安装的本地诊断程序，可能短暂影响帧率。报告仅在本机显示，栈样本占比不等于 CPU 使用率。已移除旧版线程调度和优化功能。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:44.597Z"
+    },
+    "shootaku-dalamudplugins:XSZToolbox": {
+      "hash": "9c5be3c200ceaccb",
+      "category": "utility",
+      "punchlineZh": "小小工具箱",
+      "descriptionZh": "小小工具箱",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:47.769Z"
+    },
+    "shootaku-dalamudplugins:XSZRemoteChatBridge": {
+      "hash": "ce597c19cfea2c07",
+      "category": "utility",
+      "punchlineZh": "FF14 远程聊天桥接独立插件",
+      "descriptionZh": "独立的卫月插件，负责 FF14 聊天上行与机器人下行，支持 WebSocket 下行与 pull 回退。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:47.769Z"
+    },
+    "alittlerecallinglittlebrother-dalamudcn-plugins:DalamudCNStarter": {
+      "hash": "1a9e4d42d88d2a39",
+      "category": "utility",
+      "punchlineZh": "直播也要大大方方开！",
+      "descriptionZh": "直播也要大大方方开！",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:47.769Z"
+    },
+    "alittlerecallinglittlebrother-dalamudcn-plugins:MacroShelfA": {
+      "hash": "37c05220351b6623",
+      "category": "automation",
+      "punchlineZh": "当我受够了FF14那糟糕的宏指令",
+      "descriptionZh": "当我受够了FF14那糟糕的宏指令。可整理和运行宏、在宏中使用背包道具和佩戴时尚配饰，并用网易云音乐、QQ 音乐或酷狗音乐同步启动当前宏。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:47.769Z"
+    },
+    "alittlerecallinglittlebrother-dalamudcn-plugins:NearbyPlayerList": {
+      "hash": "afaddbcf41fcc093",
+      "category": "social",
+      "punchlineZh": "查看附近玩家、选中目标并快速发送私聊。",
+      "descriptionZh": "列出当前客户端附近的玩家，支持按距离查看、右键复制姓名和服务器、点击选中目标、回车发送私聊、可编辑预设话术、填写备注后自动归类，以及备注和预设话术的导入导出。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:47.769Z"
+    },
+    "alittlerecallinglittlebrother-dalamudcn-plugins:SkillMusicTrigger": {
+      "hash": "6683a6d5505c1528",
+      "category": "utility",
+      "punchlineZh": "按技能播放本地歌曲。",
+      "descriptionZh": "监听本地玩家的技能 Action ID，在技能开始或生效时播放指定的本地 MP3/WAV 歌曲。支持读条/瞬发技能结束停止、歌曲自然结束、指定状态结束、规则管理、冷却、事件去重、抓取下一次技能以及配置导入导出。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:47.769Z"
+    },
+    "alittlerecallinglittlebrother-dalamudcn-plugins:DancingMadAutoFace": {
+      "hash": "14616bda073b55ab",
+      "category": "combat",
+      "punchlineZh": "Akl自动面向小助手",
+      "descriptionZh": "Akl自动面向小助手。不保证不被电，如果被电请提供回放文件反馈。可能会与DR的面向锁冲突，建议关闭DR面向锁定。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:47.769Z"
+    },
+    "alittlerecallinglittlebrother-dalamudcn-plugins:PartyFoodReminder": {
+      "hash": "e53a5ec4b65fb6fe",
+      "category": "combat",
+      "punchlineZh": "副本内自动提醒小队成员补充食物。",
+      "descriptionZh": "稳定检测副本内小队成员的食物状态，分别提醒即将过期、完全缺食和补食成功。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:47.769Z"
+    },
+    "alittlerecallinglittlebrother-dalamudcn-plugins:DuanShuiJian": {
+      "hash": "063a1c765d3de980",
+      "category": "utility",
+      "punchlineZh": "断水剑实用功能合集",
+      "descriptionZh": "我真没开 我兄弟自己给我注入的",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:47.769Z"
+    },
+    "alittlerecallinglittlebrother-dalamudcn-plugins:AutoGail": {
+      "hash": "499527b4d53c27f0",
+      "category": "automation",
+      "punchlineZh": "自动处理金币交易并记录交易明细。",
+      "descriptionZh": "选中玩家后批量交易金币，支持安全的自动接收、交易记录筛选、删除和 Excel 可打开的 CSV 导出。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:47.769Z"
+    },
+    "alittlerecallinglittlebrother-dalamudcn-plugins:FuckFurniture": {
+      "hash": "e6c84cc3506ae79a",
+      "category": "utility",
+      "punchlineZh": "一键批量收回房屋家具。",
+      "descriptionZh": "在有编辑权限的房屋中，将当前室内或室外已布置家具批量收回至仓库或背包。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:47.769Z"
+    },
+    "alittlerecallinglittlebrother-dalamudcn-plugins:OHStop": {
+      "hash": "abca26654f36ec29",
+      "category": "combat",
+      "punchlineZh": "滑步高手",
+      "descriptionZh": "读条时帮你稳住脚步，快读完时自动放行；支持按住快捷键临时移动、自动奔跑保护和状态浮窗。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:47.769Z"
+    },
+    "alittlerecallinglittlebrother-dalamudcn-plugins:DiceStats": {
+      "hash": "4b4e78ec4b537399",
+      "category": "social",
+      "punchlineZh": "最高、最低，或最接近你指定的数字",
+      "descriptionZh": "独立的 FF14 掷骰统计插件。统计最高、最低或最接近目标的点数；开始自动公告，结束自动公布所选规则全部并列第一的玩家。公告文字与发送频道可自定义。使用 /dstat 打开。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:47.769Z"
+    },
+    "alittlerecallinglittlebrother-dalamudcn-plugins:PluginShelf": {
+      "hash": "ec31a2d0f6c3c143",
+      "category": "utility",
+      "punchlineZh": "轻松收纳，一键直达。",
+      "descriptionZh": "常用插件快捷入口与分组总控。支持一键启用、停用组内插件，保留插件文件和配置。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:47.769Z"
+    },
+    "alittlerecallinglittlebrother-dalamudcn-plugins:XivPing": {
+      "hash": "d5e710e74de56201",
+      "category": "social",
+      "punchlineZh": "或许你想给你的队友扣问号？",
+      "descriptionZh": "或许你想给你的队友扣问号？",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:47.769Z"
+    },
+    "alittlerecallinglittlebrother-dalamudcn-plugins:Page63Follower": {
+      "hash": "bb75afc2e93796c9",
+      "category": "glamour",
+      "punchlineZh": "把63页或蝴蝶效应显示成随行的人形伙伴。",
+      "descriptionZh": "用 /petcompanion 打开宠物随行面板，管理角色库、保存或应用人形外观，并为63页或蝴蝶效应设置衣装和动作。也可使用 /page63。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:51.926Z"
+    },
+    "alittlerecallinglittlebrother-dalamudcn-plugins:GearSetNative": {
+      "hash": "0c2d6a9b8238bced",
+      "category": "utility",
+      "punchlineZh": "当我受够了FF14糟糕的套装管理",
+      "descriptionZh": "当我受够了FF14糟糕的套装管理",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:51.926Z"
+    },
+    "alittlerecallinglittlebrother-dalamudcn-plugins:HideBackground": {
+      "hash": "1bf0d8de3657b083",
+      "category": "utility",
+      "punchlineZh": "一键隐藏或恢复建筑和背景，支持拍照模式。",
+      "descriptionZh": "嗯！",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:51.926Z"
+    },
+    "2488652el-dalamud-plugins:Browsingway": {
+      "hash": "0b4d6da3656befe2",
+      "category": "ui",
+      "punchlineZh": "在游戏内渲染浏览器悬浮窗（简体中文汉化版）",
+      "descriptionZh": "在游戏内渲染浏览器悬浮窗，让你在全屏（及 G-SYNC）模式下游戏的同时使用 ACT 悬浮窗、网页视频、任意网页等内容。使用 '/bw config' 指令进行配置。（简体中文汉化版）",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:51.926Z"
+    },
+    "2488652el-dalamud-plugins:ItemVendorLocation": {
+      "hash": "5321af80736739d1",
+      "category": "utility",
+      "punchlineZh": "显示可从商人处购买的物品的兑换位置（汉化版）",
+      "descriptionZh": "为物品添加右键菜单选项，显示可从哪些商人处购买该物品（简体中文汉化版）",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:51.926Z"
+    },
+    "2488652el-dalamud-plugins:MiniMappingway": {
+      "hash": "b6939631a670c9d3",
+      "category": "social",
+      "punchlineZh": "在小地图上显示你的好友和部队成员（简体中文汉化版）",
+      "descriptionZh": "在小地图上显示你的好友和部队成员。可在设置中自定义标记样式，并自由选择显示好友、部队成员或所有人！图标由推特 @Miendoodle 绘制，感谢 nya 的创意！（简体中文汉化版）",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:51.926Z"
+    },
+    "2488652el-dalamud-plugins:visland-cn": {
+      "hash": "334639d1aea94ee4",
+      "category": "automation",
+      "punchlineZh": "自动化无人岛的各项事务（汉化版）",
+      "descriptionZh": "自动化无人岛的各项事务：自动采集、工坊安排等（简体中文汉化版）",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:51.926Z"
+    },
+    "2488652el-dalamud-plugins:InventoryTools": {
+      "hash": "0fc76440b394e8ea",
+      "category": "utility",
+      "punchlineZh": "跨背包追踪物品、规划制作、查询市场与副本信息（汉化版）",
+      "descriptionZh": "跨角色/雇员/部队储物柜的物品追踪与整理，强大的物品过滤器，详细的物品信息窗口，Universalis 市场布告板集成，副本站/怪物/飞空艇/潜水艇的可搜索列表，完整的制作清单规划。（简体中文汉化版，InternalName 保留以兼容 Artisan 等插件的 IPC 接口）",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:51.926Z"
+    },
+    "chancerain0108-dalamudplugins:MortalMJPlugin": {
+      "hash": "4612652f1e2a5084",
+      "category": "automation",
+      "punchlineZh": "使用神秘麻将模型进行一些神秘自动打牌，获得一些神秘分数。请支持蝉时雨、逆光喵、浅唱~",
+      "descriptionZh": "使用神秘麻将模型进行一些神秘自动打牌，获得一些神秘分数。请支持蝉时雨、逆光喵、浅唱~",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:51.926Z"
+    },
+    "yimo0908-dalamudplugin:SpecialWeaponProgressOverview": {
+      "hash": "9a9be584b65ee770",
+      "category": "utility",
+      "punchlineZh": "一个用来检测和快速查询肝武进度的小工具。",
+      "descriptionZh": "一个用来检测和快速查询肝武进度的小工具。\n角色背包直接读取，雇员背包与投影台读取游戏自带道具检索缓存，无需 Allagan Tools。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:51.926Z"
+    },
+    "yimo0908-dalamudplugin:BlindBoxPlugin": {
+      "hash": "d2c89f0e45a92bd1",
+      "category": "utility",
+      "punchlineZh": "查看盲盒中物品的获得情况。",
+      "descriptionZh": "用来统计盲盒中物品获得情况的插件。\n/blindbox 打开盲盒信息界面。\n/blindbox config 打开设置界面。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:51.926Z"
+    },
+    "yimo0908-dalamudplugin:TreasureForecast": {
+      "hash": "a0bc80ddf0dbb2ce",
+      "category": "utility",
+      "punchlineZh": "实时预测宝物库转盘召唤与开门结果",
+      "descriptionZh": "基于 FFXIV 网络数据包实时预测宝物库（G10 运河/G12 梦羽/G15 育体）转盘召唤结果、开门结果。支持巡梦金库老虎机结果预测。\n命令：/tforecast 打开主窗口",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:51.926Z"
+    },
+    "yimo0908-dalamudplugin:FieldAchievements": {
+      "hash": "365f43bd8a32bc42",
+      "category": "social",
+      "punchlineZh": "追踪蜃景幻界新月岛、博兹雅战线、扎杜诺尔高原、无人岛的探索成就进度",
+      "descriptionZh": "追踪特殊场景探索（蜃景幻界新月岛南征/北征之章、南方博兹雅战线、扎杜诺尔高原、无人岛）相关成就进度。\n主窗口分 Tab 显示各个地图的成就追踪，悬浮窗显示当前地图的成就追踪。\n相同成就的不同数量目标只追踪最高数量。\n命令：/fach 打开主窗口",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:51.926Z"
+    },
+    "yimo0908-dalamudplugin:EventyCN": {
+      "hash": "c23215af868892ec",
+      "category": "utility",
+      "punchlineZh": "再也不忘记任何季节活动",
+      "descriptionZh": "在服务器栏中显示当前进行中的国服FFXIV活动\n- 从官方活动中心获取节庆活动数据\n- 服务器栏入口点击直达设置页面\n- 支持标记活动为已完成",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:51.926Z"
+    },
+    "yimo0908-dalamudplugin:SpecialAttributeCheck": {
+      "hash": "61c9bbbd76a2d148",
+      "category": "combat",
+      "punchlineZh": "新月岛内检测小队/周围玩家补正（2x+y）",
+      "descriptionZh": "仅在蜃景幻界新月岛（新月岛南部 / 新月岛北部 / 超魔之塔）显示悬浮窗。\n悬浮窗提供四个按钮：\n小队检测 —— 检查小队所有成员的补正；\n周围检测 —— 检查周围 20 米内最多 48 名玩家的补正；\n目标检测 —— 检查当前选中玩家的补正；\n清除 —— 清除当前检测结果。\n补正 = 2x+y（x=辅助职业大师层数，y=所穿新月岛装备特殊修正之和，并按\"力之新月魔 / 魔之新月魔\"五件套规则追加套装补正）；设置中可切换为显示 x★+y。\n结果按职业 / 名称 / 补正三列对齐显示，按补正值从高到低排序，行间交替底色。\n检测结果同步显示在对应玩家的名牌上（名字/称号后方，字号比名字小 2 号，仅新月岛地域）。\n设置项：悬浮窗输出（默认开）、计算补正总数（默认开）、名牌显示补正（默认开）、聊天输出（默认关）。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:51.926Z"
+    },
+    "yimo0908-dalamudplugin:VerificationMonitor": {
+      "hash": "c05c018c66005261",
+      "category": "utility",
+      "punchlineZh": "监控插件验证状态",
+      "descriptionZh": "提取自 Keita 工具箱的独立插件，统一读取已加载插件的验证到期时间，在服务器信息栏显示状态点，到期前提醒。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:54.613Z"
+    },
+    "transparent-duck-mr-bean3:Mr.Bean3": {
+      "hash": "2431b2e02c1f1940",
+      "category": "other",
+      "punchlineZh": "可以夺冠.",
+      "descriptionZh": "",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:54.613Z"
+    },
+    "dcrithitfireiv-firegaze:FireGaze": {
+      "hash": "3ed9998313359f64",
+      "category": "utility",
+      "punchlineZh": "提供对第三方插件汉化等功能",
+      "descriptionZh": "第三方插件汉化\n插件安装器仓库简介汉化\n第三方插件仓库坏链检测\n拦截插件安装器自动刷新\n\n本地化第三方插件描述；检测第三方插件仓库坏链；防止插件安装器列表被自动刷新重置。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:54.613Z"
+    },
+    "atmoomen:DailyRoutines": {
+      "hash": "35e60db650b11647",
+      "category": "automation",
+      "punchlineZh": "帮忙解决一些日常重复性劳动",
+      "descriptionZh": "海量自动化/易用性游戏系统优化模块合集，帮你从一些无意义的重复性工作中解放出来。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:54.613Z"
+    },
+    "atmoomen:UntarnishedHeart": {
+      "hash": "97c37be01870cdc6",
+      "category": "automation",
+      "punchlineZh": "自动化副本完成、奖励循环刷取插件",
+      "descriptionZh": "原本是自动化防护职业副本场次成就刷取工具。\n注：副本战斗需要自行使用其他插件解决，硬要用本插件写也不是不行。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:54.613Z"
+    },
+    "atmoomen:Raphael.Dalamud": {
+      "hash": "1f08119520e4afe2",
+      "category": "crafting",
+      "punchlineZh": "生产求解器 Raphael 的 Dalamud 包装",
+      "descriptionZh": "生产求解器 Raphael 的 Dalamud 包装。\n主要用于提供 IPC 给其他 Dalamud 插件调用。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:54.613Z"
+    },
+    "atmoomen:Navex": {
+      "hash": "cbac6dee495b71bb",
+      "category": "automation",
+      "punchlineZh": "自动导航寻路引擎",
+      "descriptionZh": "强大、高性能、低占用且设计现代化的自动导航寻路插件，也可被其他插件调用。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:54.613Z"
+    },
+    "atmoomen:GatherBuddyReborn": {
+      "hash": "0c9527905968b2ea",
+      "category": "automation",
+      "punchlineZh": "GatherBuddy 自动采集版",
+      "descriptionZh": "GatherBuddy 自动采集版，需要安装并启用 vnavmesh 用于寻路。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:54.613Z"
+    },
+    "atmoomen:HaselDebug": {
+      "hash": "84acb0d9ac808bd2",
+      "category": "utility",
+      "punchlineZh": "多功能开发用工具箱",
+      "descriptionZh": "",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:54.613Z"
+    },
+    "atmoomen:Dalamud.CharacterSyncX": {
+      "hash": "5e21df585d097f25",
+      "category": "utility",
+      "punchlineZh": "用你的主角色设置数据游玩所有角色~",
+      "descriptionZh": "在插件设置界面选择好主角色后，自动同步你主角色游戏设置数据至所有角色上。\n相比原版：重写了界面，提供了明确的主角色设置，不会再动你的原始数据文件，而是把非主角色的文件读取重定向至主角色。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:54.613Z"
+    },
+    "atmoomen:EdgeTTS.Dalamud": {
+      "hash": "4e9d4544b6cd152a",
+      "category": "utility",
+      "punchlineZh": "提供自然语言合成文本转语音服务。",
+      "descriptionZh": "依托微软 Azure 自然语音合成提供更加强大、流畅的文本转语音服务。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:54.613Z"
+    },
+    "xuolu:PFRadar": {
+      "hash": "401f30fdf9c9413c",
+      "category": "social",
+      "punchlineZh": "透视队员招募 无需进队即可获取队内的成员信息，支持 FFLogs 战力查询，免费插件，请勿倒卖",
+      "descriptionZh": "稿子退散（爬）！",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:54.613Z"
+    },
+    "xuolu:vsatisfy": {
+      "hash": "221d6e43a7ac23a2",
+      "category": "automation",
+      "punchlineZh": "自动老主顾交付（制作/采集）",
+      "descriptionZh": "通过自动化流程减少老主顾交付的烦恼。\n 所需插件：vnavmesh, Artisan",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:54.613Z"
+    },
+    "xuolu:FuckDalamudCN": {
+      "hash": "f9d954346b92ae7e",
+      "category": "utility",
+      "punchlineZh": "Fast Dalamud CN 卫月第三方库（Github）加载和下载加速服务、主库插件简介翻译 原 FuckDalamudCN",
+      "descriptionZh": "- 卫月第三方库（Github）加速服务\n- 卫月主库插件简介翻译",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:54.613Z"
+    },
+    "xuolu:Accountant": {
+      "hash": "787a12647a710ac8",
+      "category": "utility",
+      "punchlineZh": "（橙月解限特供）角色任务计时器，监控雇员、飞空艇、潜水艇、以太转轮、作物成熟以及多个角色的一些杂项任务。",
+      "descriptionZh": "监控雇员、飞空艇、潜水艇、以太转轮、作物成熟以及多个角色的一些杂项任务。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:54.613Z"
+    },
+    "xuolu:PFClassifier": {
+      "hash": "241cc1e680f359c4",
+      "category": "utility",
+      "punchlineZh": "CN Only! PFRadar 高难招募分类器的前置依赖 一键过滤开荒、伐木、老板队、固定队、装甲车广告招募，没有任何界面，安装即可",
+      "descriptionZh": "CN Only！前置依赖，提供 IPC 供 PFRadar 调用，原理为机器学习分类，可能存在极少量的识别错误\n没有任何界面，安装即可（不使用 PFRadar 的招募分类功能的话无需安装）",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:57.458Z"
+    },
+    "meowrs-cn:Penumbra": {
+      "hash": "55f1031c87a6de2f",
+      "category": "glamour",
+      "punchlineZh": "运行时模组加载和管理器。",
+      "descriptionZh": "运行时模组加载和管理器。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:57.458Z"
+    },
+    "meowrs-cn:Glamourer": {
+      "hash": "62d978a0f26e2113",
+      "category": "glamour",
+      "punchlineZh": "改变和保存玩家外观。",
+      "descriptionZh": "为玩家提供更改保存自定义外貌和装备外观的功能。\n将预览选项添加到了Penumbra的“模组-更改项目”选项卡中。\n需要安装并启用Penumbra才能工作。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:57.458Z"
+    },
+    "meowrs-cn:SimpleHeels": {
+      "hash": "3362b388c5db8533",
+      "category": "glamour",
+      "punchlineZh": "调整穿着高跟鞋以及做情感动作时的偏移量。",
+      "descriptionZh": "调整穿着高跟鞋以及做情感动作时的偏移量。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:57.458Z"
+    },
+    "meowrs-cn:CustomizePlus": {
+      "hash": "38e6be3f46bfef65",
+      "category": "glamour",
+      "punchlineZh": "突破FF14的限制，自定义你的角色。",
+      "descriptionZh": "允许你通过直接编辑骨骼参数来定制超出FFXIV限制的角色。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:57.458Z"
+    },
+    "meowrs-cn:Brio": {
+      "hash": "4e5de8ac824adf50",
+      "category": "glamour",
+      "punchlineZh": "增强集体动作体验！",
+      "descriptionZh": "Brio 是一套助您在集体动作中获得高级的角色编辑与操控能力的工具集。\n\n- 进阶角色姿态调整\n\t- 动中调姿\n\t- 位置微调不复位\n\t- 光影叠加与图形化摆姿模式\n- 支持创建多达 239 个集体动作角色\n- 自定义光源创建\n- 兼容 Penumbra、Glamourer 及 Customize+ 模组\n- MCDF 文件离线导入/导出至集体动作角色\n- 播放 XAT .xcp 镜头轨迹文件\n- 播放/融合集体动作角色动画\n- 主世界与集体动作内时间/天气控制\n- 切换节庆活动，最多可同时应用 4 项\n- 为集体动作角色添加/移除状态效果\n- 世界物体生成、动画时间轴与更多功能",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:57.458Z"
+    },
+    "meowrs-cn:Ktisis": {
+      "hash": "a09b700950697d1d",
+      "category": "glamour",
+      "punchlineZh": "集体动作姿势编辑工具。",
+      "descriptionZh": "集体动作姿势编辑工具。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:57.458Z"
+    },
+    "meowrs-cn:Moodles": {
+      "hash": "408a598b2260d196",
+      "category": "glamour",
+      "punchlineZh": "可怕的负面情绪现在以debuff的形式出现了，库啵！",
+      "descriptionZh": "使用格式、持续时间和其他参数来设计应用你自己的状态效果。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:57.458Z"
+    },
+    "meowrs-cn:DynamicBridge": {
+      "hash": "bfddfd63c97cabfd",
+      "category": "glamour",
+      "punchlineZh": "可以根据设置的各种条件来自动更改角色外观。",
+      "descriptionZh": "通过设置规则预设，利用与其他流行插件的集成，使得角色外观随情境的变化自动无缝切换，丰富你的游戏体验，增加沉浸感。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:57.458Z"
+    },
+    "meowrs-cn:AQuestReborn": {
+      "hash": "f7baafc8c6fabf34",
+      "category": "social",
+      "punchlineZh": "",
+      "descriptionZh": "游玩由社区制作的自定义任务，或制作属于你自己的任务！",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:57.458Z"
+    },
+    "meowrs-cn:Cammy": {
+      "hash": "148290dece9a5495",
+      "category": "utility",
+      "punchlineZh": "一个简单的游戏相机设置修改器",
+      "descriptionZh": "一个简单的相机修改器，可以更改各种游戏默认值，比如缩放和视角。\n这会破解游戏缩放限制，如果你不清楚会造成什么后果，不要安装。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:57.458Z"
+    },
+    "meowrs-cn:BDTHPlugin": {
+      "hash": "51fb65826b5d57ca",
+      "category": "utility",
+      "punchlineZh": "",
+      "descriptionZh": "根据坐标移动装修物品，解除游戏限制。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:57.458Z"
+    },
+    "meowrs-cn:SkipCutscene": {
+      "hash": "9eab8fb7b6d7122d",
+      "category": "automation",
+      "punchlineZh": "",
+      "descriptionZh": "坏孩子辍学。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:57.458Z"
+    },
+    "meowrs-cn:AntiAfkKick-Dalamud": {
+      "hash": "e76025e3d239e880",
+      "category": "automation",
+      "punchlineZh": "防止挂机被自动踢下线，安装后生效，没设置项。",
+      "descriptionZh": "",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:57.458Z"
+    },
+    "meowrs-cn:XIVWindowResizerX": {
+      "hash": "9db5cb2c3c29dfce",
+      "category": "utility",
+      "punchlineZh": "游戏窗口分辨率调节插件。想在 144p 屏幕上截 8K 图？现在可以了。",
+      "descriptionZh": "将游戏窗口设为任意尺寸，不再受显示器物理分辨率限制。适合在不全屏、不开 DSR/FSR 的情况下截取超高分辨率截图。\n需要无边框或窗口化模式。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T01:59:57.458Z"
+    },
+    "meowrs-cn:XivMediaPlayer": {
+      "hash": "0c055bd9bce1708e",
+      "category": "social",
+      "punchlineZh": "",
+      "descriptionZh": "在游戏内与好友一起播放几乎任意公开的视频、图片或音乐链接！",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:00:01.343Z"
+    },
+    "meowrs-cn:DragAndDropTexturing": {
+      "hash": "9bcb3f5613e68821",
+      "category": "glamour",
+      "punchlineZh": "把贴图直接拖进游戏。",
+      "descriptionZh": "把透明叠加、漫反射或 PSD 直接拖放到角色身体或面部。自动识别身体类型并转换为兼容贴图，可叠加 Bibo、Gen3、Gen2，并支持 Proteus 与 Onion 图层。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:00:01.343Z"
+    },
+    "meowrs-cn:MogDub": {
+      "hash": "bf91c2b8609a209b",
+      "category": "utility",
+      "punchlineZh": "",
+      "descriptionZh": "运行时插件汉化。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:00:01.343Z"
+    },
+    "meowrs-pants:NecroLens": {
+      "hash": "349c0f1e92678e4c",
+      "category": "combat",
+      "punchlineZh": "真正的死灵术士一定对深层迷宫了如指掌...然而有的人却在使用科技！",
+      "descriptionZh": "深层迷宫助手。显示巡逻怪、仇恨、视线和一切其他东西的雷达视图。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:00:01.343Z"
+    },
+    "meowrs-pants:WrathCombo": {
+      "hash": "2494929d6ac1f69b",
+      "category": "combat",
+      "punchlineZh": "将连击与互斥技能整合至单个按键——功能远不止于此。",
+      "descriptionZh": "化繁为简，一击千变！借鉴PvP技能设计理念，我们将单一技能拓展为完整连招体系。可能是基础的1-2-3式连击，也可能是精密的职业循环系统。根据你的战斗需求，打造专属输出节奏。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:00:01.343Z"
+    },
+    "meowrs-pants:IINACT": {
+      "hash": "0f6bcb2e5c811fe7",
+      "category": "combat",
+      "punchlineZh": "一个战斗解析插件。",
+      "descriptionZh": "一个在类ACT环境中运行FFXIV_ACT_Plugin的插件，包含为现代.NET重写的Overlay Plugin",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:00:01.343Z"
+    },
+    "firstmelody-dalamudplugins:LithiumXIV": {
+      "hash": "386d486b81533050",
+      "category": "utility",
+      "punchlineZh": "主线程与渲染优化，支持国服和国际服",
+      "descriptionZh": "加载时自动开启兼容的优化，可用 /fopt all off 暂停。\n远处玩家姿势降频默认关闭，可用 /fopt lod on 手动开启。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:00:01.343Z"
+    },
+    "firstmelody-dalamudplugins:SodiumXIV": {
+      "hash": "5215a41b99191fe6",
+      "category": "utility",
+      "punchlineZh": "DLSS 与 XeSS 超分、FSR FG、XeFG、DLSS FG 与 CUDA XeFG 插帧、无边框 Flip。",
+      "descriptionZh": "输入 /sodium 设置超分、补帧与无边框 Flip。支持前后台独立限帧、服务器信息栏帧率与 GPU 占用、性能浮窗及 DLSS 更新与恢复。第三方运行库需单独下载。",
+      "translated": false,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:00:01.343Z"
+    },
+    "firstmelody-dalamudplugins:vnavmesh": {
+      "hash": "ed3db89b6a71d338",
+      "category": "automation",
+      "punchlineZh": "NavexBridge · 为 Navex 提供 vnavmesh 兼容接口",
+      "descriptionZh": "NavexBridge 通过 Navex 提供 vnavmesh IPC。请先卸载原版 vnavmesh，再安装此兼容桥。输入 /navexbridge 查看状态。",
+      "translated": false,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:00:01.343Z"
+    }
+  }
+}

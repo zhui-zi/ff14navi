@@ -6,10 +6,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate:events && vite build",
+    "build": "npm run validate:events && npm run validate:plugins && vite build",
     "preview": "vite preview",
     "update:gold-trial": "node scripts/update-gold-trial.mjs",
+    "update:plugins": "node scripts/update-dalamud-plugins.mjs",
     "validate:events": "node scripts/validate-cn-events.mjs",
+    "validate:plugins": "node scripts/validate-dalamud-plugins.mjs",
     "publish:events": "node scripts/publish-cn-events.mjs"
   },
   "dependencies": {

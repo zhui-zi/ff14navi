@@ -1,0 +1,533 @@
+[
+  {
+    "id": "zhui-zi",
+    "name": "黑川启太 (zhui-zi)",
+    "description": "站长自维护插件库，包含 Keita 工具箱、TigerACT 等。",
+    "url": "https://raw.githubusercontent.com/zhui-zi/DalamudPlugins/main/pluginmaster.json",
+    "homepage": "https://github.com/zhui-zi/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "punish",
+    "name": "Puni.sh",
+    "description": "知名第三方插件工作室，包含 Artisan、AutoRetainer、Pandora's Box、Saucy 等热门效率与自动化插件。",
+    "url": "https://love.puni.sh/ment.json",
+    "homepage": "https://puni.sh/",
+    "region": "global",
+    "enabled": true
+  },
+  {
+    "id": "sea-of-stars",
+    "name": "Sea of Stars",
+    "description": "Ottermandias 维护的外观与模组核心仓库，包含 Penumbra、Glamourer、Customize+ 等。",
+    "url": "https://raw.githubusercontent.com/Ottermandias/SeaOfStars/main/repo.json",
+    "homepage": "https://github.com/Ottermandias/SeaOfStars",
+    "region": "global",
+    "enabled": true
+  },
+  {
+    "id": "nightmare",
+    "name": "NightmareXIV",
+    "description": "NightmareXIV 插件库，包含 Lifestream、Splatoon、TextAdvance 等实用插件。",
+    "url": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",
+    "homepage": "https://github.com/NightmareXIV/MyDalamudPlugins",
+    "region": "global",
+    "enabled": true
+  },
+  {
+    "id": "veyn",
+    "name": "Veyn",
+    "description": "Veyn 维护的高难度副本与寻路仓库，包含 BossMod、vnavmesh、Visland 等。",
+    "url": "https://puni.sh/api/repository/veyn",
+    "homepage": "https://github.com/awgil/ffxiv_bossmod",
+    "region": "global",
+    "enabled": true
+  },
+  {
+    "id": "unknownx7",
+    "name": "UnknownX7",
+    "description": "包含 DalamudRepoBrowser、ReAction、NoClippy 等经典增强工具。",
+    "url": "https://raw.githubusercontent.com/UnknownX7/DalamudPluginRepo/master/pluginmaster.json",
+    "homepage": "https://github.com/UnknownX7/DalamudPluginRepo",
+    "region": "global",
+    "enabled": true
+  },
+  {
+    "id": "combat-reborn",
+    "name": "Combat Reborn",
+    "description": "专注战斗循环与职业辅助的社区仓库，包含 Rotation Solver Reborn 等。",
+    "url": "https://raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/pluginmaster.json",
+    "homepage": "https://github.com/FFXIV-CombatReborn/CombatRebornRepo",
+    "region": "global",
+    "enabled": true
+  },
+  {
+    "id": "niguangowo",
+    "name": "NiGuangOwO",
+    "description": "面向中文玩家的本地化与国服适配插件合集，涵盖传送、狩猎、界面与日常工具。",
+    "url": "https://raw.githubusercontent.com/NiGuangOwO/DalamudPlugins/main/pluginmaster.json",
+    "homepage": "https://github.com/NiGuangOwO/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "herc",
+    "name": "Herc",
+    "description": "",
+    "url": "https://puni.sh/api/repository/herc",
+    "homepage": "https://puni.sh/",
+    "region": "global",
+    "enabled": true
+  },
+  {
+    "id": "zhouhuichen741-dalamud-plugins",
+    "name": "zhouhuichen741",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/zhouhuichen741/dalamud-plugins/master/repo.json",
+    "homepage": "https://github.com/zhouhuichen741/dalamud-plugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "liangyuxuan-dalamud-plugin-cn-fetcher",
+    "name": "LiangYuxuan / dalamud-plugin-cn-fetcher",
+    "description": "",
+    "url": "https://github.com/LiangYuxuan/dalamud-plugin-cn-fetcher/raw/master/pluginmaster_gh.json",
+    "homepage": "https://github.com/LiangYuxuan/dalamud-plugin-cn-fetcher",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "errerer-dalamudplugins",
+    "name": "Errerer",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/Errerer/DalamudPlugins/refs/heads/main/pluginmaster.json",
+    "homepage": "https://github.com/Errerer/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "nukoooooooo-dalamudplugins",
+    "name": "NukoOoOoOoO",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/NukoOoOoOoO/DalamudPlugins/dev/pluginmaster.json",
+    "homepage": "https://github.com/NukoOoOoOoO/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "otters-cn-3rd",
+    "name": "獭窝第三方加速库 (Otters)",
+    "description": "獭窝维护的国服第三方插件精选与加速镜像源。",
+    "url": "https://dalamud_cn_3rd.otters.cloud/plugins/all",
+    "homepage": "https://ottercorp.github.io/",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "redasteroid-dalamudplugins",
+    "name": "RedAsteroid",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/RedAsteroid/DalamudPlugins/main/pluginmaster.json",
+    "homepage": "https://github.com/RedAsteroid/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "bluefissure-mare-client",
+    "name": "Bluefissure / Mare-client",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/Bluefissure/Mare-client/CN/repo/plogonmaster.json",
+    "homepage": "https://github.com/Bluefissure/Mare-client",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "gamous-dalamudpluginscn-dev",
+    "name": "gamous / DalamudPluginsCN-Dev",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/gamous/DalamudPluginsCN-Dev/main/MordionGaol.json",
+    "homepage": "https://github.com/gamous/DalamudPluginsCN-Dev",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "moewcorp-dalamudplugins",
+    "name": "moewcorp",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/moewcorp/DalamudPlugins/main/pluginmaster.json",
+    "homepage": "https://github.com/moewcorp/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "uiharuayako-dalamudplugins",
+    "name": "uiharuayako",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/uiharuayako/DalamudPlugins/main/pluginmaster.json",
+    "homepage": "https://github.com/uiharuayako/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "littlenightmare-mydalamudplugins",
+    "name": "LittleNightmare",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/LittleNightmare/MyDalamudPlugins/main/repo.json",
+    "homepage": "https://github.com/LittleNightmare/MyDalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "tssailzz8-myplugins",
+    "name": "tssailzz8",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/tssailzz8/MyPlugins/master/pluginmaster.json",
+    "homepage": "https://github.com/tssailzz8/MyPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "4679-dalamudplugins",
+    "name": "4679",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/4679/DalamudPlugins/main/repo.json",
+    "homepage": "https://github.com/4679/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "meowzwr-dalamudplugin",
+    "name": "meowzwr",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/meowzwr/dalamudplugin/main/repo.json",
+    "homepage": "https://github.com/meowzwr/dalamudplugin",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "extrant-dalamudplugins",
+    "name": "extrant",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/extrant/DalamudPlugins/main/pluginmaster.json",
+    "homepage": "https://github.com/extrant/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "karlin-z-dalamudplugins",
+    "name": "Karlin-Z",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/Karlin-Z/DalamudPlugins/main/pluginmaster.json",
+    "homepage": "https://github.com/Karlin-Z/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "bluefissure-dalamudplugins",
+    "name": "Bluefissure",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/Bluefissure/DalamudPlugins/Bluefissure/pluginmaster.json",
+    "homepage": "https://github.com/Bluefissure/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "blackcleaverloli-missfisher",
+    "name": "BlackCleaverLoli / MissFisher",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/BlackCleaverLoli/MissFisher/refs/heads/main/MissFisher.json",
+    "homepage": "https://github.com/BlackCleaverLoli/MissFisher",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "qionghhhzzz-dalamudplugins",
+    "name": "QiongHHHZZZ",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/QiongHHHZZZ/DalamudPlugins/main/pluginmaster.json",
+    "homepage": "https://github.com/QiongHHHZZZ/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "youshux-dalamudplugins",
+    "name": "YouShux",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/YouShux/DalamudPlugins/main/Pluginmaster.json",
+    "homepage": "https://github.com/YouShux/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "croizat",
+    "name": "Croizat (SND)",
+    "description": "",
+    "url": "https://puni.sh/api/repository/croizat",
+    "homepage": "https://puni.sh/",
+    "region": "global",
+    "enabled": true
+  },
+  {
+    "id": "flyrio-targetselector",
+    "name": "flyrio / TargetSelector",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/flyrio/TargetSelector/main/TargetSelector.json",
+    "homepage": "https://github.com/flyrio/TargetSelector",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "latihas-dalamud-plugins",
+    "name": "Latihas",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/Latihas/dalamud-plugins/main/repo.json",
+    "homepage": "https://github.com/Latihas/dalamud-plugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "veeversw-dalamudplugins",
+    "name": "VeeverSW",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/VeeverSW/DalamudPlugins/main/pluginmaster.json",
+    "homepage": "https://github.com/VeeverSW/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "ayano-12-myplugins",
+    "name": "Ayano-12",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/Ayano-12/Myplugins/main/repo.json",
+    "homepage": "https://github.com/Ayano-12/Myplugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "erdelf",
+    "name": "Erdelf (AutoDuty)",
+    "description": "",
+    "url": "https://puni.sh/api/repository/erdelf",
+    "homepage": "https://puni.sh/",
+    "region": "global",
+    "enabled": true
+  },
+  {
+    "id": "hyirax-almondplugins",
+    "name": "hyirax / AlmondPlugins",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/hyirax/AlmondPlugins/main/pluginmaster.json",
+    "homepage": "https://github.com/hyirax/AlmondPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "pyreymo-event-horizon",
+    "name": "pyreymo / event-horizon",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/pyreymo/event-horizon/master/repo.json",
+    "homepage": "https://github.com/pyreymo/event-horizon",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "milkvio-dalamudplugins",
+    "name": "MilkVio",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/MilkVio/DalamudPlugins/main/repo.json",
+    "homepage": "https://github.com/MilkVio/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "transparent-duck-newfolder3",
+    "name": "transparent-duck / NewFolder3",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/transparent-duck/NewFolder3/refs/heads/main/NewFolder3-release.json",
+    "homepage": "https://github.com/transparent-duck/NewFolder3",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "kanonouta-dalamudplugins",
+    "name": "KanoNoUta",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/KanoNoUta/DalamudPlugins/main/pluginmaster.json",
+    "homepage": "https://github.com/KanoNoUta/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "dragonw233-dalamudplugins",
+    "name": "Dragonw233",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/Dragonw233/DalamudPlugins/refs/heads/main/pluginmaster.json",
+    "homepage": "https://github.com/Dragonw233/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "aspher0-bypassemote",
+    "name": "Aspher0 / BypassEmote",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/Aspher0/BypassEmote/refs/heads/main/repo.json",
+    "homepage": "https://github.com/Aspher0/BypassEmote",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "spqrwk-lcctools-dalamudrepo",
+    "name": "spqrwk / LccTools-DalamudRepo",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/spqrwk/LccTools-DalamudRepo/main/pluginmaster.json",
+    "homepage": "https://github.com/spqrwk/LccTools-DalamudRepo",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "shootaku-dalamudplugins",
+    "name": "ShoOtaku",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/ShoOtaku/DalamudPlugins/main/pluginmaster.json",
+    "homepage": "https://github.com/ShoOtaku/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "doomzao-plugins",
+    "name": "doomzao",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/doomzao/plugins/main/repo.json",
+    "homepage": "https://github.com/doomzao/plugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "alittlerecallinglittlebrother-dalamudcn-plugins",
+    "name": "Alittlerecallinglittlebrother",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/Alittlerecallinglittlebrother/DalamudCN-Plugins/main/repo.json",
+    "homepage": "https://github.com/Alittlerecallinglittlebrother/DalamudCN-Plugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "2488652el-dalamud-plugins",
+    "name": "2488652el",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/2488652el/dalamud-plugins/master/repo.json",
+    "homepage": "https://github.com/2488652el/dalamud-plugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "chancerain0108-dalamudplugins",
+    "name": "ChanceRain0108",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/ChanceRain0108/DalamudPlugins/refs/heads/main/pluginmaster.json",
+    "homepage": "https://github.com/ChanceRain0108/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "dajoey-lalalazy",
+    "name": "dajoey / lalalazy",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/dajoey/lalalazy/main/pluginmaster.json",
+    "homepage": "https://github.com/dajoey/lalalazy",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "t3knical-dalamudplugins",
+    "name": "t3knical",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/t3knical/DalamudPlugins/main/repo.json",
+    "homepage": "https://github.com/t3knical/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "yimo0908-dalamudplugin",
+    "name": "yimo0908",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/yimo0908/DalamudPlugin/main/repo.json",
+    "homepage": "https://github.com/yimo0908/DalamudPlugin",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "transparent-duck-mr-bean3",
+    "name": "transparent-duck / Mr.Bean3",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/transparent-duck/Mr.Bean3/refs/heads/main/Mr.Bean3-release.json",
+    "homepage": "https://github.com/transparent-duck/Mr.Bean3",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "dcrithitfireiv-firegaze",
+    "name": "DCritHitFireIV / FireGaze",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/DCritHitFireIV/FireGaze/main/pluginmaster.json",
+    "homepage": "https://github.com/DCritHitFireIV/FireGaze",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "atmoomen",
+    "name": "AtmoOmen (Daily Routines)",
+    "description": "Daily Routines 等国服常用自动化与日常辅助插件库。",
+    "url": "https://plugins.atmoomen.top/pluginmaster.json",
+    "homepage": "https://github.com/AtmoOmen",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "xuolu",
+    "name": "Xuolu",
+    "description": "",
+    "url": "https://gp.xuolu.com/love.json",
+    "homepage": "https://gp.xuolu.com/",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "meowrs-cn",
+    "name": "Meowrs CN",
+    "description": "",
+    "url": "https://plogon.meowrs.com/cn",
+    "homepage": "https://plogon.meowrs.com/",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "meowrs-pants",
+    "name": "Meowrs (pants)",
+    "description": "",
+    "url": "https://plogon.meowrs.com/pants",
+    "homepage": "https://plogon.meowrs.com/",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "firstmelody-dalamudplugins",
+    "name": "FirstMelody",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/FirstMelody/DalamudPlugins/main/pluginmaster.json",
+    "homepage": "https://github.com/FirstMelody/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "aeassistdev-aeassist",
+    "name": "AEAssistDev / AEAssist",
+    "description": "",
+    "url": "https://github.com/AEAssistDev/AEAssist/releases/latest/download/pluginmaster.json",
+    "homepage": "https://github.com/AEAssistDev/AEAssist",
+    "region": "cn",
+    "enabled": true
+  }
+]
