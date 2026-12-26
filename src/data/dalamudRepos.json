@@ -529,5 +529,131 @@
     "homepage": "https://github.com/AEAssistDev/AEAssist",
     "region": "cn",
     "enabled": true
+  },
+  {
+    "id": "sad777a-1010",
+    "name": "SAD777A / 1010",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/SAD777A/1010/main/pluginmaster.json",
+    "homepage": "https://github.com/SAD777A/1010",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "imztm123-ztmminitools",
+    "name": "imztm123 / ZTMminitools",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/imztm123/ZTMminitools/main/pluginmaster.json",
+    "homepage": "https://github.com/imztm123/ZTMminitools",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "xiaozitat-bettermusiccontrol",
+    "name": "XiaoziTAT / BetterMusicControl",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/XiaoziTAT/BetterMusicControl/main/pluginmaster.json",
+    "homepage": "https://github.com/XiaoziTAT/BetterMusicControl",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "destesasinsh-dalamudplugins",
+    "name": "destesasinsh",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/destesasinsh/DalamudPlugins/main/pluginmaster.json",
+    "homepage": "https://github.com/destesasinsh/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "pearl-eye-dalamud-plugins-cn",
+    "name": "pearl-eye / Dalamud-Plugins-CN",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/pearl-eye/Dalamud-Plugins-CN/main/repo.json",
+    "homepage": "https://github.com/pearl-eye/Dalamud-Plugins-CN",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "docherpap-ulkhelper",
+    "name": "DocherPap / ULKHelper",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/DocherPap/ULKHelper/main/repo.json",
+    "homepage": "https://github.com/DocherPap/ULKHelper",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "st8wzs44dz-svg-dalamudplugins",
+    "name": "st8wzs44dz-svg",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/st8wzs44dz-svg/DalamudPlugins/main/pluginmaster.json",
+    "homepage": "https://github.com/st8wzs44dz-svg/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "amberplume-chattwo-cn",
+    "name": "amberplume / ChatTwo-CN",
+    "description": "",
+    "url": "https://amberplume.github.io/ChatTwo-CN-/pluginmaster.json",
+    "homepage": "https://github.com/amberplume/ChatTwo-CN-",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "gaozirowsic-dalamudplugins",
+    "name": "GaoziRowsic",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/GaoziRowsic/DalamudPlugins/main/plugins.json",
+    "homepage": "https://github.com/GaoziRowsic/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "lumidust-crosssort",
+    "name": "LumiDust / CrossSort",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/LumiDust/CrossSort/main/pluginmaster.json",
+    "homepage": "https://github.com/LumiDust/CrossSort",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "xiashe233-starbridge",
+    "name": "xiashe233 / StarBridge",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/xiashe233/StarBridge/main/repo.json",
+    "homepage": "https://github.com/xiashe233/StarBridge",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "kindsheepovo-dalamudplugins",
+    "name": "KindSheepOvo",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/KindSheepOvo/DalamudPlugins/master/pluginmaster.json",
+    "homepage": "https://github.com/KindSheepOvo/DalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "flamencol-ffxivdalamudplugins",
+    "name": "FlamencoL",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/FlamencoL/FFXIVDalamudPlugins/main/pluginmaster.json",
+    "homepage": "https://github.com/FlamencoL/FFXIVDalamudPlugins",
+    "region": "cn",
+    "enabled": true
+  },
+  {
+    "id": "j1ntttao-ffxivdalamudplugins",
+    "name": "J1ntttao",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/J1ntttao/FFXIVDalamudPlugins/master/pluginmaster.json",
+    "homepage": "https://github.com/J1ntttao/FFXIVDalamudPlugins",
+    "region": "cn",
+    "enabled": true
   }
 ]

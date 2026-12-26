@@ -8,7 +8,7 @@ FFXIV CN tool navigation hub and Dalamud third-party plugin showcase hosted at [
 - **Optional Third-Party Plugin & Tool Visibility**: Hidden by default; first-visit visitors are prompted to choose whether to show third-party plugin/tool links (Dalamud/XIVLauncher, ACT, Mod sites) and the `/plugins` navigation entry, with a persistent toggle available anytime in the header **设置** dialog.
 - **Dalamud Third-Party Plugin Showcase (`/plugins`)**:
   - Aggregates multiple third-party Dalamud repository JSON feeds configured in `src/data/dalamudRepos.json`.
-  - Full-text search (name, internal name, author, Chinese/English descriptions, tags, repository), category tabs, repository & Dalamud API level filters, sorting, and Chinese/original language toggle.
+  - Full-text search (name, internal name, author, Chinese/English descriptions, tags, repository), category tabs, repository & Dalamud API level filters (outdated-API plugins hidden by default, with one-click opt-in), sorting, and Chinese/original language toggle.
   - Plugin detail modal with one-click copy for third-party repository subscription URLs and `InternalName`.
   - Automated scheduled sync via GitHub Actions (`.github/workflows/update-dalamud-plugins.yml`) with content-hash incremental AI Chinese translation and classification via any OpenAI-compatible API.
 

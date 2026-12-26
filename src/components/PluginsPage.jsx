@@ -51,6 +51,49 @@ function compareVersions(a, b) {
   return 0
 }
 
+function isApiOutdated(apiLevel, testingApiLevel, currentApiLevel) {
+  if (!currentApiLevel) return false
+  return Math.max(apiLevel ?? 0, testingApiLevel ?? 0) < currentApiLevel
+}
+
+function computeCurrentApiLevel(mergedPlugins) {
+  const counts = new Map()
+  for (const p of mergedPlugins) {
+    const lvl = p.apiLevel
+    if (Number.isInteger(lvl) && lvl > 0) {
+      counts.set(lvl, (counts.get(lvl) || 0) + 1)
+    }
+  }
+  let bestLevel = null
+  let bestCount = -1
+  for (const [lvl, count] of counts.entries()) {
+    if (count > bestCount || (count === bestCount && lvl > bestLevel)) {
+      bestLevel = lvl
+      bestCount = count
+    }
+  }
+  return bestLevel
+}
+
+function matchesSearchQuery(p, q) {
+  if (!q) return true
+  const sources = p.sources || [p]
+  const haystack = [
+    p.name,
+    p.internalName,
+    p.author,
+    p.punchline,
+    p.punchlineZh,
+    p.description,
+    p.descriptionZh,
+    ...(p.tags || []),
+    ...sources.flatMap(s => [s.name, s.author, s.repoName, s.punchlineZh, s.descriptionZh]),
+  ]
+    .join(' ')
+    .toLowerCase()
+  return haystack.includes(q)
+}
+
 function mergeDuplicatePlugins(rawPlugins) {
   const groups = new Map()
   for (const p of rawPlugins) {
@@ -147,18 +190,22 @@ function mergeDuplicatePlugins(rawPlugins) {
   return { merged, duplicateGroupCount }
 }
 
-function PluginCard({ plugin, activeRepo, categoryLabel, lang, onSelect }) {
+function PluginCard({ plugin, activeRepo, activeApi, currentApiLevel, categoryLabel, lang, onSelect }) {
   const [iconState, setIconState] = useState(plugin.iconUrl ? 'loading' : 'error')
 
   const activeSource =
     activeRepo !== 'all'
       ? plugin.sources?.find(s => s.repoId === activeRepo) || plugin
-      : plugin
+      : activeApi !== 'all' && activeApi !== 'current'
+        ? plugin.sources?.find(s => String(s.apiLevel || '') === activeApi) || plugin
+        : plugin
 
   const displayName = activeRepo !== 'all' ? activeSource.name || plugin.name : plugin.name
   const displayAuthor = activeRepo !== 'all' ? activeSource.author || plugin.author : plugin.author
-  const displayVersion = activeRepo !== 'all' ? activeSource.version : plugin.version
-  const displayApi = activeRepo !== 'all' ? activeSource.apiLevel : plugin.apiLevel
+  const displayVersion = activeSource.version ?? plugin.version
+  const displayApi = activeSource.apiLevel ?? plugin.apiLevel
+  const displayTestingApi = activeSource.testingApiLevel ?? plugin.testingApiLevel
+  const apiOutdated = isApiOutdated(displayApi, displayTestingApi, currentApiLevel)
   const sourceCount = plugin.sources?.length || 1
   const repoLabel =
     activeRepo !== 'all'
@@ -188,7 +235,7 @@ function PluginCard({ plugin, activeRepo, categoryLabel, lang, onSelect }) {
 
   const metaParts = []
   if (displayVersion) metaParts.push(`v${displayVersion}`)
-  if (displayApi) metaParts.push(`API ${displayApi}`)
+  if (displayApi) metaParts.push(apiOutdated ? `API ${displayApi} (过时)` : `API ${displayApi}`)
   const dl = formatDownloads(plugin.downloadCount)
   if (dl) metaParts.push(dl)
   else if (plugin.lastUpdate) metaParts.push(formatShortDate(plugin.lastUpdate))
@@ -254,13 +301,13 @@ function PluginCard({ plugin, activeRepo, categoryLabel, lang, onSelect }) {
   )
 }
 
-export default function PluginsPage() {
+export default function PluginsPage({ active = true }) {
   const { catalog, loading, error, reload } = useDalamudPlugins()
   const [query, setQuery] = useState('')
   const deferredQuery = useDeferredValue(query)
   const [activeCategory, setActiveCategory] = useState('all')
   const [activeRepo, setActiveRepo] = useState('all')
-  const [activeApi, setActiveApi] = useState('all')
+  const [activeApi, setActiveApi] = useState('current')
   const [sortBy, setSortBy] = useState(() => {
     const saved = localStorage.getItem(SORT_STORAGE_KEY)
     return ['downloads', 'updated', 'name'].includes(saved) ? saved : 'downloads'
@@ -290,6 +337,7 @@ export default function PluginsPage() {
 
   // Press "/" outside editable fields to focus plugin search
   useEffect(() => {
+    if (!active) return undefined
     const onKey = (e) => {
       if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return
       const tag = document.activeElement?.tagName
@@ -299,7 +347,7 @@ export default function PluginsPage() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [active])
 
   const categories = useMemo(() => {
     const base = catalog?.categories || []
@@ -320,6 +368,11 @@ export default function PluginsPage() {
     [rawPlugins],
   )
 
+  const currentApiLevel = useMemo(
+    () => catalog?.stats?.currentApiLevel || computeCurrentApiLevel(plugins),
+    [catalog, plugins],
+  )
+
   const apiLevels = useMemo(() => {
     const set = new Set()
     for (const p of plugins) {
@@ -333,8 +386,14 @@ export default function PluginsPage() {
     if (repoFilter !== 'all') {
       const repoSrc = sources.find(s => s.repoId === repoFilter)
       if (!repoSrc) return false
+      if (apiFilter === 'current') {
+        return !isApiOutdated(repoSrc.apiLevel, repoSrc.testingApiLevel, currentApiLevel)
+      }
       if (apiFilter !== 'all' && String(repoSrc.apiLevel || '') !== apiFilter) return false
       return true
+    }
+    if (apiFilter === 'current') {
+      return sources.some(s => !isApiOutdated(s.apiLevel, s.testingApiLevel, currentApiLevel))
     }
     if (apiFilter !== 'all') {
       return sources.some(s => String(s.apiLevel || '') === apiFilter)
@@ -342,23 +401,34 @@ export default function PluginsPage() {
     return true
   }
 
-  const apiCounts = useMemo(() => {
+  const { apiCounts, currentApiCount, totalRepoCount } = useMemo(() => {
     const counts = new Map()
+    let currentCount = 0
+    let repoCount = 0
     for (const p of plugins) {
       const sources = p.sources || [p]
       if (activeRepo !== 'all') {
         const src = sources.find(s => s.repoId === activeRepo)
-        if (src?.apiLevel) {
+        if (!src) continue
+        repoCount += 1
+        if (!isApiOutdated(src.apiLevel, src.testingApiLevel, currentApiLevel)) {
+          currentCount += 1
+        }
+        if (src.apiLevel) {
           counts.set(src.apiLevel, (counts.get(src.apiLevel) || 0) + 1)
         }
       } else {
+        repoCount += 1
+        if (sources.some(s => !isApiOutdated(s.apiLevel, s.testingApiLevel, currentApiLevel))) {
+          currentCount += 1
+        }
         for (const lvl of p.apiLevels || []) {
           counts.set(lvl, (counts.get(lvl) || 0) + 1)
         }
       }
     }
-    return counts
-  }, [plugins, activeRepo])
+    return { apiCounts: counts, currentApiCount: currentCount, totalRepoCount: repoCount }
+  }, [plugins, activeRepo, currentApiLevel])
 
   const repoOptions = useMemo(
     () => [
@@ -374,18 +444,33 @@ export default function PluginsPage() {
     [repos],
   )
 
-  const apiOptions = useMemo(
-    () => [
-      { value: 'all', label: '全部 API', shortLabel: '全部 API' },
-      ...apiLevels.map(lvl => ({
+  const apiOptions = useMemo(() => {
+    const opts = []
+    if (currentApiLevel) {
+      opts.push({
+        value: 'current',
+        label: `当前可用（API ≥${currentApiLevel}）`,
+        shortLabel: `API ≥${currentApiLevel}`,
+        count: currentApiCount,
+      })
+    }
+    opts.push({
+      value: 'all',
+      label: currentApiLevel ? '全部 API（含过时）' : '全部 API',
+      shortLabel: '全部 API',
+      count: totalRepoCount,
+    })
+    for (const lvl of apiLevels) {
+      const outdated = Boolean(currentApiLevel && lvl < currentApiLevel)
+      opts.push({
         value: String(lvl),
-        label: `API ${lvl}`,
+        label: outdated ? `API ${lvl}（过时）` : `API ${lvl}`,
         shortLabel: `API ${lvl}`,
         count: apiCounts.get(lvl) || 0,
-      })),
-    ],
-    [apiLevels, apiCounts],
-  )
+      })
+    }
+    return opts
+  }, [apiLevels, apiCounts, currentApiLevel, currentApiCount, totalRepoCount])
 
   const categoryCounts = useMemo(() => {
     const counts = { all: 0 }
@@ -395,29 +480,14 @@ export default function PluginsPage() {
       counts[p.category] = (counts[p.category] || 0) + 1
     }
     return counts
-  }, [plugins, activeRepo, activeApi])
+  }, [plugins, activeRepo, activeApi, currentApiLevel])
 
   const filteredPlugins = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase()
     const list = plugins.filter(p => {
       if (activeCategory !== 'all' && p.category !== activeCategory) return false
       if (!matchesRepoAndApi(p, activeRepo, activeApi)) return false
-      if (!q) return true
-      const sources = p.sources || [p]
-      const haystack = [
-        p.name,
-        p.internalName,
-        p.author,
-        p.punchline,
-        p.punchlineZh,
-        p.description,
-        p.descriptionZh,
-        ...(p.tags || []),
-        ...sources.flatMap(s => [s.name, s.author, s.repoName, s.punchlineZh, s.descriptionZh]),
-      ]
-        .join(' ')
-        .toLowerCase()
-      return haystack.includes(q)
+      return matchesSearchQuery(p, q)
     })
 
     const sorted = [...list]
@@ -429,16 +499,30 @@ export default function PluginsPage() {
       sorted.sort((a, b) => b.downloadCount - a.downloadCount || (b.lastUpdate ?? 0) - (a.lastUpdate ?? 0))
     }
     return sorted
-  }, [plugins, deferredQuery, activeCategory, activeRepo, activeApi, sortBy])
+  }, [plugins, deferredQuery, activeCategory, activeRepo, activeApi, currentApiLevel, sortBy])
+
+  const hiddenOutdatedCount = useMemo(() => {
+    if (activeApi !== 'current' || !currentApiLevel) return 0
+    const q = deferredQuery.trim().toLowerCase()
+    let count = 0
+    for (const p of plugins) {
+      if (activeCategory !== 'all' && p.category !== activeCategory) continue
+      if (!matchesRepoAndApi(p, activeRepo, 'all')) continue
+      if (matchesRepoAndApi(p, activeRepo, 'current')) continue
+      if (matchesSearchQuery(p, q)) count += 1
+    }
+    return count
+  }, [plugins, deferredQuery, activeCategory, activeRepo, activeApi, currentApiLevel])
 
   const selectedRepoObj = useMemo(
     () => (activeRepo !== 'all' ? repos.find(r => r.id === activeRepo) || null : null),
     [repos, activeRepo],
   )
 
-  const hasFilters = Boolean(
-    query.trim() || activeCategory !== 'all' || activeRepo !== 'all' || activeApi !== 'all',
+  const hasNonApiFilters = Boolean(
+    query.trim() || activeCategory !== 'all' || activeRepo !== 'all',
   )
+  const hasFilters = Boolean(hasNonApiFilters || activeApi !== 'current')
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE)
@@ -454,7 +538,7 @@ export default function PluginsPage() {
     setQuery('')
     setActiveCategory('all')
     setActiveRepo('all')
-    setActiveApi('all')
+    setActiveApi('current')
   }
 
   return (
@@ -646,9 +730,11 @@ export default function PluginsPage() {
             <GlassFilterMenu
               label="Dalamud API"
               value={activeApi}
+              defaultValue={currentApiLevel ? 'current' : 'all'}
+              resetLabel="仅当前 API"
               options={apiOptions}
               onChange={setActiveApi}
-              menuWidth="11.5rem"
+              menuWidth="14.5rem"
               icon={
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16" />
@@ -659,6 +745,18 @@ export default function PluginsPage() {
             <span className="tabular-nums text-[0.8125rem] leading-none pl-1" style={{ color: 'var(--text-muted)' }}>
               显示 {filteredPlugins.length} 款
             </span>
+
+            {activeApi === 'current' && hiddenOutdatedCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setActiveApi('all')}
+                title="点击显示包含过时 API 的插件"
+                className="tabular-nums text-[0.8125rem] leading-none underline underline-offset-4 hover:text-[var(--text-primary)]"
+                style={{ color: 'var(--text-muted)', transition: 'color 0.16s var(--ease-out)' }}
+              >
+                已隐藏 {hiddenOutdatedCount} 款过时 API
+              </button>
+            )}
 
             {hasFilters && (
               <button
@@ -782,19 +880,50 @@ export default function PluginsPage() {
         </div>
       ) : filteredPlugins.length === 0 ? (
         <div className="glass-surface rounded-2xl p-10 text-center">
-          <p className="text-[0.9375rem] font-semibold mt-0 mb-1.5" style={{ color: 'var(--text-primary)' }}>
-            没有找到匹配的插件
-          </p>
-          <p className="text-[0.875rem] mt-0 mb-4" style={{ color: 'var(--text-muted)' }}>
-            试试更换关键词，或者清空分类与仓库筛选条件。
-          </p>
-          <button
-            type="button"
-            onClick={resetFilters}
-            className="glass-btn-primary px-5 h-9 rounded-full text-[0.875rem]"
-          >
-            查看全部插件
-          </button>
+          {activeApi === 'current' && hiddenOutdatedCount > 0 ? (
+            <>
+              <p className="text-[0.9375rem] font-semibold mt-0 mb-1.5" style={{ color: 'var(--text-primary)' }}>
+                当前 API 下没有匹配的插件
+              </p>
+              <p className="text-[0.875rem] mt-0 mb-4" style={{ color: 'var(--text-muted)' }}>
+                另有 {hiddenOutdatedCount} 款匹配插件的 Dalamud API 已过时（低于 API {currentApiLevel}），默认已隐藏。
+              </p>
+              <div className="flex items-center justify-center gap-2.5 flex-wrap">
+                <button
+                  type="button"
+                  onClick={() => setActiveApi('all')}
+                  className="glass-btn-primary px-5 h-9 rounded-full text-[0.875rem]"
+                >
+                  显示过时 API 插件
+                </button>
+                {hasNonApiFilters && (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="glass-pill px-4 h-9 rounded-full text-[0.875rem] font-medium"
+                  >
+                    重置筛选
+                  </button>
+                )}
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="text-[0.9375rem] font-semibold mt-0 mb-1.5" style={{ color: 'var(--text-primary)' }}>
+                没有找到匹配的插件
+              </p>
+              <p className="text-[0.875rem] mt-0 mb-4" style={{ color: 'var(--text-muted)' }}>
+                试试更换关键词，或者清空分类与仓库筛选条件。
+              </p>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="glass-btn-primary px-5 h-9 rounded-full text-[0.875rem]"
+              >
+                查看全部插件
+              </button>
+            </>
+          )}
         </div>
       ) : (
         <>
@@ -804,6 +933,8 @@ export default function PluginsPage() {
                 key={plugin.id}
                 plugin={plugin}
                 activeRepo={activeRepo}
+                activeApi={activeApi}
+                currentApiLevel={currentApiLevel}
                 categoryLabel={categoryMap.get(plugin.category) || '其他插件'}
                 lang={lang}
                 onSelect={setSelectedPlugin}
@@ -835,6 +966,7 @@ export default function PluginsPage() {
       <PluginDetailModal
         plugin={selectedPlugin}
         preferredRepoId={activeRepo !== 'all' ? activeRepo : null}
+        currentApiLevel={currentApiLevel}
         categoryLabel={selectedPlugin ? categoryMap.get(selectedPlugin.category) || '其他插件' : ''}
         defaultLang={lang}
         onClose={() => setSelectedPlugin(null)}

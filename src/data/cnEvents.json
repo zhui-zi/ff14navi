@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T18:55:00+08:00",
+  "updatedAt": "2026-12-26T10:53:00+08:00",
   "patch": {
     "version": "7.59",
     "title": "天际的行路",
@@ -84,6 +84,21 @@
       "startAt": "2026-12-17T16:00:00+08:00",
       "endAt": "2026-12-31T23:00:00+08:00",
       "url": "https://actff1.web.sdo.com/project/20261208Starlight_Celebration/dwzvq176l1ta/index.html"
+    },
+    {
+      "id": "heavensturn-2027",
+      "accent": "#FF7043",
+      "badge": "季节活动",
+      "title": "降神节",
+      "subtitle": "羊佑织梦降神节",
+      "dates": [
+        "活动时间：2026年12月31日 23:00 – 2027年1月18日 22:59",
+        "参与条件：任意职业15级，利姆萨·罗敏萨上层甲板接取",
+        "奖励：转梦兽宠物，季节商店可购往期部分道具"
+      ],
+      "startAt": "2026-12-31T23:00:00+08:00",
+      "endAt": "2027-01-18T23:00:00+08:00",
+      "url": "https://actff1.web.sdo.com/project/20261214Heavensturn/j5bu5khl5gu9/index.html"
     },
     {
       "id": "mogmog",

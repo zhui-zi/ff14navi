@@ -19,6 +19,7 @@ function formatDate(ts) {
 export default function PluginDetailModal({
   plugin,
   preferredRepoId = null,
+  currentApiLevel = null,
   categoryLabel,
   defaultLang = 'zh',
   onClose,
@@ -233,9 +234,13 @@ export default function PluginDetailModal({
             <div className="flex flex-col gap-2">
               {orderedSources.map((src, idx) => {
                 const urlId = `${repoUrlBaseId}-${idx}`
+                const srcOutdated = Boolean(
+                  currentApiLevel &&
+                    Math.max(src.apiLevel ?? 0, src.testingApiLevel ?? 0) < currentApiLevel,
+                )
                 const meta = [
                   src.version ? `v${src.version}` : '',
-                  src.apiLevel ? `API ${src.apiLevel}` : '',
+                  src.apiLevel ? `API ${src.apiLevel}${srcOutdated ? '（过时）' : ''}` : '',
                 ]
                   .filter(Boolean)
                   .join(' · ')
@@ -301,6 +306,12 @@ export default function PluginDetailModal({
                 {plugin.testingApiLevel && plugin.testingApiLevel !== plugin.apiLevel
                   ? ` / 测试 ${plugin.testingApiLevel}`
                   : ''}
+                {currentApiLevel &&
+                  Math.max(plugin.apiLevel ?? 0, plugin.testingApiLevel ?? 0) < currentApiLevel && (
+                    <span className="ml-1 text-[0.75rem]" style={{ color: 'var(--text-muted)' }}>
+                      （已过时）
+                    </span>
+                  )}
               </dd>
             </div>
             <div>

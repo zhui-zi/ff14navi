@@ -8,11 +8,11 @@ Shared instructions for Antigravity and Codex working in `ff14navi` (`https://ff
 
 Routes (client-side History API SPA routing; Cloudflare Pages falls back to `index.html`):
 - `/` — FFXIV CN navigation hub (quick search, dashboard, patch/event cards, frontline schedule, daily fortune, customizable link grid).
-- `/plugins` — **Dalamud Third-Party Plugin Showcase** (`src/components/PluginsPage.jsx`, lazy-loaded). Aggregates multiple third-party Dalamud repository JSON feeds, supports full-text search, category/repository/API filtering, sorting, Chinese/original language toggle, plugin detail modal, and one-click repository URL copying.
+- `/plugins` — **Dalamud Third-Party Plugin Showcase** (`src/components/PluginsPage.jsx`, lazy-loaded). Aggregates multiple third-party Dalamud repository JSON feeds, hides outdated-API plugins by default (based on `stats.currentApiLevel`, the dominant API level across unique plugins, with an opt-in filter/toggle to view outdated entries), and supports full-text search, category/repository/API filtering, sorting, Chinese/original language toggle, plugin detail modal, and one-click repository URL copying.
 
 ## Key Directories & Files
 
-- `src/App.jsx` — Root layout, route switching (`/` vs `/plugins`), shared Obsidian Liquid Glass theme/palette/background state, and third-party plugin/tool visibility gating (`useThirdPartyVisibility`).
+- `src/App.jsx` — Root layout, directional SPA route transitions (`/` vs `/plugins` via View Transitions API + `content-visibility: hidden` view caching with `inert` and CSS fallback; keep global view shortcuts like `/` gated by `active`), shared Obsidian Liquid Glass theme/palette/background state, and third-party plugin/tool visibility gating (`useThirdPartyVisibility`).
 - `src/index.css` — Obsidian Liquid Glass design system (dark default + light mode + `palette-gold` / `palette-crystal`), native `<dialog>` top-layer animations, accessible `<input type="checkbox" switch>` styling, card containment, copy button status styling.
 - `src/components/`
   - `Header.jsx` — Sticky glass header with brand, conditional `导航` / `插件库` route switcher (shown when third-party visibility is enabled), live ET clock, unified `设置` preferences modal trigger, and feedback menu.

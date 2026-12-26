@@ -3990,6 +3990,356 @@
       "aiClassified": true,
       "model": "deepseek-chat",
       "updatedAt": "2026-12-26T02:00:01.343Z"
+    },
+    "latihas-dalamud-plugins:SkyEye": {
+      "hash": "d8c12e41babc75f1",
+      "category": "utility",
+      "punchlineZh": "ULK/月岛工具（也可以干别的）",
+      "descriptionZh": "改版SkyEye",
+      "translated": false,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:07.248Z"
+    },
+    "sad777a-1010:LocalName": {
+      "hash": "3f9a23dc91ccbc6d",
+      "category": "ui",
+      "punchlineZh": "一个修改本地名字等显示的小玩具，并添加了一些特效",
+      "descriptionZh": "一个修改本地名字等显示的小玩具，并添加了一些特效",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:07.248Z"
+    },
+    "sad777a-1010:SyncName": {
+      "hash": "94d43b87ffcd0d4c",
+      "category": "social",
+      "punchlineZh": "LocalName 亲友云同步（国服测试版）",
+      "descriptionZh": "LocalName 云同步伴生插件：与配对好友或 SyncShell 群组同屏自动同步改名、称号、特效、挂件及自定义图片（需 LocalName 0.6.2.0+，仅国服）。开启云同步后，会向所连接的服务器（默认公共服务器或自建服务器）同步基础角色标识（角色名、服务器与角色 ID），用于配对与同屏匹配。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:07.248Z"
+    },
+    "sad777a-1010:LocalNameAPI16": {
+      "hash": "373a2ebdae2643ce",
+      "category": "ui",
+      "punchlineZh": "仅支持卫月 API 16 的 LocalName 独立版。",
+      "descriptionZh": "一个修改本地名字等显示的小玩具，并添加了一些特效。仅支持卫月 API 16（国际服测试分支）；API 15 请安装“本地改名 LocalName”。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:07.248Z"
+    },
+    "sad777a-1010:MarkHunter": {
+      "hash": "2d32b26a7733a774",
+      "category": "automation",
+      "punchlineZh": "自动刷 B 级恶名精英（国服）",
+      "descriptionZh": "自动刷 B 级恶名精英：刷数量（在一张图循环刷，攒击杀数成就）或刷种类（按地区轮换地图，完成讨伐 N 种 B 级的成就）。沿刷新点飞行巡逻，发现后落地开怪，输出交给战斗循环插件。依赖 vnavmesh。仅支持国服。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:07.248Z"
+    },
+    "sad777a-1010:HuntSpawner": {
+      "hash": "5854fff9de84319c",
+      "category": "automation",
+      "punchlineZh": "狩猎S怪自动触发",
+      "descriptionZh": "自动触发狩猎 S 怪：按刷新时间前往目标地图，完成排点、击杀、采集、钓鱼等触发条件，支持跨服与持续待命。支持国服和国际服，仍在测试中。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:07.248Z"
+    },
+    "sad777a-1010:HMSync": {
+      "hash": "2854e0b2a1076622",
+      "category": "social",
+      "punchlineZh": "【开发中】自由探索全游戏的地图与场景（国服）",
+      "descriptionZh": "【开发中，未经完整实测】HMapSync（作者 Enceladeum）的修改版：国服适配、柔雾玫瑰黑粉皮肤、独立拍照收藏夹与分享码、场地机关与阶段、布局版本、中文场景名。仅支持国服，不能与原版 HMapSync 同时启用。AGPL-3.0，源码随包发布在同一仓库。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:07.248Z"
+    },
+    "sad777a-1010:HDM": {
+      "hash": "b8ae909ce0dc37aa",
+      "category": "social",
+      "punchlineZh": "国服适配版：自由幻化任意怪物/Boss/NPC外观，生成可操控傀儡与动作演出，可与 HMapSync-CN 联机同步。",
+      "descriptionZh": "HDM（作者 The Enceladeum，上游 1.0.9.1）的国服适配修改版：国服中文怪物与技能名、中英双语检索、全界面汉化、柔雾玫瑰黑粉皮肤、怪物/Boss/人形NPC外观幻化与傀儡生成、全种族通用姿势与舞台演出，可与 HMapSync-CN 房间同步。仅支持国服，请勿与原版 HDM 同时启用。AGPL-3.0，源码随包发布在同一仓库。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:07.248Z"
+    },
+    "sad777a-1010:ReplaySanitizer": {
+      "hash": "3923a85d2dead7c7",
+      "category": "utility",
+      "punchlineZh": "离线脱敏 ARR 8 人高难录像里的玩家身份，方便安全分享。",
+      "descriptionZh": "选择 A Realm Recorded 8 人高难录像（.dat，支持勾选批量处理），查看只读隐私体检并一键脱敏输出新文件。纯 C# 原生离线处理，不联网、不注入游戏内存、不修改原文件、拒绝覆盖已有文件，回扫发现任何残留时安全中止不落盘。国服 / 国际服双服通用，命令 /rsan。MIT 开源。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:07.248Z"
+    },
+    "sad777a-1010:PrismStage": {
+      "hash": "6b20fb46bb1fc9ed",
+      "category": "utility",
+      "punchlineZh": "在任意地图与 GPose 一键搭建纯色绿幕/白棚或图片布景，支持多图层、预设和透明 PNG 导出，原生保留技能特效与半透明 Mod。",
+      "descriptionZh": "零 Penumbra / 外部 Mod 依赖的 FFXIV 便携虚拟摄影棚插件。通过内存合成原生 AVFX 3D 网格与动态纹理，在任意地图与 GPose 中快速生成封闭立方体、球体或平面纯色幕布及本地图片/剪贴板贴图背景（支持透明 PNG、全景球幕、宽高比适配与 UV 镜像平铺），支持弧形幕布、无影墙、独立地面、最多三个附加平面、布景模板与预设，以及 GPose 透明 PNG 导出（实验）。可播放本地 H.264 MP4 视频（实验性，最高 1080p 30fps，默认静音，高负载时可能卡顿）。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:07.248Z"
+    },
+    "imztm123-ztmminitools:vnavmesh": {
+      "hash": "ca64976474d57cfa",
+      "category": "automation",
+      "punchlineZh": "中文导航、智能脱困和双 IPC 兼容。",
+      "descriptionZh": "基于 vnavmesh 的中文增强版，支持智能脱困、混合寻路及 Navex IPC 兼容。只启用一个导航插件。兼容功能会修改 OmenTools 运行时代码，切换版本需重启游戏。来源及许可见随包说明。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:11.632Z"
+    },
+    "imztm123-ztmminitools:MinerHelper": {
+      "hash": "44e6444e80f8e5d0",
+      "category": "automation",
+      "punchlineZh": "金碟「矿脉探索」自动完成（需激活）。",
+      "descriptionZh": "纯发包完成金碟游乐场「矿脉探索」，不使用 UI 操作。\n本插件需要激活码才能使用，未激活时仅显示授权窗口，不执行任何游戏内操作。\n激活码与本机硬件绑定，重装系统或更换主板后需要重新激活。\n命令：/mine",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:11.632Z"
+    },
+    "imztm123-ztmminitools:MiniToolbox_Combat": {
+      "hash": "342d1d27655aebe7",
+      "category": "combat",
+      "punchlineZh": "一个辅助你打本的工具箱。有各种实用功能！",
+      "descriptionZh": "一个辅助你打本的工具箱。有各种实用功能！\n/mtc 打开或关闭面板\n/mtc-deep 遁地参数 -7，进入地宫模式\n/mtc-ground 遁地参数 0，回到地面\n/mtc leaveduty 立即退本（需开启对应功能）\n/mtc instantreturn 立即返回（需开启对应功能）\n在「设置关于」中设置快捷图标和热键。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:11.632Z"
+    },
+    "imztm123-ztmminitools:DeepDungeonHelper": {
+      "hash": "b58b9d36fc56530a",
+      "category": "combat",
+      "punchlineZh": "探索深层迷宫，寻找埋藏的宝藏。",
+      "descriptionZh": "深层迷宫探索助手。输入 /ddh 打开探索计划、楼层地图与辅助设置。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:11.632Z"
+    },
+    "xiaozitat-bettermusiccontrol:BetterMusicControl": {
+      "hash": "cd8285252ed69e53",
+      "category": "utility",
+      "punchlineZh": "游戏内迷你音乐播放器与实时桌面歌词",
+      "descriptionZh": "在游戏内显示一个高颜值迷你音乐播放器，通过 Windows SMTC 与原生适配层控制网易云音乐、QQ 音乐、酷狗音乐及 Spotify 等播放器。支持实时歌词（滚动 / 双排）、8 套个性皮肤、高精度矢量字体、迷你黑胶、分离式播放列表与账号歌单侧栏，以及过场/战斗自动隐藏。不会读取 FFXIV 游戏内存。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:11.632Z"
+    },
+    "destesasinsh-dalamudplugins:LeveFlow": {
+      "hash": "3fc34f4e35176fc4",
+      "category": "automation",
+      "punchlineZh": "自动完成每一个理符，每个只做一次。",
+      "descriptionZh": "理符流水线按地区与职业自动编排全部理符：自动传送、接取、追踪目标、交付并核对完成状态，每个理符只完成一次；失败自动跳过不中断，支持点数策略与暂停恢复。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:11.632Z"
+    },
+    "destesasinsh-dalamudplugins:PixelPerfect": {
+      "hash": "0838b1a25eef938d",
+      "category": "combat",
+      "punchlineZh": "即开即用的角色判定点指示器。",
+      "descriptionZh": "显示角色判定点，支持圆点/圆环样式与基础显示条件。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:11.632Z"
+    },
+    "pearl-eye-dalamud-plugins-cn:InventoryTools": {
+      "hash": "d9e14f8d6d102197",
+      "category": "utility",
+      "punchlineZh": "跨角色与雇员查找物品、整理背包、规划制作，并查询物品来源与用途。",
+      "descriptionZh": "Allagan Tools 国服汉化版。\n\n支持角色、雇员和部队物品追踪，物品筛选与整理、制作清单、市场价格、背包高亮，以及物品、怪物、副本、飞空艇和潜水艇图鉴。\n\n本分支由 pearleye 维护。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:11.632Z"
+    },
+    "pearl-eye-dalamud-plugins-cn:MortalMJPlugin": {
+      "hash": "802a9d3b7cafcd03",
+      "category": "social",
+      "punchlineZh": "Mortal AI 多玛方城战辅助，支持国服。",
+      "descriptionZh": "Mortal MJ 国服修复版。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:11.632Z"
+    },
+    "pearl-eye-dalamud-plugins-cn:StockMate": {
+      "hash": "fbedb9f8e0c2cac1",
+      "category": "utility",
+      "punchlineZh": "库存整理",
+      "descriptionZh": "面向国服的库存整理辅助插件。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:11.632Z"
+    },
+    "pearl-eye-dalamud-plugins-cn:ZodiacBuddyReborn": {
+      "hash": "dc6b21770741ffa3",
+      "category": "utility",
+      "punchlineZh": "黄道武器制作辅助，适配国服黄道文书的理符任务与危命任务。",
+      "descriptionZh": "辅助制作黄道武器，支持从黄道文书跳转到任务地点或打开副本。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:15.590Z"
+    },
+    "docherpap-ulkhelper:ULKHelper": {
+      "hash": "eba03b5e8850b152",
+      "category": "utility",
+      "punchlineZh": "优雷卡地图、装备统计与岛内便捷工具",
+      "descriptionZh": "优雷卡装备与材料统计、四岛天气与 FATE 地图、幸福兔挖宝、文理技能、常用功能及自动化。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:15.590Z"
+    },
+    "st8wzs44dz-svg-dalamudplugins:FElvUI": {
+      "hash": "72752540c45af14f",
+      "category": "ui",
+      "punchlineZh": "原生游戏 UI 层模块化现代战斗界面重绘（咏唱条 / 血条 / 小队与仇恨列表 / 敌我头顶名牌 / 全局编辑与预设分享）",
+      "descriptionZh": "原生游戏 UI 层模块化 FFXIV 现代战斗界面重绘插件。直接基于游戏原生 Atk 节点树渲染，拥有与原版一致的窗口层级、字体表现与交互体验（左键选中、右键官方菜单、<mo> 悬停及原生多行状态 Tooltip）。独立解耦布局不改动原版 HUD 设置，禁用或卸载后无损恢复原版界面。内置人物/目标咏唱条（支持副本录像回放适配）、玩家/目标/目标的目标/焦点血条、小队列表（含队友咏唱条、复活目标识别与极限技高亮）、仇恨列表（A~G 编号与独立咏唱条）、敌对及友方/自身头顶名牌（智能掉血细条、仇恨染色与防重叠）、全框体组件要素自由排版与偏移微调、全局预览与布局编辑（/felvui edit）、预设管理与 FELVUI1: 分享码、双套游戏内置职业图标及 7 套现代全局主题预设。命令 /felvui 打开设置。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:15.590Z"
+    },
+    "amberplume-chattwo-cn:ChatTwoCN": {
+      "hash": "52caa85d09b2f387",
+      "category": "ui",
+      "punchlineZh": "对原版 Chat 2 进行了一些改动",
+      "descriptionZh": "基于 ChatTwo 进行了一定程度的修改，对原生消息栏进行了模仿式重制。中文化界面、右键菜单复刻（一级原生菜单 + 屏蔽机能子菜单）、聊天文字描边、未读消息提示模式、原生菜单跟手与挖洞、聊天记录查询等。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:15.590Z"
+    },
+    "amberplume-chattwo-cn:JumpHelper": {
+      "hash": "5b90b3ff1d63c9ff",
+      "category": "utility",
+      "punchlineZh": "我才不要从0开始",
+      "descriptionZh": "可以记录玩家的跳跃路线，并进行回放，从而达到类似读档的效果。也可以直接加载其他玩家分享的路线。允许段落编辑，重录某段特定的段落。支持线性/碎片两种记录模式，加载路线自动切换模式与操作模式。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:15.590Z"
+    },
+    "gaozirowsic-dalamudplugins:CrescentPotBridge": {
+      "hash": "0800b9adc99b4292",
+      "category": "automation",
+      "punchlineZh": "同岛实测缓存、Bocchi众包参考与Linker计时，自主寻宝可选Navex或vnavmesh",
+      "descriptionZh": "新月岛魔法罐助手。支持四种岛内钱币监控与空闲自动兑换，北岛赶路先亚返回营地主水晶。支持固定岛循环和南北岛轮换，按副本区域和DR副本ID记录重进次数，结合本地实测、Bocchi众包与Eureka Linker计时与往返耗时选择岛屿。可设置等待阈值、普通重试次数、比较返回后额外重试次数和寻宝时限。Bocchi负责战斗，支持助手自主寻宝或Bocchi寻宝。自主寻宝支持南岛续罐回营定位、Navex 受阻时改用 vnavmesh。北岛续罐可回营分区、经风脉上层寻宝、自动脱战和选用忍者隐遁。/potbridge打开。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:15.590Z"
+    },
+    "lumidust-crosssort:CrossSort": {
+      "hash": "a2dc8130e787a256",
+      "category": "utility",
+      "punchlineZh": "跨仓查库存、按配方取材料，按细分类整理背包、雇员和鸟包。",
+      "descriptionZh": "在背包、雇员和陆行鸟鞍囊之间整理物品。预览格位变化，按细分类集中存放，设置常用数量、品质、固定位置和首选仓库。支持按配方查库存、从雇员和鸟包补货，可选联动 Artisan、Vulcan 和 GatherBuddyReborn。输入 /crosssort 打开，/crosssort stop 停止。库存缓存按角色保存在本机。跨仓整理需要确认，确认后会实际移动物品。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:15.590Z"
+    },
+    "xiashe233-starbridge:StarBridge": {
+      "hash": "f01c03649de7de83",
+      "category": "glamour",
+      "punchlineZh": "试穿截图做封面，在游戏里安装、汉化和管理 Penumbra 模组。",
+      "descriptionZh": "1.0 正式版。输入 /star 打开星匣，/star help 查看图文教程，/star sync 补登记。需要 Penumbra，请完整保留 StarCore 和 Icons.png，只启用一个星匣版本。首次使用可下载独立离线模型、选择 API 或仅安装。请先自行备份重要文件。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:15.590Z"
+    },
+    "kindsheepovo-dalamudplugins:AutoRetainer": {
+      "hash": "e6b9f35c18515c47",
+      "category": "automation",
+      "punchlineZh": "轻松领取并委托雇员进行探险。",
+      "descriptionZh": "轻松领取并委托雇员进行探险。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:15.590Z"
+    },
+    "kindsheepovo-dalamudplugins:GatherBuddyReborn": {
+      "hash": "12029fc98042c0b9",
+      "category": "crafting",
+      "punchlineZh": "极致简化采集与钓鱼",
+      "descriptionZh": "添加多种命令, 可按物品名称查找采集点、鱼类及其位置, 并提供界面追踪特殊刷新时间与天气条件, 还可基于指定清单和条件自动采集物品, 自动采集需要 vnavmesh",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:15.590Z"
+    },
+    "kindsheepovo-dalamudplugins:Kurogane": {
+      "hash": "6bf83e78c2e09c5c",
+      "category": "crafting",
+      "punchlineZh": "自动生产与采集清单插件（国服测试版）",
+      "descriptionZh": "自动规划并执行生产与采集清单（需配合 Navex，内置 Raphael 求解器）。输入 /kuro 打开窗口，当前仅限国服测试使用。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:17.202Z"
+    },
+    "flamencol-ffxivdalamudplugins:HotbarFont": {
+      "hash": "6f0f31b023cebb12",
+      "category": "ui",
+      "punchlineZh": "修改国服技能栏快捷键字体",
+      "descriptionZh": "将国服技能栏快捷键改为游戏内置的其他字体（默认 MiedingerMed，与国际服一致），并可将修饰键显示为国际服符号、转为大写。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:17.202Z"
+    },
+    "flamencol-ffxivdalamudplugins:PluginRepoProxy": {
+      "hash": "c3ba245cb711e7b0",
+      "category": "utility",
+      "punchlineZh": "让插件仓库和插件下载绕开加速器。",
+      "descriptionZh": "让卫月的插件仓库和插件下载请求经自带的中转程序绕开加速器。附带主库插件简介中文机翻。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:17.202Z"
+    },
+    "j1ntttao-ffxivdalamudplugins:TriadBuddyAuto": {
+      "hash": "4c948131c612fb0f",
+      "category": "automation",
+      "punchlineZh": "自动执行 Triad Buddy 的 NPC 幻卡推荐。",
+      "descriptionZh": "在 NPC 幻卡对局中读取 Triad Buddy 的求解结果，自动执行落牌，并在连续再战流程中选择最优卡组、再战和挑战。可开启收齐 NPC 奖励幻卡后停止，已登记到幻卡册或普通背包中持有的奖励卡均计入。玩家手动拖牌时优先让出当前步；幻卡棋盘显示时自动保持完整插件窗口打开；Triad Buddy 检测到 PVP 对战时同步状态且不接管当前对局。插件每次加载后默认关闭自动操作，可在设置中开启。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:17.202Z"
+    },
+    "j1ntttao-ffxivdalamudplugins:FFXIVBetterFakeName": {
+      "hash": "d0a2d99ea3b46970",
+      "category": "ui",
+      "punchlineZh": "自定义原生 UI 中的玩家姓名、称号、部队简称和区服。",
+      "descriptionZh": "按角色真实姓名与所属服务器建立独立映射，在原生 UI 和新聊天中替换、保留或隐藏玩家姓名；姓名板部队简称、头顶及角色面板称号、右上角及冒险者铭牌区服也可独立自定义。只改变本机显示，不改变玩家链接与交互身份。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-26T02:51:17.202Z"
     }
   }
 }

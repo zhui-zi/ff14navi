@@ -26,7 +26,7 @@ function loadMode() {
   return MODES.some(m => m.id === saved) ? saved : 'wiki'
 }
 
-export default function SearchBar() {
+export default function SearchBar({ active = true }) {
   const [mode,  setModeState] = useState(loadMode)
   const [query, setQuery]     = useState('')
   const inputRef = useRef(null)
@@ -38,6 +38,7 @@ export default function SearchBar() {
 
   // Press "/" outside editable fields to jump straight to search
   useEffect(() => {
+    if (!active) return undefined
     const onKey = (e) => {
       if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return
       const tag = document.activeElement?.tagName
@@ -47,7 +48,7 @@ export default function SearchBar() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [active])
 
   const setMode = (id, btnEl) => {
     setModeState(id)

@@ -3,6 +3,8 @@ import { useState, useRef, useEffect, useId, useMemo } from 'react'
 export default function GlassFilterMenu({
   label,
   value,
+  defaultValue = 'all',
+  resetLabel = '恢复全部',
   options,
   onChange,
   icon,
@@ -23,7 +25,7 @@ export default function GlassFilterMenu({
     () => options.find(opt => opt.value === value) || options[0],
     [options, value],
   )
-  const isFiltered = value !== 'all'
+  const isFiltered = value !== defaultValue
 
   useEffect(() => {
     if (!open) {
@@ -134,11 +136,11 @@ export default function GlassFilterMenu({
           {isFiltered && (
             <button
               type="button"
-              onClick={() => handleSelect('all')}
+              onClick={() => handleSelect(defaultValue)}
               className="text-[0.75rem] font-medium hover:text-[var(--text-primary)]"
               style={{ color: 'var(--accent)', transition: 'color 0.15s var(--ease-out)' }}
             >
-              恢复全部
+              {resetLabel}
             </button>
           )}
         </div>

@@ -188,6 +188,32 @@ function heuristicClassify(plugin) {
   return 'other'
 }
 
+function computeCurrentApiLevel(plugins) {
+  // Determine mainstream API level using the mode across unique plugins (by max apiLevel),
+  // avoiding false bumps from a single experimental/preview entry.
+  const maxApiByPlugin = new Map()
+  for (const p of plugins) {
+    const lvl = p.apiLevel
+    if (!Number.isInteger(lvl) || lvl <= 0) continue
+    const key = (p.internalName || p.name || p.id).trim().toLowerCase()
+    const prev = maxApiByPlugin.get(key) ?? 0
+    if (lvl > prev) maxApiByPlugin.set(key, lvl)
+  }
+  const counts = new Map()
+  for (const lvl of maxApiByPlugin.values()) {
+    counts.set(lvl, (counts.get(lvl) || 0) + 1)
+  }
+  let bestLevel = null
+  let bestCount = -1
+  for (const [lvl, count] of counts.entries()) {
+    if (count > bestCount || (count === bestCount && lvl > bestLevel)) {
+      bestLevel = lvl
+      bestCount = count
+    }
+  }
+  return bestLevel
+}
+
 function compareVersions(a, b) {
   const pa = String(a || '').split('.').map(n => Number.parseInt(n, 10) || 0)
   const pb = String(b || '').split('.').map(n => Number.parseInt(n, 10) || 0)
@@ -642,6 +668,8 @@ async function run() {
     return a.name.localeCompare(b.name, 'en')
   })
 
+  const currentApiLevel = computeCurrentApiLevel(enrichedPlugins)
+
   const catalog = {
     schemaVersion: 1,
     updatedAt: new Date().toISOString(),
@@ -650,6 +678,7 @@ async function run() {
       totalRepos: repoSummaries.length,
       translatedPlugins: enrichedPlugins.filter(p => p.translated).length,
       aiClassifiedPlugins: enrichedPlugins.filter(p => p.aiClassified).length,
+      currentApiLevel,
     },
     categories: PLUGIN_CATEGORIES,
     repos: repoSummaries,

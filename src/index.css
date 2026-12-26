@@ -648,6 +648,21 @@ input[type="search"]::-webkit-search-cancel-button {
   box-shadow: var(--glass-highlight);
 }
 
+/* Primary route switcher uses a dedicated morphing pill (.nav-route-pill) */
+.nav-route-item[data-active="true"] {
+  background: transparent;
+  box-shadow: none;
+}
+.nav-route-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--glass-control-active);
+  box-shadow: var(--glass-highlight);
+  pointer-events: none;
+  view-transition-name: nav-active-pill;
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    Sticky Glass Header & Search Command Bar
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -1630,6 +1645,12 @@ dialog.glass-dialog[open]:where(:not([data-closing]))::backdrop {
   .bento-cell:nth-child(3) { animation-delay: 110ms; }
   .bento-cell:nth-child(4) { animation-delay: 165ms; }
 
+  /* Suppress initial page-load entrance animations during SPA route swaps so snapshots capture full opacity */
+  .route-stage[data-skip-enter="true"] .bento-cell,
+  .route-stage[data-skip-enter="true"] .stagger-grid > * {
+    animation: none;
+  }
+
   /* Dynamic sibling stagger using sibling-index() with @supports fallback */
   .stagger-grid > * {
     --stagger-step: 38ms;
@@ -1766,96 +1787,150 @@ dialog.glass-dialog[open]:where(:not([data-closing]))::backdrop {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   Directional SPA Route View Transitions (/ <-> /plugins)
+   Directional SPA Route View Transitions (/ <-> /plugins) & Cached Views
    ═══════════════════════════════════════════════════════════════════════════ */
-.ambient-stage {
-  view-transition-name: ambient-stage;
+.spa-view {
+  min-width: 0;
 }
+.spa-view[data-active="false"] {
+  content-visibility: hidden;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  pointer-events: none;
+}
+@supports not (content-visibility: hidden) {
+  .spa-view[data-active="false"] {
+    display: none;
+  }
+}
+
 .hud-header {
   view-transition-name: site-header;
 }
 .eorzea-dock {
   view-transition-name: eorzea-dock;
 }
-.route-stage {
-  view-transition-name: page-content;
-}
 
 @keyframes route-out-left {
-  from { opacity: 1; transform: translateX(0) scale(1); }
-  to   { opacity: 0; transform: translateX(-28px) scale(0.992); }
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(-56px); }
 }
 @keyframes route-in-right {
-  from { opacity: 0; transform: translateX(28px) scale(0.992); }
-  to   { opacity: 1; transform: translateX(0) scale(1); }
+  from { opacity: 0; transform: translateX(72px); }
+  to   { opacity: 1; transform: translateX(0); }
 }
 @keyframes route-out-right {
-  from { opacity: 1; transform: translateX(0) scale(1); }
-  to   { opacity: 0; transform: translateX(28px) scale(0.992); }
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(56px); }
 }
 @keyframes route-in-left {
-  from { opacity: 0; transform: translateX(-28px) scale(0.992); }
-  to   { opacity: 1; transform: translateX(0) scale(1); }
+  from { opacity: 0; transform: translateX(-72px); }
+  to   { opacity: 1; transform: translateX(0); }
 }
 @keyframes route-fade-out {
-  from { opacity: 1; transform: translateY(0); }
-  to   { opacity: 0; transform: translateY(-8px); }
+  from { opacity: 1; }
+  to   { opacity: 0; }
 }
 @keyframes route-fade-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
-::view-transition-group(ambient-stage),
-::view-transition-group(site-header),
-::view-transition-group(eorzea-dock) {
-  animation-duration: 0.28s;
-  animation-timing-function: var(--ease-drawer);
+::view-transition {
+  background: var(--canvas-bg);
 }
 
-::view-transition-old(ambient-stage),
-::view-transition-new(ambient-stage),
-::view-transition-old(site-header),
-::view-transition-new(site-header) {
+/* Keep sticky header, sliding nav pill, and HUD dock pinned above viewport-sized root transition */
+::view-transition-group(root) {
+  z-index: 1;
+  animation-duration: 0.42s;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(site-header) {
+  z-index: 20;
   animation: none;
 }
-
-::view-transition-group(page-content) {
-  animation-duration: 0.34s;
-  animation-timing-function: var(--ease-drawer);
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
-/* Default View Transition fallback when :active-view-transition-type() is unsupported */
-::view-transition-old(page-content) {
-  animation: route-fade-out 0.24s var(--ease-drawer) both;
+::view-transition-group(nav-active-pill) {
+  z-index: 21;
+  animation-duration: 0.4s;
+  animation-timing-function: var(--ease-spring);
 }
-::view-transition-new(page-content) {
-  animation: route-fade-in 0.32s var(--ease-drawer) both;
+::view-transition-old(nav-active-pill) {
+  display: none;
 }
-
-/* Directional View Transitions (forward: / -> /plugins, backward: /plugins -> /) */
-html:active-view-transition-type(forward)::view-transition-old(page-content) {
-  animation: route-out-left 0.24s var(--ease-drawer) both;
-}
-html:active-view-transition-type(forward)::view-transition-new(page-content) {
-  animation: route-in-right 0.34s var(--ease-drawer) both;
-}
-html:active-view-transition-type(backward)::view-transition-old(page-content) {
-  animation: route-out-right 0.24s var(--ease-drawer) both;
-}
-html:active-view-transition-type(backward)::view-transition-new(page-content) {
-  animation: route-in-left 0.34s var(--ease-drawer) both;
+::view-transition-new(nav-active-pill) {
+  width: 100%;
+  height: 100%;
+  animation: none;
+  mix-blend-mode: normal;
 }
 
-/* Progressive enhancement fallback when View Transitions API is unavailable */
-@supports not (view-transition-name: page-content) {
-  @media (prefers-reduced-motion: no-preference) {
-    .route-stage[data-route-dir="forward"] {
-      animation: route-in-right 0.32s var(--ease-drawer) both;
-    }
-    .route-stage[data-route-dir="backward"] {
-      animation: route-in-left 0.32s var(--ease-drawer) both;
-    }
+::view-transition-group(eorzea-dock) {
+  z-index: 22;
+  animation-duration: 0.28s;
+  animation-timing-function: var(--ease-out);
+}
+
+/* Default View Transition fallback */
+::view-transition-old(root) {
+  animation: route-fade-out 0.22s cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(root) {
+  animation: route-fade-in 0.34s var(--ease-out) 45ms both;
+}
+
+/* Directional View Transitions (forward: / -> /plugins, backward: /plugins -> /)
+   Split into separate rules so older browsers without :active-view-transition-type() still parse [data-nav-direction] */
+html[data-nav-direction="forward"]::view-transition-old(root) {
+  animation: route-out-left 0.24s cubic-bezier(0.4, 0, 1, 1) both;
+}
+html[data-nav-direction="forward"]::view-transition-new(root) {
+  animation: route-in-right 0.38s var(--ease-out) 50ms both;
+}
+html[data-nav-direction="backward"]::view-transition-old(root) {
+  animation: route-out-right 0.24s cubic-bezier(0.4, 0, 1, 1) both;
+}
+html[data-nav-direction="backward"]::view-transition-new(root) {
+  animation: route-in-left 0.38s var(--ease-out) 50ms both;
+}
+
+html:active-view-transition-type(forward)::view-transition-old(root) {
+  animation: route-out-left 0.24s cubic-bezier(0.4, 0, 1, 1) both;
+}
+html:active-view-transition-type(forward)::view-transition-new(root) {
+  animation: route-in-right 0.38s var(--ease-out) 50ms both;
+}
+html:active-view-transition-type(backward)::view-transition-old(root) {
+  animation: route-out-right 0.24s cubic-bezier(0.4, 0, 1, 1) both;
+}
+html:active-view-transition-type(backward)::view-transition-new(root) {
+  animation: route-in-left 0.38s var(--ease-out) 50ms both;
+}
+
+/* Progressive enhancement fallback when View Transitions API is unavailable or skipped */
+@media (prefers-reduced-motion: no-preference) {
+  .spa-view[data-active="true"][data-fallback-anim="forward"] {
+    animation: route-in-right 0.36s var(--ease-out) both;
+  }
+  .spa-view[data-active="true"][data-fallback-anim="backward"] {
+    animation: route-in-left 0.36s var(--ease-out) both;
   }
 }
 

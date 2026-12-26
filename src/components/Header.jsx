@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useLayoutEffect } from 'react'
 import { THEME_PALETTES } from '../hooks/useTheme'
 import { useEorzeaTime } from './EorzeaDock'
 
@@ -190,6 +190,10 @@ export default function Header({
   const [scrolled, setScrolled] = useState(false)
   const et = useEorzeaTime()
 
+  useLayoutEffect(() => {
+    setScrolled(window.scrollY > 12)
+  }, [route])
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
     onScroll()
@@ -252,16 +256,17 @@ export default function Header({
           </a>
 
           {showThirdParty && (
-            <nav aria-label="主站点导航" className="segmented-group flex-shrink-0">
+            <nav aria-label="主站点导航" className="segmented-group nav-route-switcher flex-shrink-0">
               <a
                 href="/"
                 onClick={handleNavClick('home')}
                 data-active={route === 'home'}
                 aria-current={route === 'home' ? 'page' : undefined}
-                className="segmented-item px-2.5 sm:px-3 h-7 inline-flex items-center text-[0.8125rem] whitespace-nowrap"
+                className="segmented-item nav-route-item relative px-2.5 sm:px-3 h-7 inline-flex items-center text-[0.8125rem] whitespace-nowrap"
                 style={{ textDecoration: 'none' }}
               >
-                导航
+                {route === 'home' && <span className="nav-route-pill" aria-hidden="true" />}
+                <span className="relative z-10">导航</span>
               </a>
               <a
                 href="/plugins"
@@ -270,10 +275,11 @@ export default function Header({
                 onFocus={onPrefetchPlugins}
                 data-active={route === 'plugins'}
                 aria-current={route === 'plugins' ? 'page' : undefined}
-                className="segmented-item px-2.5 sm:px-3 h-7 inline-flex items-center text-[0.8125rem] whitespace-nowrap"
+                className="segmented-item nav-route-item relative px-2.5 sm:px-3 h-7 inline-flex items-center text-[0.8125rem] whitespace-nowrap"
                 style={{ textDecoration: 'none' }}
               >
-                插件库
+                {route === 'plugins' && <span className="nav-route-pill" aria-hidden="true" />}
+                <span className="relative z-10">插件库</span>
               </a>
             </nav>
           )}

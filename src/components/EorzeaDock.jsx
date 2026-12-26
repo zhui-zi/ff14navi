@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useLayoutEffect } from 'react'
 import cnEvents from '../data/cnEvents.json'
 
 // Eorzea Time runs at 3600 / 175 (~20.57142857x) Earth time
@@ -21,9 +21,13 @@ export function useEorzeaTime() {
   return et
 }
 
-export default function EorzeaDock() {
+export default function EorzeaDock({ route = 'home' }) {
   const et = useEorzeaTime()
   const [visible, setVisible] = useState(false)
+
+  useLayoutEffect(() => {
+    setVisible(window.scrollY > 240)
+  }, [route])
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 240)

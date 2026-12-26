@@ -73,7 +73,10 @@ export default function App() {
   const bg = useBackground()
   const { showThirdParty, hasDecided, setShowThirdParty } = useThirdPartyVisibility()
   const [route, setRoute]                     = useState(() => resolveRoute(window.location.pathname))
-  const [routeDir, setRouteDir]               = useState(null)
+  const [visitedHome, setVisitedHome]         = useState(() => resolveRoute(window.location.pathname) === 'home')
+  const [visitedPlugins, setVisitedPlugins]   = useState(() => resolveRoute(window.location.pathname) === 'plugins')
+  const [hasSwitchedRoute, setHasSwitchedRoute] = useState(false)
+  const [fallbackAnim, setFallbackAnim]       = useState(null)
   const [activeTab, setActiveTab]             = useState('all')
   const [customLinks, setCustomLinks]         = useState(loadCustomLinks)
   const [showModal, setShowModal]             = useState(false)
@@ -85,6 +88,13 @@ export default function App() {
   routeRef.current = route
   const showThirdPartyRef = useRef(showThirdParty)
   showThirdPartyRef.current = showThirdParty
+  const navSeqRef = useRef(0)
+  const activeTransitionRef = useRef(null)
+
+  // Drop cached PluginsPage subtree if third-party visibility is disabled
+  useEffect(() => {
+    if (!showThirdParty) setVisitedPlugins(false)
+  }, [showThirdParty])
 
   const preloadPlugins = useCallback(() => {
     loadPluginsPage()
@@ -105,43 +115,69 @@ export default function App() {
 
   const transitionToRoute = useCallback(async (nextRoute, pushHistory = true) => {
     if (nextRoute === routeRef.current) return
+    const navSeq = ++navSeqRef.current
     const direction = nextRoute === 'plugins' ? 'forward' : 'backward'
 
     // Ensure lazy chunk & catalog data are ready before starting the view transition snapshot
     if (nextRoute === 'plugins' && showThirdPartyRef.current) {
       await Promise.all([loadPluginsPage(), preloadDalamudPlugins()])
+      if (navSeq !== navSeqRef.current || nextRoute === routeRef.current) return
     }
 
-    const commit = () => {
+    const resetScrollInstant = () => {
+      try {
+        window.scrollTo({ top: 0, behavior: 'instant' })
+      } catch {
+        document.documentElement.scrollTop = 0
+        document.body.scrollTop = 0
+      }
+    }
+
+    const commit = (useFallbackAnim = false) => {
       if (pushHistory) {
         const targetPath = nextRoute === 'plugins' ? '/plugins' : '/'
         if (window.location.pathname !== targetPath) {
           window.history.pushState(null, '', targetPath)
         }
       }
+      resetScrollInstant()
+      if (nextRoute === 'home') setVisitedHome(true)
+      if (nextRoute === 'plugins' && showThirdPartyRef.current) setVisitedPlugins(true)
+      setHasSwitchedRoute(true)
+      setFallbackAnim(useFallbackAnim ? direction : null)
       setRoute(nextRoute)
-      setRouteDir(direction)
-      window.scrollTo({ top: 0, behavior: 'auto' })
     }
 
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
     if (document.startViewTransition && !prefersReduced) {
+      document.documentElement.dataset.navDirection = direction
       let transition
       try {
         transition = document.startViewTransition({
-          update: () => flushSync(commit),
+          update: () => flushSync(() => commit(false)),
           types: [direction],
         })
       } catch {
         // Fallback for browsers with startViewTransition(callback) but without options/types object
-        transition = document.startViewTransition(() => flushSync(commit))
+        transition = document.startViewTransition(() => flushSync(() => commit(false)))
       }
+      activeTransitionRef.current = transition
+      transition.ready.catch(() => {
+        // If the browser skips the view transition, fall back to a directional CSS entrance
+        if (activeTransitionRef.current === transition) {
+          setFallbackAnim(direction)
+        }
+      })
       transition.finished.finally(() => {
+        if (activeTransitionRef.current === transition) {
+          activeTransitionRef.current = null
+          delete document.documentElement.dataset.navDirection
+        }
         mainRef.current?.focus({ preventScroll: true })
       })
     } else {
-      commit()
+      commit(!prefersReduced)
       requestAnimationFrame(() => {
         mainRef.current?.focus({ preventScroll: true })
       })
@@ -214,6 +250,7 @@ export default function App() {
 
   const handleEnableFromGate = useCallback(() => {
     preloadPlugins()
+    setVisitedPlugins(true)
     setShowThirdParty(true)
   }, [preloadPlugins, setShowThirdParty])
 
@@ -247,36 +284,19 @@ export default function App() {
         <main
           ref={mainRef}
           tabIndex={-1}
-          key={route}
-          data-route-dir={routeDir || undefined}
+          data-skip-enter={hasSwitchedRoute ? 'true' : undefined}
           className="route-stage relative z-0 flex-1 pb-12 outline-none"
         >
-          {route === 'plugins' ? (
-            showThirdParty ? (
-              <Suspense
-                fallback={
-                  <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
-                    <div className="skeleton h-8 w-64 rounded-xl mb-4" />
-                    <div className="skeleton h-12 w-full rounded-full mb-5" />
-                    <div className="plugin-grid">
-                      {Array.from({ length: 6 }).map((_, i) => (
-                        <div key={i} className="glass-surface rounded-2xl p-4 h-44 skeleton" />
-                      ))}
-                    </div>
-                  </div>
-                }
-              >
-                <PluginsPage />
-              </Suspense>
-            ) : (
-              <PluginsGate
-                onEnable={handleEnableFromGate}
-                onGoHome={handleLeaveGateToHome}
-              />
-            )
-          ) : (
-            <>
-              <SearchBar />
+          {visitedHome && (
+            <div
+              className="spa-view"
+              data-active={route === 'home'}
+              data-fallback-anim={route === 'home' && fallbackAnim ? fallbackAnim : undefined}
+              onAnimationEnd={route === 'home' && fallbackAnim ? () => setFallbackAnim(null) : undefined}
+              aria-hidden={route !== 'home' || undefined}
+              inert={route !== 'home' ? '' : undefined}
+            >
+              <SearchBar active={route === 'home'} />
               <DashboardSection />
               <TabNav
                 tabs={tabs}
@@ -303,7 +323,41 @@ export default function App() {
                 linkSort={linkSort}
                 showThirdParty={showThirdParty}
               />
-            </>
+            </div>
+          )}
+
+          {(route === 'plugins' || (showThirdParty && visitedPlugins)) && (
+            <div
+              className="spa-view"
+              data-active={route === 'plugins'}
+              data-fallback-anim={route === 'plugins' && fallbackAnim ? fallbackAnim : undefined}
+              onAnimationEnd={route === 'plugins' && fallbackAnim ? () => setFallbackAnim(null) : undefined}
+              aria-hidden={route !== 'plugins' || undefined}
+              inert={route !== 'plugins' ? '' : undefined}
+            >
+              {showThirdParty ? (
+                <Suspense
+                  fallback={
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
+                      <div className="skeleton h-8 w-64 rounded-xl mb-4" />
+                      <div className="skeleton h-12 w-full rounded-full mb-5" />
+                      <div className="plugin-grid">
+                        {Array.from({ length: 6 }).map((_, i) => (
+                          <div key={i} className="glass-surface rounded-2xl p-4 h-44 skeleton" />
+                        ))}
+                      </div>
+                    </div>
+                  }
+                >
+                  <PluginsPage active={route === 'plugins'} />
+                </Suspense>
+              ) : (
+                <PluginsGate
+                  onEnable={handleEnableFromGate}
+                  onGoHome={handleLeaveGateToHome}
+                />
+              )}
+            </div>
           )}
         </main>
 
@@ -365,7 +419,7 @@ export default function App() {
         onChoose={setShowThirdParty}
       />
 
-      <EorzeaDock />
+      <EorzeaDock route={route} />
     </div>
   )
 }
