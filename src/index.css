@@ -499,10 +499,18 @@ input[type="search"]::-webkit-search-cancel-button {
 .glass-input {
   transition: border-color 0.18s var(--ease-out), box-shadow 0.2s var(--ease-out);
 }
-.glass-input:focus-visible {
+.glass-input:not([type="search"]):focus-visible {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
+}
+input[type="search"]:focus,
+input[type="search"]:focus-visible {
+  outline: none;
+}
+input[type="search"].glass-input:focus,
+input[type="search"].glass-input:focus-visible {
+  border-color: var(--glass-border-strong);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -694,11 +702,10 @@ input[type="search"]::-webkit-search-cancel-button {
   box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
   backdrop-filter: blur(26px) saturate(160%);
   -webkit-backdrop-filter: blur(26px) saturate(160%);
-  transition: border-color 0.2s var(--ease-out), box-shadow 0.22s var(--ease-out);
+  transition: border-color 0.2s var(--ease-out);
 }
 .search-command:focus-within {
-  border-color: var(--accent-border);
-  box-shadow: var(--glass-highlight), 0 0 0 3px var(--accent-soft), var(--glass-shadow-sm);
+  border-color: var(--glass-border-strong);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
