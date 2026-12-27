@@ -4440,6 +4440,16 @@
       "aiClassified": true,
       "model": "deepseek-chat",
       "updatedAt": "2026-12-26T21:47:47.841Z"
+    },
+    "orcidcd-dalamud-plugins:TTneed": {
+      "hash": "655e72f34da14599",
+      "category": "glamour",
+      "punchlineZh": "保存、整理和切换幻化模板。",
+      "descriptionZh": "原插件：Glamaholic\n原作者：Anna、Caitlyn\n\n在Glamaholic进行了究极魔改，看到喜欢的搭配，在试衣间一键保存，之后可按角色名、种族和性别查找。支持游戏试穿和 Glamour 原地试穿，也可以在投影台将搭配应用到幻化模板。\n也可复制石之家幻化链接即可导入搭配，保留双染色。还可以分享模板，或一键复制装备清单和染剂用量。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-27T00:57:41.525Z"
     }
   }
 }

@@ -664,5 +664,14 @@
     "homepage": "https://github.com/QianChangUwU/DalamudPlugins",
     "region": "cn",
     "enabled": true
+  },
+  {
+    "id": "orcidcd-dalamud-plugins",
+    "name": "orcidcd",
+    "description": "",
+    "url": "https://raw.githubusercontent.com/orcidcd/dalamud-plugins/master/repo.json",
+    "homepage": "https://github.com/orcidcd/dalamud-plugins",
+    "region": "cn",
+    "enabled": true
   }
 ]
