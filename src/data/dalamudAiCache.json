@@ -4242,14 +4242,14 @@
       "updatedAt": "2026-12-26T09:35:15.539Z"
     },
     "xiashe233-starbridge:StarBridge": {
-      "hash": "405a097e14a2a22d",
+      "hash": "af72a78e87022b72",
       "category": "glamour",
-      "punchlineZh": "Glamourer 试穿、衣柜筛选、体检修复，在游戏里安装、汉化和管理 Penumbra 模组。",
-      "descriptionZh": "1.1 正式版。输入 /star 打开星匣，/star help 查看图文教程，/star sync 补登记。需要 Penumbra，请完整保留 StarCore 和 Icons.png，只启用一个星匣版本。首次使用可下载独立离线模型、选择 API 或仅安装。请先自行备份重要文件。",
+      "punchlineZh": "模组设置、一键换装、试衣间和智能汉化，在游戏里安装、汉化和管理 Penumbra 模组。",
+      "descriptionZh": "1.3 正式版。输入 /star 打开星匣，/star help 查看图文教程，/star quick 打开快捷衣柜，/star sync 补登记。需要 Penumbra，试穿和换装另需 Glamourer。请完整保留 StarCore 和 Icons.png，只启用一个星匣版本。首次使用可下载独立离线模型、选择 API 或仅安装。请先自行备份重要文件。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-26T12:59:08.152Z"
+      "updatedAt": "2026-12-27T22:14:46.986Z"
     },
     "kindsheepovo-dalamudplugins:AutoRetainer": {
       "hash": "e6b9f35c18515c47",
