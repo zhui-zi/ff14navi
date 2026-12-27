@@ -30,11 +30,11 @@ Routes (client-side History API SPA routing; Cloudflare Pages falls back to `ind
   - `dalamudAiCache.json` — Incremental content-hash cache for AI Chinese translations and category classifications.
 - `public/data/dalamud-plugins.json` — Generated static plugin catalog fetched at runtime by `/plugins`.
 - `scripts/`
-  - `update-dalamud-plugins.mjs` — Fetches all enabled repos from `src/data/dalamudRepos.json`, deduplicates per `(repoId, internalName)`, runs incremental OpenAI-compatible AI translation/classification (with heuristic fallback when `OPENAI_API_KEY` is unset), and writes `src/data/dalamudAiCache.json` + `public/data/dalamud-plugins.json`.
+  - `update-dalamud-plugins.mjs` — Fetches all enabled repos from `src/data/dalamudRepos.json`, deduplicates per `(repoId, internalName)`, resolves `lastUpdate` (`LastUpdate` / `LastUpdated`, cached prior timestamp when version/API is unchanged, GitHub commit API/Atom or HTTP `HEAD` `Last-Modified` probe on download URLs, and version-change detection fallback), runs incremental OpenAI-compatible AI translation/classification (with heuristic fallback when `OPENAI_API_KEY` is unset), and writes `src/data/dalamudAiCache.json` + `public/data/dalamud-plugins.json`.
   - `validate-dalamud-plugins.mjs` — Validates `src/data/dalamudRepos.json` and `public/data/dalamud-plugins.json`.
   - `update-gold-trial.mjs`, `validate-cn-events.mjs`, `publish-cn-events.mjs`, `check-links.mjs`.
 - `.github/workflows/`
-  - `update-dalamud-plugins.yml` — Scheduled every 6 hours + manual `workflow_dispatch` (optional `force_ai`). Uses `OPENAI_API_KEY` secret and `OPENAI_BASE_URL` / `OPENAI_MODEL` vars or secrets.
+  - `update-dalamud-plugins.yml` — Scheduled every 6 hours + manual `workflow_dispatch` (optional `force_ai`). Uses `OPENAI_API_KEY` secret, `OPENAI_BASE_URL` / `OPENAI_MODEL` vars or secrets, and `GITHUB_TOKEN` for GitHub commit timestamp lookups.
   - `update-gold-trial.yml` — Daily Golden Trial sync.
 - `functions/` — Cloudflare Pages Functions (`bing-wallpaper.js`, `rss.js`).
 

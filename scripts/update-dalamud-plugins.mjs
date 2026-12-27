@@ -7,6 +7,8 @@ const CACHE_FILE = resolve('src/data/dalamudAiCache.json')
 const OUTPUT_FILE = resolve('public/data/dalamud-plugins.json')
 
 const FETCH_TIMEOUT_MS = 15000
+const PROBE_TIMEOUT_MS = 8000
+const PROBE_CONCURRENCY = 8
 const USER_AGENT = 'Mozilla/5.0 (compatible; ff14navi-plugin-sync/1.0; +https://ff14.cafe/plugins)'
 
 export const PLUGIN_CATEGORIES = [
@@ -51,7 +53,10 @@ function parseTimestamp(value) {
   }
   const parsed = Date.parse(String(value))
   if (!Number.isNaN(parsed)) {
-    return Math.floor(parsed / 1000)
+    const d = new Date(parsed)
+    if (d.getUTCFullYear() >= 2018 && d.getUTCFullYear() <= 2100) {
+      return Math.floor(parsed / 1000)
+    }
   }
   return null
 }
@@ -238,7 +243,11 @@ function normalizePlugin(raw, repo) {
   const apiLevel = parseIntOrNull(raw.DalamudApiLevel)
   const testingApiLevel = parseIntOrNull(raw.TestingDalamudApiLevel)
   const downloadCount = Math.max(0, parseIntOrNull(raw.DownloadCount) ?? 0)
-  const lastUpdate = parseTimestamp(raw.LastUpdate)
+  const lastUpdate = parseTimestamp(raw.LastUpdate) ?? parseTimestamp(raw.LastUpdated)
+  const downloadUrl =
+    cleanUrl(raw.DownloadLinkUpdate) ||
+    cleanUrl(raw.DownloadLinkInstall) ||
+    cleanUrl(raw.DownloadLinkTesting)
 
   return {
     id: `${repo.id}:${internalName}`,
@@ -262,7 +271,209 @@ function normalizePlugin(raw, repo) {
     description,
     changelog: cleanText(raw.Changelog),
     isTestingExclusive: parseBool(raw.IsTestingExclusive),
+    _downloadUrl: downloadUrl,
   }
+}
+
+function versionSignature(plugin) {
+  return [
+    plugin.version || '',
+    plugin.testingVersion || '',
+    plugin.apiLevel ?? '',
+    plugin.testingApiLevel ?? '',
+  ].join('|')
+}
+
+function safeDecodeSegment(seg) {
+  try {
+    return decodeURIComponent(seg)
+  } catch {
+    return seg
+  }
+}
+
+function encodePathSegments(pathStr) {
+  return pathStr
+    .split('/')
+    .filter(Boolean)
+    .map(seg => encodeURIComponent(safeDecodeSegment(seg)))
+    .join('/')
+}
+
+function parseGithubRawUrl(rawUrl) {
+  if (!rawUrl) return null
+  let parsed
+  try {
+    parsed = new URL(rawUrl)
+  } catch {
+    return null
+  }
+  const host = parsed.hostname.toLowerCase()
+  const parts = parsed.pathname.split('/').filter(Boolean)
+
+  let owner = ''
+  let repo = ''
+  let rest = []
+
+  if (host === 'raw.githubusercontent.com' && parts.length >= 4) {
+    ;[owner, repo, ...rest] = parts
+  } else if (host === 'github.com' && parts.length >= 5 && parts[2] === 'raw') {
+    owner = parts[0]
+    repo = parts[1]
+    rest = parts.slice(3)
+  } else {
+    return null
+  }
+
+  let ref = ''
+  let fileParts = []
+  if ((rest[0] === 'refs' && (rest[1] === 'heads' || rest[1] === 'tags')) && rest.length >= 4) {
+    ref = safeDecodeSegment(rest[2])
+    fileParts = rest.slice(3)
+  } else if (rest.length >= 2) {
+    ref = safeDecodeSegment(rest[0])
+    fileParts = rest.slice(1)
+  } else {
+    return null
+  }
+
+  const filePath = fileParts.map(safeDecodeSegment).join('/')
+  if (!owner || !repo || !ref || !filePath) return null
+  return { owner, repo, ref, path: filePath }
+}
+
+async function probeGithubRawTimestamp(gh, state) {
+  if (state.githubToken && !state.apiRateLimited) {
+    try {
+      const apiUrl =
+        `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/commits` +
+        `?sha=${encodeURIComponent(gh.ref)}&path=${encodeURIComponent(gh.path)}&per_page=1`
+      const res = await fetch(apiUrl, {
+        headers: {
+          'User-Agent': USER_AGENT,
+          Accept: 'application/vnd.github+json',
+          Authorization: `Bearer ${state.githubToken}`,
+        },
+        signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
+      })
+      if (res.status === 403 || res.status === 429) {
+        state.apiRateLimited = true
+      } else if (res.ok) {
+        const data = await res.json()
+        const dateStr = data?.[0]?.commit?.committer?.date || data?.[0]?.commit?.author?.date
+        const ts = parseTimestamp(dateStr)
+        if (ts) return ts
+      }
+    } catch {}
+  }
+
+  // Fallback to GitHub's public commit Atom feed (no API token required)
+  try {
+    const atomUrl =
+      `https://github.com/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/commits/` +
+      `${encodePathSegments(gh.ref)}/${encodePathSegments(gh.path)}.atom`
+    const res = await fetch(atomUrl, {
+      headers: {
+        'User-Agent': USER_AGENT,
+        Accept: 'application/atom+xml, application/xml, text/xml, */*',
+      },
+      signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
+    })
+    if (!res.ok) return null
+    const xml = await res.text()
+    const match = xml.match(/<entry>[\s\S]*?<updated>([^<]+)<\/updated>/i)
+    return match ? parseTimestamp(match[1]) : null
+  } catch {
+    return null
+  }
+}
+
+async function probeHttpLastModified(url) {
+  try {
+    const res = await fetch(url, {
+      method: 'HEAD',
+      redirect: 'follow',
+      headers: { 'User-Agent': USER_AGENT },
+      signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
+    })
+    if (!res.ok) return null
+    return parseTimestamp(res.headers.get('last-modified'))
+  } catch {
+    return null
+  }
+}
+
+async function probeDownloadTimestamp(url, state) {
+  if (!url) return null
+  const gh = parseGithubRawUrl(url)
+  if (gh) {
+    return probeGithubRawTimestamp(gh, state)
+  }
+  return probeHttpLastModified(url)
+}
+
+async function resolveMissingTimestamps(plugins, prevById, options = {}) {
+  const { noProbe = false, forceProbe = false } = options
+  const nowSec = Math.floor(Date.now() / 1000)
+  const state = {
+    githubToken: (process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '').trim(),
+    apiRateLimited: false,
+  }
+
+  let reusedCount = 0
+  let probedCount = 0
+  let detectedChangeCount = 0
+  const pending = []
+
+  for (const plugin of plugins) {
+    if (plugin.lastUpdate) continue
+    const prev = prevById.get(plugin.id)
+    const sameVersion = Boolean(prev && versionSignature(prev) === versionSignature(plugin))
+    if (sameVersion && prev.lastUpdate && !forceProbe) {
+      plugin.lastUpdate = prev.lastUpdate
+      reusedCount += 1
+      continue
+    }
+    pending.push({ plugin, prev, versionChanged: Boolean(prev && !sameVersion) })
+  }
+
+  if (!noProbe && pending.length > 0) {
+    const uniqueUrls = Array.from(new Set(pending.map(item => item.plugin._downloadUrl).filter(Boolean)))
+    const urlResults = new Map()
+    let cursor = 0
+
+    const workers = Array.from({ length: Math.min(PROBE_CONCURRENCY, uniqueUrls.length) }, async () => {
+      while (cursor < uniqueUrls.length) {
+        const idx = cursor
+        cursor += 1
+        const url = uniqueUrls[idx]
+        const ts = await probeDownloadTimestamp(url, state)
+        urlResults.set(url, ts)
+      }
+    })
+    await Promise.all(workers)
+
+    for (const item of pending) {
+      const ts = item.plugin._downloadUrl ? urlResults.get(item.plugin._downloadUrl) : null
+      if (ts) {
+        item.plugin.lastUpdate = ts
+        probedCount += 1
+      }
+    }
+  }
+
+  // Final fallback: record sync time when an existing plugin's version/API changed
+  for (const item of pending) {
+    if (!item.plugin.lastUpdate && item.versionChanged) {
+      item.plugin.lastUpdate = nowSec
+      detectedChangeCount += 1
+    }
+  }
+
+  const stillMissing = plugins.filter(p => !p.lastUpdate).length
+  console.log(
+    `[timestamps] reused=${reusedCount}, probed=${probedCount}, versionChanged=${detectedChangeCount}, stillUnknown=${stillMissing}`,
+  )
 }
 
 function deduplicateRepoPlugins(items) {
@@ -465,6 +676,8 @@ async function run() {
   const args = new Set(process.argv.slice(2))
   const forceAi = args.has('--force-ai')
   const noAi = args.has('--no-ai')
+  const noProbe = args.has('--no-probe')
+  const forceProbe = args.has('--force-probe')
   const checkOnly = args.has('--check')
 
   const repos = await readJsonSafe(REPOS_FILE, [])
@@ -477,8 +690,10 @@ async function run() {
 
   const previousCatalog = await readJsonSafe(OUTPUT_FILE, null)
   const prevByRepo = new Map()
+  const prevById = new Map()
   if (Array.isArray(previousCatalog?.plugins)) {
     for (const p of previousCatalog.plugins) {
+      prevById.set(p.id, p)
       if (!prevByRepo.has(p.repoId)) prevByRepo.set(p.repoId, [])
       prevByRepo.get(p.repoId).push(p)
     }
@@ -532,6 +747,8 @@ async function run() {
   if (succeededCount === 0 && allPlugins.length === 0) {
     throw new Error('All configured Dalamud repositories failed to sync')
   }
+
+  await resolveMissingTimestamps(allPlugins, prevById, { noProbe, forceProbe })
 
   // Enrich with cache / AI translation & classification
   const apiKey = noAi ? '' : (process.env.DEEPSEEK_API_KEY || process.env.OPENAI_API_KEY || '').trim()
@@ -651,8 +868,10 @@ async function run() {
       (descriptionZh && (!plugin.description || descriptionZh !== plugin.description || descIsZh)),
     )
 
+    const { _downloadUrl, ...publicPlugin } = plugin
+
     return {
-      ...plugin,
+      ...publicPlugin,
       category,
       punchlineZh,
       descriptionZh,
