@@ -2722,24 +2722,14 @@
       "updatedAt": "2026-12-26T01:59:33.214Z"
     },
     "qionghhhzzz-dalamudplugins:ReMakePlacePlugin": {
-      "hash": "d26294e56f8c2cf4",
+      "hash": "446db67c3fdd95ca",
       "category": "utility",
-      "punchlineZh": "适配 7.5.1.0 可用",
-      "descriptionZh": "自动保存与加载房屋室内外布局，支持从 ReMakePlace 程序导入/导出布局。",
+      "punchlineZh": "适配7.5.2.0可用",
+      "descriptionZh": "自动保存并加载房屋室内外装修布局。支持从 ReMakePlace 程序导入/导出布局。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-26T01:59:33.214Z"
-    },
-    "qionghhhzzz-dalamudplugins:Artisan": {
-      "hash": "69af8ce2fce290dc",
-      "category": "crafting",
-      "punchlineZh": "一个“简单”的制作插件。",
-      "descriptionZh": "一体化制作插件。",
-      "translated": true,
-      "aiClassified": true,
-      "model": "deepseek-chat",
-      "updatedAt": "2026-12-26T01:59:33.214Z"
+      "updatedAt": "2026-12-27T13:13:20.013Z"
     },
     "qionghhhzzz-dalamudplugins:ICE": {
       "hash": "3dc8d0c6e2a1d187",
