@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T10:53:00+08:00",
+  "updatedAt": "2026-12-27T12:50:00+08:00",
   "patch": {
     "version": "7.59",
     "title": "天际的行路",
@@ -69,6 +69,46 @@
       ],
       "autoHide": false,
       "url": "https://ff14.huijiwiki.com/wiki/%E7%89%88%E6%9C%AC:8.0"
+    },
+    {
+      "id": "pll-95-part1",
+      "accent": "#38BDF8",
+      "badge": "官方直播",
+      "title": "第95期PLL（上半）",
+      "subtitle": "制作人来信LIVE · 8.0战斗系统情报",
+      "dates": [
+        "直播时间：2027年1月8日 18:00（北京时间）",
+        "直播内容：8.0「银海之天舟」战斗系统改动与全职业实机介绍（上）",
+        "特邀嘉宾：战斗系统设计师 玉置辉（YouTube / Niconico / Twitch）"
+      ],
+      "countdowns": [
+        {
+          "label": "距开播",
+          "target": "2027-01-08T18:00:00+08:00",
+          "expired": "已开播"
+        }
+      ],
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/1a9b7dcb1f1855f5aec7e4407b97688130be09eb"
+    },
+    {
+      "id": "pll-95-part2",
+      "accent": "#818CF8",
+      "badge": "官方直播",
+      "title": "第95期PLL（下半）",
+      "subtitle": "制作人来信LIVE · 8.0战斗系统情报",
+      "dates": [
+        "直播时间：2027年1月9日 17:00（北京时间）",
+        "直播内容：8.0「银海之天舟」战斗系统改动与全职业实机介绍（下）",
+        "特邀嘉宾：战斗系统设计师 玉置辉（YouTube / Niconico / Twitch）"
+      ],
+      "countdowns": [
+        {
+          "label": "距开播",
+          "target": "2027-01-09T17:00:00+08:00",
+          "expired": "已开播"
+        }
+      ],
+      "url": "https://jp.finalfantasyxiv.com/lodestone/topics/detail/1a9b7dcb1f1855f5aec7e4407b97688130be09eb"
     },
     {
       "id": "starlight-2026",
