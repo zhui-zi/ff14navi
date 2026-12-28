@@ -2762,14 +2762,14 @@
       "updatedAt": "2026-12-26T01:59:33.214Z"
     },
     "youshux-dalamudplugins:OmniToolbox": {
-      "hash": "94e32fb21f1e27a3",
+      "hash": "c18119560ff3a04a",
       "category": "utility",
-      "punchlineZh": "日常小工具，包含信息查询、界面优化和自动化等功能。",
-      "descriptionZh": "平时查资料少切几个窗口，传送和整理物品时少绕几步。雇员探险这类重复操作，就交给 Omni！",
+      "punchlineZh": "涵盖物品查询与收集、原生界面增强、战斗辅助与日常自动化的多功能插件。",
+      "descriptionZh": "不用在网页和十几个插件之间来回切换。\n从查资料、管资产、改原生界面，到战斗辅助、传送减负、性能调优和常见自动化，需要哪项开哪项。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-26T01:59:33.214Z"
+      "updatedAt": "2026-12-28T22:25:39.121Z"
     },
     "youshux-dalamudplugins:MacroRedirection": {
       "hash": "2302c9870b2dfbf8",
@@ -4232,24 +4232,24 @@
       "updatedAt": "2026-12-26T02:51:15.590Z"
     },
     "lumidust-crosssort:CrossSort": {
-      "hash": "38480e8fd63923e2",
+      "hash": "7c1c1ed8e36789dc",
       "category": "utility",
-      "punchlineZh": "整理背包、雇员和鸟包，按需合堆、制作备料，查看装备和箱子的用途。",
-      "descriptionZh": "输入 /crosssort 打开，/crosssort stop 停止。可全面整理或只存背包余量，按分类设置多个目标仓库，预览后执行。支持按需合堆、制作备料、装备箱用途查询、制作理符和收藏柜收纳。基础整理无需额外插件。库存和规则按角色保存在本机。开箱、交纳、收纳及修理前请核对确认清单和费用，已执行的操作不会自动撤销。",
+      "punchlineZh": "整理背包、雇员、鸟包和兵装库，按清单补货，查看库存估值与制作成本。",
+      "descriptionZh": "输入 /crosssort 打开，/crosssort stop 停止。支持背包整理、跨仓分配、按需合堆和快捷取货。兵装库需单独确认，默认只排内部顺序。可查看库存估值、制作备料和装备箱用途，按清单补货。基础整理无需额外插件，库存与规则按角色保存在本机。请在执行前核对物品、目标仓库和费用。已执行的操作不会自动撤回。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-26T09:35:15.539Z"
+      "updatedAt": "2026-12-28T22:25:39.121Z"
     },
     "xiashe233-starbridge:StarBridge": {
-      "hash": "af72a78e87022b72",
+      "hash": "e1b8e9a6d6ceb9ac",
       "category": "glamour",
-      "punchlineZh": "模组设置、一键换装、试衣间和智能汉化，在游戏里安装、汉化和管理 Penumbra 模组。",
-      "descriptionZh": "1.3 正式版。输入 /star 打开星匣，/star help 查看图文教程，/star quick 打开快捷衣柜，/star sync 补登记。需要 Penumbra，试穿和换装另需 Glamourer。请完整保留 StarCore 和 Icons.png，只启用一个星匣版本。首次使用可下载独立离线模型、选择 API 或仅安装。请先自行备份重要文件。",
+      "punchlineZh": "模组设置、一键换装、单件精选和智能汉化，在游戏里安装、汉化和管理 Penumbra 模组。",
+      "descriptionZh": "1.4 正式版。输入 /star 打开星匣，/star help 查看图文教程，/star quick 打开快捷衣柜，/star sync 补登记。需要 Penumbra，试穿和换装另需 Glamourer。请完整保留 StarCore 和 Icons.png，只启用一个星匣版本。首次使用可下载独立离线模型、选择 API 或仅安装。请先自行备份重要文件。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-27T22:14:46.986Z"
+      "updatedAt": "2026-12-28T22:25:39.121Z"
     },
     "kindsheepovo-dalamudplugins:AutoRetainer": {
       "hash": "e6b9f35c18515c47",
