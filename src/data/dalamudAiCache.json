@@ -2802,14 +2802,14 @@
       "updatedAt": "2026-12-26T01:59:33.214Z"
     },
     "youshux-dalamudplugins:AutoDuty": {
-      "hash": "bc5a508c6cb4e09b",
+      "hash": "9b1cfdd74f287c4c",
       "category": "automation",
       "punchlineZh": "自动排本与副本导航（仅支持在线安装）",
-      "descriptionZh": "自动排队、运行副本并循环执行。需要 BossMod Reborn、vnavmesh CN 和战斗循环插件。",
+      "descriptionZh": "自动排队、运行副本并循环执行。需要 BossMod Reborn、Navex、OmniToolbox 和战斗循环插件。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-26T01:59:33.214Z"
+      "updatedAt": "2026-12-29T07:03:20.042Z"
     },
     "youshux-dalamudplugins:DalamudMCP": {
       "hash": "e073fc5a75df6b41",
@@ -4162,14 +4162,14 @@
       "updatedAt": "2026-12-26T02:51:11.632Z"
     },
     "pearl-eye-dalamud-plugins-cn:StockMate": {
-      "hash": "fbedb9f8e0c2cac1",
+      "hash": "efc9c4fedff573b4",
       "category": "utility",
-      "punchlineZh": "库存整理",
-      "descriptionZh": "面向国服的库存整理辅助插件。",
+      "punchlineZh": "查看库存、整理雇员仓库、按配方备料",
+      "descriptionZh": "查看背包、陆行鸟鞍囊和雇员库存。可按规则分仓、合并同类物品，或从雇员仓库提取制作材料。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-26T02:51:11.632Z"
+      "updatedAt": "2026-12-29T07:03:20.042Z"
     },
     "pearl-eye-dalamud-plugins-cn:ZodiacBuddyReborn": {
       "hash": "dc6b21770741ffa3",
