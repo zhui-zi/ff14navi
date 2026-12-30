@@ -3422,14 +3422,14 @@
       "updatedAt": "2026-12-26T01:59:47.769Z"
     },
     "alittlerecallinglittlebrother-dalamudcn-plugins:PluginShelf": {
-      "hash": "ec31a2d0f6c3c143",
+      "hash": "ff26df0bd85dc7d2",
       "category": "utility",
       "punchlineZh": "轻松收纳，一键直达。",
-      "descriptionZh": "常用插件快捷入口与分组总控。支持一键启用、停用组内插件，保留插件文件和配置。",
+      "descriptionZh": "收藏常用插件的主界面、设置和命令，从快捷栏直接打开。\n支持单独或整组启停插件，并记住同名插件中选定的副本。停用时保留插件文件和配置。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-26T01:59:47.769Z"
+      "updatedAt": "2026-12-30T19:29:32.032Z"
     },
     "alittlerecallinglittlebrother-dalamudcn-plugins:XivPing": {
       "hash": "d5e710e74de56201",
