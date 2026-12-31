@@ -4222,14 +4222,14 @@
       "updatedAt": "2026-12-26T02:51:15.590Z"
     },
     "gaozirowsic-dalamudplugins:CrescentPotBridge": {
-      "hash": "08e8745714cf71e9",
+      "hash": "c3c9aefeeec0fcae",
       "category": "automation",
-      "punchlineZh": "同岛实测缓存、Bocchi众包参考与Linker计时，自主寻宝可选Navex或vnavmesh",
-      "descriptionZh": "新月岛魔法罐助手。支持四种岛内钱币监控与空闲自动兑换，岛内使用原生魔路，副本外前往幻境村时需要 Lifestream。支持固定岛循环和南北岛轮换，按副本区域和DR副本ID记录重进次数，结合本地实测、Bocchi众包与Eureka Linker计时与往返耗时选择岛屿。可设置等待阈值、普通重试次数、比较返回后额外重试次数和寻宝时限。Bocchi负责战斗，支持助手自主寻宝或Bocchi寻宝。自主寻宝支持南岛续罐回营定位、Navex 受阻时改用 vnavmesh。北岛续罐可回营分区、经风脉上层寻宝、自动脱战和选用忍者隐遁。/potbridge打开。",
+      "punchlineZh": "同岛实测优先，Bocchi、Linker、DR 同级计时，自主寻宝可选Navex或vnavmesh",
+      "descriptionZh": "新月岛魔法罐助手。支持四种岛内钱币监控与空闲自动兑换，岛内使用原生魔路，副本外前往幻境村时需要 Lifestream。支持固定岛循环和南北岛轮换，按副本区域和DR副本ID记录重进次数，综合本地实测、Bocchi 众包、Eureka Linker、DR 可选计时和往返耗时选择岛屿。可设置等待阈值、普通重试次数、比较返回后额外重试次数和寻宝时限。Bocchi负责战斗，支持助手自主寻宝或Bocchi寻宝。自主寻宝支持南岛续罐回营定位、Navex 受阻时改用 vnavmesh。北岛续罐可回营分区、经风脉上层寻宝、自动脱战和选用忍者隐遁。/potbridge打开。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-29T19:56:10.401Z"
+      "updatedAt": "2026-12-31T14:39:50.785Z"
     },
     "lumidust-crosssort:CrossSort": {
       "hash": "aadde76367bdeb5c",
@@ -4470,6 +4470,16 @@
       "aiClassified": true,
       "model": "deepseek-chat",
       "updatedAt": "2026-12-31T06:16:35.163Z"
+    },
+    "extrant-dalamudplugins:GrabbySlappy": {
+      "hash": "6ef72ce6dfdaae92",
+      "category": "social",
+      "punchlineZh": "用自己的双手抓握、拍打、牵手、给角色系上牵绳，并与配对玩家同步（18+）",
+      "descriptionZh": "仅限 18 岁以上。国服汉化版，原作者 CandyApple。\n\n按住抓握键（Alt）点击角色的身体：快速点一下是拍打，按住则是抓握和拉扯——你的角色会真的伸出手，松开后还会晃动回弹。\n\n- 双侧抓握（Ctrl）：同时抓住两侧臀瓣或胸部。\n- 手部锁定（L）：松开鼠标后，双手仍然抓着不放。\n- 双手镜像（.）：双侧抓握时一侧向上、另一侧向下。\n- 牵着别人的手走开，对方会跟着你走，NPC 也可以。\n- 牵绳（/slappy leash）：牵绳、锁链、伸缩绳、手铐等，可用于 NPC、自己的宠物，或接受请求的配对玩家。\n- 小游戏和 RP 道具：牌桌、棋类、台球、卡丁车，以及酒水、烟花、泳池等。\n\n同步：用同步码与好友配对，就能看到彼此的抓握和牵绳。牵手时两人会真的一起走，由最后移动的一方带路。牵手或系牵绳之前会先询问对方，除非对方选择了始终允许。\n\n音效另行下载：/slappy packs\n设置：/slappy",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-31T14:39:50.785Z"
     }
   }
 }
