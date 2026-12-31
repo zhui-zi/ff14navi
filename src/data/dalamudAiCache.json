@@ -4412,14 +4412,14 @@
       "updatedAt": "2026-12-26T09:35:15.539Z"
     },
     "combat-reborn:NavReborn": {
-      "hash": "81830eb349791d2b",
-      "category": "utility",
-      "punchlineZh": "导航网格构建、寻路与移动控制器。",
-      "descriptionZh": "构建并查询最终幻想14区域导航网格与3D飞行体积，支持进程外构建、路径平滑、移动控制及IPC端点。",
+      "hash": "d07e4cb15d737ab1",
+      "category": "automation",
+      "punchlineZh": "构建导航网格、寻路并让角色沿路径移动。",
+      "descriptionZh": "为最终幻想XIV的各区域构建导航网格和3D飞行空间，在其中寻路并让角色沿路径移动。它可以在独立进程中构建网格并平滑寻得的路径，其他插件也可通过IPC调用它。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-26T21:47:47.841Z"
+      "updatedAt": "2026-12-31T06:16:35.163Z"
     },
     "pearl-eye-dalamud-plugins-cn:AutoRelicWeapon": {
       "hash": "304ad882e71540d6",
@@ -4460,6 +4460,16 @@
       "aiClassified": true,
       "model": "deepseek-chat",
       "updatedAt": "2026-12-29T19:56:10.401Z"
+    },
+    "zhouhuichen741-dalamud-plugins:CollectionManager": {
+      "hash": "f4b606190d1eed7d",
+      "category": "utility",
+      "punchlineZh": "把常用插件整理成合集，一键开关，按角色自动生效",
+      "descriptionZh": "将插件整理为合集：为合集中的每个插件设置「开启」「关闭」或「保持原样」，切换合集开关即可一次性开启或关闭整组插件。合集可绑定角色（支持直接使用当前角色，或手动填写服务器与角色名），只在目标角色登录时生效；也支持一键导入卫月自带的插件文件夹设置。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-31T06:16:35.163Z"
     }
   }
 }
