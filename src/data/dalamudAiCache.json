@@ -3322,14 +3322,14 @@
       "updatedAt": "2026-12-26T01:59:47.769Z"
     },
     "alittlerecallinglittlebrother-dalamudcn-plugins:MacroShelfA": {
-      "hash": "37c05220351b6623",
-      "category": "automation",
+      "hash": "4f975a045ba8d651",
+      "category": "utility",
       "punchlineZh": "当我受够了FF14那糟糕的宏指令",
-      "descriptionZh": "当我受够了FF14那糟糕的宏指令。可整理和运行宏、在宏中使用背包道具和佩戴时尚配饰，并用网易云音乐、QQ 音乐或酷狗音乐同步启动当前宏。",
+      "descriptionZh": "当我受够了FF14那糟糕的宏指令。可整理和运行宏、使用背包道具和时尚配饰、同步音乐播放器，并用 /igs 编号联动无限套装。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-26T01:59:47.769Z"
+      "updatedAt": "2026-12-31T23:35:29.372Z"
     },
     "alittlerecallinglittlebrother-dalamudcn-plugins:NearbyPlayerList": {
       "hash": "afaddbcf41fcc093",
@@ -3452,14 +3452,14 @@
       "updatedAt": "2026-12-26T01:59:51.926Z"
     },
     "alittlerecallinglittlebrother-dalamudcn-plugins:GearSetNative": {
-      "hash": "0c2d6a9b8238bced",
+      "hash": "8d644b48256fe200",
       "category": "utility",
       "punchlineZh": "当我受够了FF14糟糕的套装管理",
-      "descriptionZh": "当我受够了FF14糟糕的套装管理",
+      "descriptionZh": "按角色保存和切换套装，沿用一个原生专用槽。支持装备预读、手动连续切换和 Macro Shelf-A 的 /igs 换装指令。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-26T01:59:51.926Z"
+      "updatedAt": "2026-12-31T23:35:29.372Z"
     },
     "alittlerecallinglittlebrother-dalamudcn-plugins:HideBackground": {
       "hash": "1bf0d8de3657b083",
@@ -4480,6 +4480,16 @@
       "aiClassified": true,
       "model": "deepseek-chat",
       "updatedAt": "2026-12-31T14:39:50.785Z"
+    },
+    "firstmelody-dalamudplugins:MappingTheRealm": {
+      "hash": "cbdef430f14b446a",
+      "category": "automation",
+      "punchlineZh": "NavexBridge（MTR）· 用 Navex 为新版 Questionable 提供导航",
+      "descriptionZh": "NavexBridge（MTR）兼容桥，独立于原版 MappingTheRealm。需要 Navex，大水晶传送和跨区都市传送网需要 Lifestream。支持部分 MTR IPC 和旅行方式。请先卸载原版 MappingTheRealm。可与 NavexBridge 的 vnavmesh 版共存。输入 /navexmtr 查看状态。",
+      "translated": false,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2026-12-31T23:35:29.372Z"
     }
   }
 }
