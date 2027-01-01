@@ -612,14 +612,14 @@
       "updatedAt": "2026-12-26T01:33:42.038Z"
     },
     "combat-reborn:EasyZoomReborn": {
-      "hash": "def7626278499986",
-      "category": "utility",
-      "punchlineZh": "轻松解锁视距限制并控制视野（FOV）。输入 /ez 打开 EasyZoomReborn 配置窗口。",
-      "descriptionZh": "轻松解锁视距限制并控制视野（FOV）。输入 /ez 打开 EasyZoomReborn 配置窗口。",
+      "hash": "28ea15a5c4c301f0",
+      "category": "ui",
+      "punchlineZh": "突破游戏限制拉远视角，自由调整视野范围并自由移动镜头。",
+      "descriptionZh": "可将视角拉远至超出游戏默认限制，并调整视野范围。还支持将镜头偏离中心、通过预设自动切换镜头设置，以及使用自由镜头。输入 /ez 打开设置。",
       "translated": true,
       "aiClassified": true,
-      "model": "ai-localized",
-      "updatedAt": "2026-12-26T01:33:42.038Z"
+      "model": "deepseek-chat",
+      "updatedAt": "2027-01-01T06:50:53.500Z"
     },
     "combat-reborn:ActionTimelineReborn": {
       "hash": "df610e1a507d99ec",
