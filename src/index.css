@@ -38,6 +38,7 @@
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
   --glass-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.68);
   --glass-shadow-sm: 0 10px 28px -12px rgba(0, 0, 0, 0.52);
+  --glass-blur: blur(24px) saturate(160%);
 
   /* ── Typography Colors (WCAG AA compliant) ── */
   --text-primary: #F4F6FB;
@@ -520,8 +521,8 @@ input[type="search"].glass-input:focus-visible {
   background: var(--glass-panel);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
 }
 
@@ -709,8 +710,8 @@ input[type="search"].glass-input:focus-visible {
   background: var(--glass-panel);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
-  backdrop-filter: blur(26px) saturate(160%);
-  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   transition: border-color 0.2s var(--ease-out);
 }
 .search-command:focus-within {
@@ -1202,16 +1203,12 @@ progress.frontline-progress::-moz-progress-bar {
   }
 }
 
-/* Activity card hover, ambient corner glow, specular glass sheen & progress track */
+/* Activity card hover, ambient corner glow, specular glass sheen & progress track
+   (shares .glass-surface background, border, blur, and shadow primitives) */
 .activity-card {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: var(--glass-panel);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight);
-  backdrop-filter: blur(22px) saturate(155%);
-  -webkit-backdrop-filter: blur(22px) saturate(155%);
   transition:
     background-color 0.22s var(--ease-out),
     border-color 0.22s var(--ease-out),
@@ -1272,7 +1269,7 @@ progress.frontline-progress::-moz-progress-bar {
 .activity-card:hover {
   background: var(--glass-panel-elevated);
   border-color: var(--glass-border-strong);
-  box-shadow: var(--glass-highlight), 0 12px 26px -14px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
 }
 @media (prefers-reduced-motion: no-preference) {
   .activity-card:hover {
@@ -1290,7 +1287,10 @@ progress.frontline-progress::-moz-progress-bar {
 .activity-card[data-open="true"] {
   background: var(--glass-panel-elevated);
   border-color: var(--card-accent-border, var(--glass-border-strong));
-  box-shadow: var(--glass-highlight), 0 0 0 1px var(--card-accent-border, transparent), 0 14px 30px -14px rgba(0, 0, 0, 0.6);
+  box-shadow:
+    var(--glass-highlight),
+    0 0 0 1px var(--card-accent-border, transparent),
+    var(--glass-shadow-sm);
 }
 
 /* ── Silky Intrinsic-Height Expand / Collapse Drawer ──
@@ -1416,8 +1416,8 @@ progress.frontline-progress::-moz-progress-bar {
   background: var(--glass-panel);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
-  backdrop-filter: blur(22px) saturate(155%);
-  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
 }
 .category-block:hover {
@@ -1654,8 +1654,10 @@ dialog.glass-dialog[open]:where(:not([data-closing]))::backdrop {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Use backwards (not both/forwards) so finished opacity animations never retain
+     a composited Backdrop Root that breaks descendant backdrop-filter blur. */
   .bento-cell {
-    animation: glass-enter 0.44s var(--ease-out) both;
+    animation: glass-enter 0.44s var(--ease-out) backwards;
   }
   .bento-cell:nth-child(2) { animation-delay: 55ms; }
   .bento-cell:nth-child(3) { animation-delay: 110ms; }
@@ -1670,7 +1672,7 @@ dialog.glass-dialog[open]:where(:not([data-closing]))::backdrop {
   /* Dynamic sibling stagger using sibling-index() with @supports fallback */
   .stagger-grid > * {
     --stagger-step: 38ms;
-    animation: glass-enter 0.38s var(--ease-out) both;
+    animation: glass-enter 0.38s var(--ease-out) backwards;
   }
   @supports (animation-delay: calc(sibling-index() * 0.1s)) {
     .stagger-grid > * {
@@ -1690,16 +1692,16 @@ dialog.glass-dialog[open]:where(:not([data-closing]))::backdrop {
   }
 
   .tray-swap {
-    animation: tray-swap-in 0.38s var(--ease-drawer) both;
+    animation: tray-swap-in 0.38s var(--ease-drawer) backwards;
   }
 
   .icon-spring-in {
     display: inline-flex;
-    animation: icon-spring-in 0.54s var(--ease-spring) both;
+    animation: icon-spring-in 0.54s var(--ease-spring) backwards;
   }
 
   .fortune-reveal-badge {
-    animation: fortune-pop 0.62s var(--ease-spring) both;
+    animation: fortune-pop 0.62s var(--ease-spring) backwards;
   }
 
   .silk-ambient-glow {

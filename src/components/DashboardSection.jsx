@@ -2,7 +2,6 @@ import { useState, useCallback, useEffect, useRef } from 'react'
 import { useCountdown } from '../hooks/useCountdown'
 import { useCnEvents } from '../hooks/useCnEvents'
 import { useTheme } from '../hooks/useTheme'
-import { useScrollFade } from '../hooks/useScrollFade'
 import { adaptForLight } from '../utils/color'
 import NewsBoard from './NewsBoard'
 import DailyFortune from './DailyFortune'
@@ -121,7 +120,7 @@ function ActivityCard({ activity, active, onSelect }) {
       aria-expanded={active}
       data-open={active}
       data-urgent={isUrgent}
-      className="activity-card text-left w-full rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 min-w-0"
+      className="activity-card glass-surface text-left w-full rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 min-w-0"
       style={{ '--card-accent': accent, '--card-accent-border': `${accent}88` }}
     >
       {/* Top row: dot + title/subtitle + unified chevron */}
@@ -650,9 +649,6 @@ export default function DashboardSection() {
   const { patch, nextPatch, activities } = useCnEvents()
   const [selectedId, setSelectedId] = useState(null)
   const [bannerTab, setBannerTab] = useState(null)
-  const actsRailRef = useRef(null)
-
-  useScrollFade(actsRailRef, activities.length)
 
   const selectedActivity = activities.find(a => a.id === selectedId) ?? null
 
@@ -666,7 +662,7 @@ export default function DashboardSection() {
       <div className="bento-grid">
         {/* ① Active CN Events Grid + Animated Detail Tray */}
         <div className="bento-cell bento-acts">
-          <div ref={actsRailRef} className="acts-grid scroll-fade-x stagger-grid">
+          <div className="acts-grid stagger-grid">
             {activities.map(act => (
               <ActivityCard
                 key={act.id}
