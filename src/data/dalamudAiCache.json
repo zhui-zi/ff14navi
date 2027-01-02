@@ -4222,24 +4222,24 @@
       "updatedAt": "2026-12-26T02:51:15.590Z"
     },
     "gaozirowsic-dalamudplugins:CrescentPotBridge": {
-      "hash": "c3c9aefeeec0fcae",
+      "hash": "f8e7eade5127c8cb",
       "category": "automation",
-      "punchlineZh": "同岛实测优先，Bocchi、Linker、DR 同级计时，自主寻宝可选Navex或vnavmesh",
-      "descriptionZh": "新月岛魔法罐助手。支持四种岛内钱币监控与空闲自动兑换，岛内使用原生魔路，副本外前往幻境村时需要 Lifestream。支持固定岛循环和南北岛轮换，按副本区域和DR副本ID记录重进次数，综合本地实测、Bocchi 众包、Eureka Linker、DR 可选计时和往返耗时选择岛屿。可设置等待阈值、普通重试次数、比较返回后额外重试次数和寻宝时限。Bocchi负责战斗，支持助手自主寻宝或Bocchi寻宝。自主寻宝支持南岛续罐回营定位、Navex 受阻时改用 vnavmesh。北岛续罐可回营分区、经风脉上层寻宝、自动脱战和选用忍者隐遁。/potbridge打开。",
+      "punchlineZh": "同岛实测优先，Bocchi、Linker、DR 同级计时，助手导航统一使用 Navex",
+      "descriptionZh": "新月岛魔法罐助手。支持四种岛内钱币监控与空闲自动兑换，岛内使用原生魔路，副本外前往幻境村时需要 Lifestream。支持固定岛循环和南北岛轮换，按副本区域和DR副本ID记录重进次数，综合本地实测、Bocchi 众包、Eureka Linker、DR 可选计时和往返耗时选择岛屿。可设置等待阈值、普通重试次数、比较返回后额外重试次数和寻宝时限。Bocchi负责战斗，支持助手自主寻宝或Bocchi寻宝。自主寻宝支持南岛续罐回营定位、Navex 受阻重算及中转。北岛续罐可回营分区、经风脉上层寻宝、自动脱战和选用忍者隐遁，使用圣灵药后按需等待隐遁冷却。/potbridge打开。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-31T14:39:50.785Z"
+      "updatedAt": "2027-01-02T06:06:58.015Z"
     },
     "lumidust-crosssort:CrossSort": {
-      "hash": "aadde76367bdeb5c",
+      "hash": "92c6b4e1a1e06086",
       "category": "utility",
       "punchlineZh": "整理背包、雇员、鸟包和兵装库，按清单补货，查看库存估值与制作成本。",
-      "descriptionZh": "输入 /crosssort 打开，/crosssort stop 停止。支持背包整理、跨仓分配、按需合堆和快捷取货。兵装库需单独确认，默认只排内部顺序。可在收藏图鉴查看武器进度、投影台与收藏柜记录，统一确认后从投影台批量转存。可查看库存估值、制作备料和装备箱用途，按清单补货。基础整理无需额外插件，库存与规则按角色保存在本机。请在执行前核对物品、目标仓库和费用。已执行的操作不会自动撤回。",
+      "descriptionZh": "输入 /crosssort 打开，/crosssort stop 停止。支持背包整理、跨仓分配、按需腾空、快捷取货和批量上架。上架需配置 Daily Routines，按整格出售。兵装库需单独确认，默认只排内部顺序。可在收藏图鉴查看武器进度、投影台与收藏柜记录，统一确认后从投影台批量转存。可查看库存估值、制作备料和装备箱用途，按清单补货。基础整理无需额外插件，库存与规则按角色保存在本机。请在执行前核对物品、目标仓库和费用。已执行的操作不会自动撤回。",
       "translated": true,
       "aiClassified": true,
       "model": "deepseek-chat",
-      "updatedAt": "2026-12-29T19:56:10.401Z"
+      "updatedAt": "2027-01-02T06:06:58.015Z"
     },
     "xiashe233-starbridge:StarBridge": {
       "hash": "e1b8e9a6d6ceb9ac",
@@ -4510,6 +4510,16 @@
       "aiClassified": true,
       "model": "deepseek-chat",
       "updatedAt": "2027-01-01T19:50:19.763Z"
+    },
+    "zhui-zi:PvPSolver": {
+      "hash": "6058bced118b959f",
+      "category": "combat",
+      "punchlineZh": "仅限 PvP 的自动战斗循环（简体中文汉化版）",
+      "descriptionZh": "FFXIV 的 PvP 专用自动战斗循环（简体中文汉化版，自动同步上游 dajoey/lalalazy 构建），仅在 PvP 区域启用。",
+      "translated": true,
+      "aiClassified": true,
+      "model": "deepseek-chat",
+      "updatedAt": "2027-01-02T06:06:58.015Z"
     }
   }
 }
